@@ -1,0 +1,286 @@
+"use client";
+import React, { useState } from "react";
+import { NavbarProps } from "./Navbar.types";
+
+export const Navbar = ({ onClose, onLoginClick, className = "" }: NavbarProps) => {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  const navItems = [
+    { label: "Home", href: "/" },
+    { label: "Influencer", href: "/influencer", isActive: true },
+    { label: "Brand", href: "/brand", isActive: true },
+    { label: "About Us", href: "/about" },
+    { label: "Insights", href: "/insights", hasDropdown: true },
+  ];
+
+  return (
+    <div className={`w-full ${className}`} style={{ zIndex: 50 }}>
+      {/* Top gap */}
+        <div className="mt-6 md:mt-8 w-full px-1 sm:px-1 md:px-1">
+        {/* Outer pill bar (responsive width + cap) */}
+        <div
+          className="
+            mx-auto rounded-[100px]
+            flex items-center overflow-visible relative
+          "
+          style={{
+            width: "clamp(95%, 90vw, 1400px)",
+            height: "clamp(48px, 6vw, 60px)",
+            background: "linear-gradient(135deg, rgba(68, 68, 68, 0.4) 0%, rgba(100, 100, 100, 0.3) 50%, rgba(68, 68, 68, 0.4) 100%)",
+            backdropFilter: "blur(80px) saturate(180%)",
+            WebkitBackdropFilter: "blur(80px) saturate(180%)",
+            boxShadow: `
+              inset 0 1px 1px rgba(255, 255, 255, 0.15),
+              inset 0 -1px 1px rgba(0, 0, 0, 0.1)
+            `,
+          }}
+        >
+          {/* Gradient border overlay */}
+          <div
+            className="absolute inset-0 rounded-[100px] pointer-events-none"
+            style={{
+              background: `
+                linear-gradient(90deg,
+                  rgba(255, 255, 255, 1) 0%,
+                  rgba(255, 255, 255, 0.95) 10%,
+                  rgba(255, 255, 255, 0.4) 30%,
+                  rgba(255, 255, 255, 0.1) 50%,
+                  rgba(255, 255, 255, 0.4) 70%,
+                  rgba(255, 255, 255, 0.95) 90%,
+                  rgba(255, 255, 255, 1) 100%
+                )
+              `,
+              WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
+              WebkitMaskComposite: 'xor',
+              mask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
+              maskComposite: 'exclude',
+              padding: '2px',
+            }}
+          />
+        
+          {/* inner content */}
+          <div 
+            className="flex w-full items-center justify-between"
+        style={{
+              gap: "clamp(8px, 2vw, 24px)",
+              paddingTop: "clamp(2px, 0.5vw, 4px)",
+              paddingBottom: "clamp(2px, 0.5vw, 4px)",
+              paddingLeft: "clamp(2px, 0.5vw, 6px)",
+              paddingRight: "clamp(2px, 0.5vw, 6px)",
+            }}
+          >
+
+            {/* LEFT — logo chip (responsive) */}
+            <div
+              className="
+                rounded-[110px]
+                bg-[linear-gradient(98.76deg,#E23F14_24.98%,#F37135_100.33%)]
+                flex items-center justify-center
+              "
+              style={{
+                height: "clamp(40px, 5vw, 52px)",
+                padding: "clamp(8px, 1vw, 12px)",
+              }}
+            >
+              <img
+                src="/Main Logo.png"
+                alt="Influmojo"
+                className="object-contain"
+                style={{
+                  height: "clamp(32px, 4vw, 40px)",
+                  width: "clamp(70px, 8vw, 100px)",
+                  maxHeight: "100%",
+                  maxWidth: "100%",
+                }}
+              />
+        </div>
+        
+            {/* CENTER — nav + store badges (responsive) */}
+            <div 
+              className="hidden lg:flex items-center"
+              style={{
+                gap: "clamp(16px, 3vw, 56px)",
+              }}
+            >
+              {/* nav */}
+              <nav
+                className="flex items-center"
+                role="navigation"
+                aria-label="Main navigation"
+                style={{
+                  gap: "clamp(8px, 1.5vw, 24px)",
+                }}
+              >
+                {navItems.map((item) => {
+                  const base =
+                    "font-poppins font-semibold transition-colors duration-200 flex items-center";
+                  const active =
+                    "bg-[linear-gradient(98.76deg,#E23F14_24.73%,#F37135_100%)] rounded-[110px] text-white";
+                  const normal = "text-white/90 hover:text-white";
+                  return (
+                    <a
+                      key={item.label}
+                      href={item.href}
+                      className={`${base} ${item.isActive ? active : normal}`}
+                      style={{
+                        fontSize: "clamp(12px, 1.2vw, 16px)",
+                        padding: "clamp(4px, 0.5vw, 8px) clamp(8px, 1vw, 12px)",
+                      }}
+                    >
+                      {item.label}
+                      {item.hasDropdown && (
+                        <svg
+                          className="ml-1"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          aria-hidden="true"
+                          style={{
+                            width: "clamp(12px, 1vw, 16px)",
+                            height: "clamp(12px, 1vw, 16px)",
+                          }}
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth={2}
+                            d="M19 9l-7 7-7-7"
+                          />
+                        </svg>
+                      )}
+                    </a>
+                  );
+                })}
+              </nav>
+
+              {/* store badges — responsive */}
+              <div 
+                className="hidden xl:flex items-center"
+                style={{
+                  gap: "clamp(8px, 1vw, 12px)",
+                }}
+              >
+                <img
+                  src="/gplay.png"
+                  alt="Get it on Google Play"
+                  className="object-contain"
+                  style={{
+                    height: "clamp(20px, 2.5vw, 29px)",
+                    width: "auto",
+                  }}
+                />
+                <img
+                  src="/appstore.png"
+                  alt="Download on the App Store"
+                  className="object-contain"
+                  style={{
+                    height: "clamp(20px, 2.5vw, 29px)",
+                    width: "auto",
+                  }}
+                />
+              </div>
+            </div>
+
+            {/* RIGHT — login chip (responsive) & hamburger */}
+            <div 
+              className="flex items-center"
+              style={{
+                gap: "clamp(4px, 1vw, 8px)",
+              }}
+            >
+              <button
+                onClick={onLoginClick}
+                className="
+                  rounded-[110px]
+                  text-white font-poppins font-semibold
+                  bg-[linear-gradient(98.76deg,#E23F14_24.98%,#F37135_100.33%)]
+                  hover:opacity-90 focus-visible:ring-2 focus-visible:ring-secondary
+                  flex items-center justify-center
+                "
+                style={{
+                  height: "clamp(40px, 5vw, 52px)",
+                  minWidth: "clamp(80px, 8vw, 113px)",
+                  padding: "clamp(8px, 1vw, 24px)",
+                  fontSize: "clamp(12px, 1.2vw, 16px)",
+                }}
+              >
+                Login
+              </button>
+
+              {/* mobile menu button */}
+              <button
+                className="lg:hidden text-white hover:text-secondary transition-colors"
+                onClick={() => setIsMenuOpen((v) => !v)}
+                aria-label="Toggle menu"
+                style={{
+                  padding: "clamp(4px, 0.5vw, 8px)",
+                }}
+              >
+                <svg 
+                  fill="none" 
+                  stroke="currentColor" 
+                  viewBox="0 0 24 24"
+                  style={{
+                    width: "clamp(20px, 2.5vw, 24px)",
+                    height: "clamp(20px, 2.5vw, 24px)",
+                  }}
+                >
+                  {isMenuOpen ? (
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                  ) : (
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+                  )}
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Mobile dropdown */}
+      {isMenuOpen && (
+        <div className="lg:hidden px-3 sm:px-4 md:px-6 mt-2">
+          <div className="rounded-2xl border border-white/30 bg-white/10 backdrop-blur-[10px] shadow-[0_8px_32px_rgba(0,0,0,0.1)]">
+            <nav className="space-y-2 p-4">
+              {navItems.map((item) => {
+                const active =
+                  "bg-[linear-gradient(98.76deg,#E23F14_24.73%,#F37135_100%)] rounded-[110px] text-white";
+                const normal = "text-white hover:text-secondary";
+                return (
+                  <a
+                    key={item.label}
+                    href={item.href}
+                    className={`block rounded-lg px-3 py-2 font-poppins font-semibold ${item.isActive ? active : normal}`}
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    {item.label}
+                  </a>
+                );
+              })}
+              <div className="pt-3 space-y-2">
+                <img src="/gplay.png" alt="Google Play" className="h-[29px] w-auto object-contain" />
+                <img src="/appstore.png" alt="App Store" className="h-[29px] w-auto object-contain" />
+              </div>
+            </nav>
+          </div>
+        </div>
+      )}
+
+      {/* Optional close button hook */}
+      {onClose && (
+        <div className="absolute right-4 top-4">
+            <button
+              onClick={onClose}
+            className="grid h-8 w-8 place-items-center text-white hover:text-secondary"
+              aria-label="Close"
+            >
+            <svg className="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+            </svg>
+            </button>
+        </div>
+      )}
+    </div>
+  );
+};
+
