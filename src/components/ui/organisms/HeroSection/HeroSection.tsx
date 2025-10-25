@@ -4,6 +4,8 @@ import React, { useState } from 'react';
 import { cn } from '@/lib/utils';
 import { Navbar } from '@/components/ui/organisms/Navbar';
 import { OtpModal } from '@/components/features/auth/OtpModal';
+import { SearchBar } from '@/components/ui/molecules/SearchBar';
+import { HeroText } from '@/components/ui/atoms/HeroText';
 import { HeroSectionProps } from './HeroSection.types';
 
 export const HeroSection = ({
@@ -12,6 +14,8 @@ export const HeroSection = ({
   subtitle,
   showNavbar = true,
   showLoginModal = true,
+  showSearchBar = false,
+  showHeroText = false,
   className,
   children,
 }: HeroSectionProps) => {
@@ -25,6 +29,14 @@ export const HeroSection = ({
 
   const handleCloseModal = () => {
     setShowLogin(false);
+  };
+
+  const handleSearch = (value: string) => {
+    console.log('Search:', value);
+  };
+
+  const handleFilter = () => {
+    console.log('Filter clicked');
   };
 
   return (
@@ -41,12 +53,12 @@ export const HeroSection = ({
 
       {/* Content - with conditional blur */}
       <div
-        className="absolute inset-0 flex flex-col items-center justify-center px-4 transition-all duration-300"
+        className="absolute inset-0 flex flex-col items-center justify-center px-4 transition-all duration-300 pointer-events-none"
         style={{
           filter: showLogin ? 'blur(25px)' : 'none',
         }}
       >
-        <div className="text-center text-white">
+        <div className="text-center text-white pointer-events-none">
           {title && (
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-4">
               {title}
@@ -61,6 +73,34 @@ export const HeroSection = ({
         </div>
       </div>
 
+      {/* Search Bar - Centered horizontally, positioned vertically from Figma */}
+      {showSearchBar && (
+        <div
+          className="absolute left-1/2 -translate-x-1/2 transition-all duration-300 pointer-events-auto"
+          style={{
+            zIndex: 30,
+            top: 'clamp(400px, 69.69vh, 515px)',      // 515/739 = 69.69vh
+            filter: showLogin ? 'blur(25px)' : 'none',
+          }}
+        >
+          <SearchBar onSearch={handleSearch} onFilter={handleFilter} />
+        </div>
+      )}
+
+      {/* Hero Text - "Connect. Create. Collaborate." - Centered */}
+      {showHeroText && (
+        <div
+          className="absolute left-1/2 -translate-x-1/2 transition-all duration-300 pointer-events-none"
+          style={{
+            zIndex: 25,
+            top: 'clamp(500px, 81.60vh, 603px)',      // 603/739 = 81.60vh
+            filter: showLogin ? 'blur(25px)' : 'none',
+          }}
+        >
+          <HeroText />
+        </div>
+      )}
+
       {/* Dark Overlay - only when modal is shown */}
       {showLogin && (
         <div
@@ -72,9 +112,13 @@ export const HeroSection = ({
       )}
 
       {/* Main Content Container */}
-      <div className="relative z-10 w-full min-h-screen flex flex-col">
+      <div className="relative w-full min-h-screen flex flex-col pointer-events-none" style={{ zIndex: 50 }}>
         {/* Navigation - Always on top */}
-        {showNavbar && <Navbar onLoginClick={handleLoginClick} />}
+        {showNavbar && (
+          <div className="pointer-events-auto">
+            <Navbar onLoginClick={handleLoginClick} />
+          </div>
+        )}
       </div>
 
       {/* Login Modal - appears when Login button is clicked */}

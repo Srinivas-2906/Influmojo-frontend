@@ -121,7 +121,13 @@ export const HeyFamSection = ({ className }: HeyFamSectionProps) => {
   };
 
   return (
-    <section className={cn('w-full py-16 px-4 md:px-[74px]', className)}>
+    <section 
+      className={cn('w-full px-4 md:px-[74px]', className)}
+      style={{
+        paddingTop: 'clamp(40px, 8.66vh, 64px)',      // Top spacing to separate from Stats section
+        paddingBottom: 'clamp(40px, 8.66vh, 64px)',   // Bottom spacing
+      }}
+    >
       <div className="max-w-[1440px] mx-auto">
         {/* Platform wise Influencers Button - Exact Figma specs */}
         <button
