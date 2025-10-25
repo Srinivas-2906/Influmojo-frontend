@@ -17,13 +17,13 @@ Height: 739px
 **Actual User Screens:**
 ```
 Desktop:  1920px × 1080px  (Your primary screen)
-Laptop:   1280px × 720px   (Your secondary screen)
+Laptop:   1366px × 768px   (Your laptop screen)
 Others:   Various sizes    (Users have different screens)
 ```
 
 **The Problem:**
 - Fixed pixel values from Figma don't scale
-- What looks good on 1440px looks wrong on 1920px or 1280px
+- What looks good on 1440px looks wrong on 1920px or 1366px
 - Elements need to maintain proportions across all screens
 
 ---
@@ -127,7 +127,7 @@ width: clamp(300px, 29.44vw, 424px);
 /* Results: */
 On 1920px screen: 29.44vw = 565px (clamped to 424px max) ✅
 On 1440px screen: 29.44vw = 424px (exact Figma) ✅
-On 1280px screen: 29.44vw = 377px (between min-max) ✅
+On 1366px screen: 29.44vw = 402px (between min-max) ✅
 On 375px screen:  29.44vw = 110px (clamped to 300px min) ✅
 ```
 
@@ -292,7 +292,7 @@ transform: translateX(-50%);
 **Why it works:**
 - On 1920px: 90vw = 1728px (clamped to 1400px) ✅
 - On 1440px: 90vw = 1296px ✅
-- On 1280px: 90vw = 1152px ✅
+- On 1366px: 90vw = 1229px ✅
 - On 375px:  90vw = 337px (clamped to 95%) ✅
 
 ---
@@ -328,7 +328,7 @@ transform: translateX(-50%);
 ```
 1920×1080: width: 490px (max), height: 54px (max) ✅
 1440×739:  width: 490px, height: 54px (exact) ✅
-1280×720:  width: 435px, height: 53px (scaled) ✅
+1366×768:  width: 465px, height: 54px (scaled) ✅
 ```
 
 ---
@@ -385,7 +385,7 @@ transform: translateX(-50%);  /* Centers element */
 
 ### **4. Test on Multiple Screens:**
 - Desktop: 1920×1080
-- Laptop: 1440×900, 1280×720
+- Laptop: 1366×768, 1440×900
 - Tablet: 1024×768
 - Mobile: 375×667
 
@@ -545,7 +545,7 @@ transform: translateX(-50%);  /* Centers element */
 ### **1. Truly Responsive**
 ```
 ✅ Works on 1920×1080 (your desktop)
-✅ Works on 1280×720 (your laptop)
+✅ Works on 1366×768 (your laptop)
 ✅ Works on 1440×739 (Figma design)
 ✅ Works on any screen size
 ```
@@ -612,8 +612,8 @@ width: clamp(300px, 34.03vw, 490px);
 Full HD:       1920 × 1080  ← Your desktop
 HD+:           1600 × 900
 HD:            1440 × 900
-Laptop HD:     1366 × 768
-Laptop:        1280 × 720   ← Your laptop
+Laptop HD:     1366 × 768   ← Your laptop
+Standard HD:   1280 × 720
 Tablet:        1024 × 768
 iPad:          768 × 1024
 Mobile L:      428 × 926
@@ -679,7 +679,7 @@ transform: translateX(-50%);
 3. **Wrap in clamp()** with sensible min/max
 4. **Center when appropriate** (50% + translate)
 5. **Use % for child elements** (within responsive parents)
-6. **Test on multiple screens** (1920, 1440, 1280, mobile)
+6. **Test on multiple screens** (1920, 1440, 1366, mobile)
 
 ### **Result:**
 ✅ **Truly responsive** - Works on ALL screens  

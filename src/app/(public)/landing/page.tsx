@@ -4,7 +4,9 @@ import React from "react";
 import { HeroSection } from "@/components/ui/organisms/HeroSection";
 import { CTASection } from "@/components/ui/organisms/CTASection";
 import { StatsSection } from "@/components/ui/organisms/StatsSection";
+import { SearchConnectSection } from "@/components/ui/organisms/SearchConnectSection";
 import { HeyFamSection } from "@/components/ui/organisms/HeyFamSection";
+import { FeaturedInfluencersSection } from "@/components/ui/organisms/FeaturedInfluencersSection";
 
 /**
  * Landing Page - Complete landing page with all sections
@@ -18,6 +20,26 @@ export default function LandingPage() {
 	const handleBrandSignup = () => {
 		console.log('Navigate to brand signup');
 		// Navigate to /signup-brand
+	};
+
+	const handleSearch = (query: string) => {
+		console.log('Search query:', query);
+		// Navigate to /search?q=query or handle search
+	};
+
+	const handleFilterClick = () => {
+		console.log('Filter button clicked');
+		// Open filter modal
+	};
+
+	const handleCategoryClick = (category: string) => {
+		console.log('Category clicked:', category);
+		// Navigate to /browse?category=category
+	};
+
+	const handleViewAllFeatured = () => {
+		console.log('View All Featured clicked');
+		// Navigate to /featured or /browse?featured=true
 	};
 
 	return (
@@ -39,15 +61,32 @@ export default function LandingPage() {
 				/>
 			</div>
 
-			{/* Statistics Section */}
-			<div className="relative z-10">
-				<StatsSection />
-			</div>
+		{/* Statistics Section */}
+		<div className="relative z-10">
+			<StatsSection />
+		</div>
 
-			{/* Hey FAM Section - Below Stats */}
-			<div className="relative z-10 bg-white">
-				<HeyFamSection />
-			</div>
+		{/* Search Connect Collaborate Section - Below Stats */}
+		<div className="relative z-10 bg-white" style={{ 
+			paddingTop: 'clamp(40px, 8vh, 60px)',
+			paddingBottom: 'clamp(20px, 4vh, 30px)', // Reduced bottom padding
+		}}>
+			<SearchConnectSection 
+				onSearch={handleSearch}
+				onFilterClick={handleFilterClick}
+				onCategoryClick={handleCategoryClick}
+			/>
+		</div>
+
+		{/* Hey FAM Section - Below Search Connect */}
+		<div className="relative z-10 bg-white">
+			<HeyFamSection />
+		</div>
+
+		{/* Featured Influencers Section - Below Hey FAM */}
+		<div className="relative z-10 bg-white">
+			<FeaturedInfluencersSection onViewAll={handleViewAllFeatured} />
+		</div>
 		</div>
 	);
 }

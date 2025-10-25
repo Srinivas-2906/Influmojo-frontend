@@ -124,42 +124,65 @@ export const HeyFamSection = ({ className }: HeyFamSectionProps) => {
     <section 
       className={cn('w-full px-4 md:px-[74px]', className)}
       style={{
-        paddingTop: 'clamp(40px, 8.66vh, 64px)',      // Top spacing to separate from Stats section
+        paddingTop: 'clamp(20px, 4.06vh, 30px)',      // Reduced top spacing
         paddingBottom: 'clamp(40px, 8.66vh, 64px)',   // Bottom spacing
       }}
     >
       <div className="max-w-[1440px] mx-auto">
-        {/* Platform wise Influencers Button - Exact Figma specs */}
+        {/* Platform wise Influencers Button - Matching Category wise Influencers style */}
         <button
-          className="rounded-[100px] bg-secondary text-white font-poppins font-semibold mb-6"
+          className="font-poppins font-semibold text-white transition-all duration-200 hover:opacity-90"
           style={{
-            width: '254px',
-            height: '39px',
-            padding: '10px 24px',
-            fontSize: '14px',
-            lineHeight: '19px',
+            width: 'auto',
+            height: 'clamp(34px, 5.28vh, 39px)', // 39/739 = 5.28vh
+            background: '#F37135',
+            borderRadius: '100px',
+            padding: 'clamp(8px, 1.35vh, 10px) clamp(12px, 1.3vw, 16px)', // Same as Category button
+            fontSize: 'clamp(12px, 2.17vh, 16px)', // 16/739 = 2.17vh
+            lineHeight: '120%',
+            marginBottom: 'clamp(12px, 2.44vh, 18px)', // Reduced spacing below button
           }}
         >
           Platform wise Influencers
         </button>
 
-        {/* Heading - Exact Figma specs */}
-        <h2
-          className="font-poppins font-bold text-tertiary mb-8"
+        {/* Heading - Two different fonts */}
+        <div
           style={{
-            width: '640px',
-            maxWidth: '100%',
-            fontSize: '30px',
-            lineHeight: '150%',
-            letterSpacing: '0%',
+            maxWidth: 'clamp(500px, 44.44vw, 640px)', // 640/1440 = 44.44vw
+            marginBottom: 'clamp(16px, 3.25vh, 24px)', // Reduced spacing below heading
           }}
         >
-          Hey FAM, Ready for Your Next Obsession?{' '}
-          <span className="block">Meet Our Top Influencers.</span>
-        </h2>
+          {/* First part - Poppins Bold */}
+          <h2
+            className="font-poppins font-bold"
+            style={{
+              fontSize: 'clamp(20px, 4.06vh, 30px)', // 30/739 = 4.06vh
+              lineHeight: '150%',
+              letterSpacing: '0%',
+              color: '#20536D', // Dark teal for white background
+            }}
+          >
+            Hey FAM, Ready for Your Next Obsession?
+          </h2>
+          
+          {/* Second part - Alice Regular */}
+          <h3
+            className="font-alice"
+            style={{
+              fontSize: 'clamp(18px, 3.25vh, 24px)', // 24/739 = 3.25vh
+              fontWeight: 400,
+              lineHeight: '150%',
+              letterSpacing: '0%',
+              color: '#20536D', // Dark teal for white background
+            }}
+          >
+            Meet Our Top Influencers.
+          </h3>
+        </div>
 
-        {/* Platform Filters */}
-        <div className="mb-12">
+        {/* Platform Filters - Above cards with proper spacing */}
+        <div style={{ marginBottom: 'clamp(12px, 2.44vh, 18px)' }}>
           <PlatformFilter
             selectedPlatform={selectedPlatform}
             onPlatformChange={setSelectedPlatform}
@@ -171,10 +194,11 @@ export const HeyFamSection = ({ className }: HeyFamSectionProps) => {
           {/* Scrollable Cards Container */}
           <div
             ref={scrollContainerRef}
-            className="flex overflow-hidden scrollbar-hide pb-8"
+            className="flex overflow-hidden scrollbar-hide"
             style={{
               gap: '24px',
               scrollBehavior: 'smooth',
+              paddingBottom: '18px', // Minimal bottom padding
             }}
           >
             {influencers.map((influencer) => (
@@ -199,57 +223,50 @@ export const HeyFamSection = ({ className }: HeyFamSectionProps) => {
             ))}
           </div>
 
-          {/* Navigation Arrows */}
-          <div className="flex justify-center gap-4 mt-8">
+          {/* Navigation Arrows - Almost touching cards */}
+          <div 
+            className="flex justify-center"
+            style={{
+              gap: '24px', // Same gap as cards
+              marginTop: '2px', // Almost touching cards
+            }}
+          >
             <button
               onClick={() => scroll('left')}
               disabled={currentPage === 0}
-              className="w-12 h-12 rounded-full border-2 border-tertiary text-tertiary hover:bg-tertiary hover:text-white transition-all duration-200 flex items-center justify-center disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:text-tertiary"
-              aria-label="Previous"
+              className="rounded-[100px] overflow-hidden flex items-center justify-center flex-shrink-0 hover:opacity-90 hover:scale-105 transition-all duration-200 border-0 p-0 cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:scale-100"
+              style={{
+                width: 'clamp(28px, 4.06vh, 30px)', // Reduced from 34px
+                height: 'clamp(28px, 4.06vh, 30px)',
+                background: 'transparent',
+              }}
             >
-              <svg
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-              >
-                <path d="M15 18l-6-6 6-6" />
-              </svg>
+              <img
+                src="/arrowprev.png"
+                alt="Previous"
+                className="w-full h-full object-cover pointer-events-none"
+              />
             </button>
 
             <button
               onClick={() => scroll('right')}
               disabled={currentPage >= totalPages - 1}
-              className="w-12 h-12 rounded-full border-2 border-tertiary text-tertiary hover:bg-tertiary hover:text-white transition-all duration-200 flex items-center justify-center disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:text-tertiary"
-              aria-label="Next"
+              className="rounded-[100px] overflow-hidden flex items-center justify-center flex-shrink-0 hover:opacity-90 hover:scale-105 transition-all duration-200 border-0 p-0 cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:scale-100"
+              style={{
+                width: 'clamp(28px, 4.06vh, 30px)', // Reduced from 34px
+                height: 'clamp(28px, 4.06vh, 30px)',
+                background: 'transparent',
+              }}
             >
-              <svg
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-              >
-                <path d="M9 18l6-6-6-6" />
-              </svg>
+              <img
+                src="/arrownext.png"
+                alt="Next"
+                className="w-full h-full object-cover pointer-events-none"
+              />
             </button>
           </div>
 
-          {/* Page Indicator */}
-          <div className="flex justify-center gap-2 mt-4">
-            {Array.from({ length: totalPages }).map((_, index) => (
-              <div
-                key={index}
-                className={cn(
-                  'w-2 h-2 rounded-full transition-all duration-200',
-                  currentPage === index ? 'bg-secondary w-6' : 'bg-gray-300'
-                )}
-              />
-            ))}
-          </div>
+          {/* Page Indicator - Removed as requested */}
         </div>
       </div>
     </section>

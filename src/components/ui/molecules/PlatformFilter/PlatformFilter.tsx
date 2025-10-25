@@ -5,10 +5,38 @@ import { cn } from '@/lib/utils';
 import { PlatformFilterProps } from './PlatformFilter.types';
 
 const platforms = [
-  { id: 'youtube', name: 'YouTube', icon: '▶️', bgColor: 'bg-[#0F4C5C]', textColor: 'text-white' },
-  { id: 'instagram', name: 'Instagram', icon: '📷', bgColor: 'bg-white', textColor: 'text-black' },
-  { id: 'facebook', name: 'Facebook', icon: 'f', bgColor: 'bg-white', textColor: 'text-black' },
-  { id: 'linkedin', name: 'LinkedIn', icon: 'in', bgColor: 'bg-white', textColor: 'text-black' },
+  { 
+    id: 'youtube', 
+    name: 'YouTube', 
+    icon: '/assets/icons/pyoutube.png',
+    background: '#20536D',
+    border: 'none',
+    textColor: '#FFFFFF',
+  },
+  { 
+    id: 'instagram', 
+    name: 'Instagram', 
+    icon: '/assets/icons/pInstagram.png',
+    background: '#FFFFFF',
+    border: '2px solid #20536D',
+    textColor: '#20536D',
+  },
+  { 
+    id: 'facebook', 
+    name: 'Facebook', 
+    icon: '/assets/icons/pFacebook.png',
+    background: '#FFFFFF',
+    border: '2px solid #20536D',
+    textColor: '#20536D',
+  },
+  { 
+    id: 'linkedin', 
+    name: 'LinkedIn', 
+    icon: '/assets/icons/pLinkedin.png',
+    background: '#FFFFFF',
+    border: '2px solid #20536D',
+    textColor: '#20536D',
+  },
 ];
 
 export const PlatformFilter = ({ 
@@ -17,7 +45,12 @@ export const PlatformFilter = ({
   className 
 }: PlatformFilterProps) => {
   return (
-    <div className={cn('flex gap-4 flex-wrap', className)}>
+    <div 
+      className={cn('flex scrollbar-hide', className)}
+      style={{
+        gap: 'clamp(16px, 1.67vw, 24px)', // Same gap as cards
+      }}
+    >
       {platforms.map((platform) => {
         const isSelected = selectedPlatform === platform.id;
         
@@ -25,21 +58,27 @@ export const PlatformFilter = ({
           <button
             key={platform.id}
             onClick={() => onPlatformChange?.(platform.id)}
-            className={cn(
-              'rounded-[100px] font-poppins font-semibold',
-              'px-6 py-3 flex items-center gap-3',
-              'transition-all duration-200 hover:opacity-90',
-              'border-2',
-              platform.bgColor,
-              platform.textColor,
-              isSelected ? 'border-secondary' : 'border-transparent'
-            )}
+            className="font-poppins font-semibold flex items-center justify-center gap-3 transition-all duration-200 hover:opacity-90"
             style={{
-              fontSize: '16px',
-              lineHeight: '24px',
+              width: 'calc((100% - 72px) / 4)', // Same width as cards (4 tabs like 4 cards)
+              height: 'clamp(56px, 8.66vh, 64px)', // 64/739 = 8.66vh
+              background: platform.background,
+              border: platform.border,
+              borderRadius: '14px',
+              color: platform.textColor,
+              fontSize: 'clamp(13px, 2.17vh, 16px)',
+              lineHeight: '120%',
+              flexShrink: 0, // Don't shrink
             }}
           >
-            <span className="text-xl">{platform.icon}</span>
+            <img
+              src={platform.icon}
+              alt={platform.name}
+              style={{
+                width: 'clamp(20px, 3.25vh, 24px)',
+                height: 'clamp(20px, 3.25vh, 24px)',
+              }}
+            />
             <span>{platform.name}</span>
           </button>
         );
