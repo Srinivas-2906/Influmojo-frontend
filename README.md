@@ -1,6 +1,19 @@
 # Influmojo Frontend
 
-Built with **Next.js 14**, **Redux Toolkit**, and **Atomic Design System**.
+> **Modern frontend built with Atomic Design System, Redux Toolkit, and Next.js 14**
+
+🎨 **Atomic Design** | ⚡ **Redux Toolkit** | 📱 **Responsive** | 🎯 **Type-Safe**
+
+---
+
+## 📚 Documentation
+
+- **[📖 Development Guide](./DEVELOPMENT_GUIDE.md)** - Complete guide for building components
+- **[🎯 Landing Page Setup](./LANDING_PAGE_SETUP.md)** - Landing page implementation
+- **[🎨 Hey FAM Section](./HEY_FAM_SECTION_COMPLETE.md)** - Influencer cards section
+- **[🏛️ Component Guides](./src/components/ui/)** - Individual component docs
+
+---
 
 ## 🏗️ Project Structure
 
@@ -38,52 +51,151 @@ frontend/
 └── ...config files
 ```
 
-## 🚀 Getting Started
+## 🚀 Quick Start
 
 ### Prerequisites
 - Node.js 18+ 
 - npm or yarn
+- Git
 
 ### Installation
 
 ```bash
-# Install dependencies
+# 1. Navigate to frontend
+cd frontend
+
+# 2. Install dependencies
 npm install
 
-# Copy environment template
-cp .env.template .env.local
-# Edit .env.local with your values
+# 3. Setup environment (optional)
+# Copy .env.template to .env.local and add your values
 
-# Run development server
+# 4. Run development server
 npm run dev
 ```
 
-Visit [http://localhost:3000](http://localhost:3000)
+**Visit:** [http://localhost:3000](http://localhost:3000)
+
+### Project URLs
+- `/` - Redirects to landing
+- `/landing` - Main landing page with hero + Hey FAM section
+- `/hey-fam-demo` - Demo of influencer cards section
+
+---
+
+## ✨ What's Built
+
+### **Organisms (Complex UI Sections):**
+- ✅ **Navbar** - Glass morphism navbar with gradient border
+- ✅ **HeroSection** - Reusable hero with background, navbar, login
+- ✅ **HeyFamSection** - Influencer cards carousel with pagination
+
+### **Features (Business Logic Components):**
+- ✅ **OtpModal** - Authentication with OTP flow
+- ✅ **InfluencerCard** - Vertical content card with metrics
+
+### **Molecules (Simple Combinations):**
+- ✅ **PlatformFilter** - Platform selection buttons
+
+### **Atoms (Basic UI):**
+- ✅ **PillButton** - Rounded pill-shaped button
+
+### **Infrastructure:**
+- ✅ **Redux Store** - Auth & user state management
+- ✅ **React Query** - API data fetching setup
+- ✅ **Services** - All backend integrations (copied from legacy)
+- ✅ **Utils** - Helper functions (formatting, validation, etc.)
+- ✅ **Types** - TypeScript definitions
+
+---
+
+## 🎨 Design System
+
+### Colors
+```css
+primary:    #ffffff  /* White */
+secondary:  #f37135  /* Orange */
+tertiary:   #20536d  /* Dark Blue/Teal */
+textDark:   #1A1D1F  /* Almost Black */
+textGray:   #6B7280  /* Gray */
+chipBlue:   #aad6f3  /* Light Blue */
+chipYellow: #ffd365  /* Light Yellow */
+```
+
+### Typography
+- **Primary:** Poppins (400, 500, 600, 700)
+- **Secondary:** Alice (400, italic)
+
+### Spacing & Effects
+- **Border Radius:** 16px (xl), 24px (2xl), 100px (pill)
+- **Shadows:** soft, medium
+- **Gradients:** Primary (orange), Secondary (blue)
+
+---
+
+## 🚀 Getting Started
 
 ## 📝 Development Guidelines
 
-### State Management
-- **MANDATORY:** Use Redux Toolkit for all state management
-- Use React Query for server state and API caching
-- Redux slices in `src/store/slices/`
-- Custom hooks in `src/hooks/features/`
+### **🔴 MANDATORY: Redux Toolkit**
+All state management MUST use Redux Toolkit:
+- ✅ Auth state, user profile, cart, orders, UI state
+- ✅ Redux slices in `src/store/slices/`
+- ✅ Custom hooks in `src/hooks/features/`
+- ❌ NO Context API for complex state
+- ❌ NO Zustand, MobX, or other state managers
 
-### Component Structure
-Each component follows this pattern:
+Use React Query for:
+- ✅ Server state and API caching
+- ✅ Data fetching and mutations
+
+### **Component Pattern (3-File Structure)**
+Every component MUST have these 3 files:
 ```
 ComponentName/
-├── ComponentName.tsx       # Component implementation
-├── ComponentName.types.ts  # TypeScript interfaces
-├── index.ts                # Clean exports
-└── README.md              # Usage docs (optional)
+├── ComponentName.tsx       # Implementation
+├── ComponentName.types.ts  # TypeScript types
+└── index.ts                # Clean exports
 ```
 
-### Code Standards
-- TypeScript strict mode enabled
-- Use named exports (not default exports)
-- Props interfaces must end with 'Props' suffix
-- Use async/await over .then()
-- Mobile-first responsive design
+### **Code Standards**
+- ✅ TypeScript strict mode enabled
+- ✅ Use **named exports** (NOT default exports)
+- ✅ Props interfaces must end with **'Props'** suffix
+- ✅ Use **async/await** over .then()
+- ✅ **Mobile-first** responsive design
+- ✅ Use **'use client'** for interactive components
+- ✅ Use **clamp()** for responsive sizing
+
+### **Responsive Design**
+```tsx
+// Use clamp() for fluid sizing
+style={{ fontSize: 'clamp(12px, 2vw, 16px)' }}
+style={{ padding: 'clamp(8px, 2vh, 16px)' }}
+
+// Or Tailwind breakpoints
+className="text-sm md:text-base lg:text-lg"
+```
+
+---
+
+## 📖 For New Developers
+
+### **Start Here:**
+1. Read **[DEVELOPMENT_GUIDE.md](./DEVELOPMENT_GUIDE.md)** - Complete development guide
+2. Explore existing components in `src/components/`
+3. Check component README files for usage examples
+4. Follow the 3-file component pattern
+5. Use design tokens from `tailwind.config.js`
+
+### **Building Your First Component:**
+See the [Development Guide](./DEVELOPMENT_GUIDE.md) for step-by-step instructions.
+
+### **Component Examples:**
+- **Navbar** - Glass morphism, gradient borders, responsive
+- **InfluencerCard** - Media cards, overlays, metrics
+- **HeyFamSection** - Carousels, pagination, filtering
+- **HeroSection** - Reusable hero sections
 
 ## 🎨 Atomic Design System
 

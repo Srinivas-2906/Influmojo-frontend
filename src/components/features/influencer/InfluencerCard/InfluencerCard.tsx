@@ -1,0 +1,243 @@
+'use client';
+
+import React, { useState } from 'react';
+import Image from 'next/image';
+import { cn } from '@/lib/utils';
+import { InfluencerCardProps } from './InfluencerCard.types';
+
+export const InfluencerCard = ({
+  mediaUrl,
+  mediaType = 'image',
+  title,
+  category,
+  creatorName,
+  likes,
+  views,
+  profileImage,
+  className,
+}: InfluencerCardProps) => {
+  const [isPaused, setIsPaused] = useState(false);
+  const [isMuted, setIsMuted] = useState(true);
+
+  const formatCount = (count: number) => {
+    if (count >= 1000000) {
+      return `${(count / 1000000).toFixed(1)}M`;
+    }
+    if (count >= 1000) {
+      return `${(count / 1000).toFixed(0)}K`;
+    }
+    return count.toString();
+  };
+
+  return (
+    <div
+      className={cn(
+        'relative rounded-2xl overflow-hidden',
+        'bg-[#CFCFCF]',
+        className
+      )}
+      style={{
+        aspectRatio: '309 / 548',
+        height: 'clamp(400px, 70vh, 548px)',
+        maxHeight: '548px',
+      }}
+    >
+      {/* Media Content */}
+      <div className="relative w-full h-full">
+        {mediaType === 'gif' ? (
+          <img
+            src={mediaUrl}
+            alt={title}
+            className="w-full h-full object-cover"
+          />
+        ) : (
+          <Image
+            src={mediaUrl}
+            alt={title}
+            fill
+            className="object-cover"
+          />
+        )}
+
+        {/* Top Controls - Responsive */}
+        <div
+          className="absolute z-10 flex items-center rounded-[100px]"
+          style={{
+            top: 'clamp(8px, 1.5vh, 12px)',
+            left: 'clamp(8px, 1.5vh, 12px)',
+            padding: '4px',
+            gap: 'clamp(4px, 0.7vh, 6px)',
+            background: '#FFFFFF26',
+            backdropFilter: 'blur(4px)',
+          }}
+        >
+          {/* Play/Pause Icon */}
+          <button
+            onClick={() => setIsPaused(!isPaused)}
+            className="flex items-center justify-center hover:opacity-80 transition-opacity"
+            style={{
+              width: 'clamp(18px, 3vh, 22px)',
+              height: 'clamp(18px, 3vh, 22px)',
+            }}
+          >
+            <img
+              src="/play.png"
+              alt={isPaused ? 'Play' : 'Pause'}
+              className="w-full h-full object-contain"
+            />
+          </button>
+
+          {/* Volume Icon */}
+          <button
+            onClick={() => setIsMuted(!isMuted)}
+            className="flex items-center justify-center hover:opacity-80 transition-opacity"
+            style={{
+              width: 'clamp(18px, 3vh, 22px)',
+              height: 'clamp(18px, 3vh, 22px)',
+            }}
+          >
+            <img
+              src="/volume.png"
+              alt={isMuted ? 'Unmute' : 'Mute'}
+              className="w-full h-full object-contain"
+            />
+          </button>
+        </div>
+
+        {/* Bottom Gradient Overlay - Responsive */}
+        <div
+          className="absolute left-0 right-0 bottom-0 z-10"
+          style={{
+            height: 'clamp(120px, 30%, 164px)',
+            background: 'linear-gradient(182.23deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.3) 30%, #000000 70%, #000000 100%)',
+          }}
+        />
+
+        {/* Bottom Info Section - Responsive */}
+        <div className="absolute left-0 right-0 z-20" style={{ bottom: 'clamp(12px, 2.5vh, 20px)' }}>
+          <div className="px-3 relative" style={{ padding: 'clamp(8px, 1.5vh, 16px)' }}>
+            {/* Left Side: Circle + Title + Tag + Author */}
+            <div className="flex flex-col" style={{ gap: 'clamp(2px, 0.5vh, 4px)' }}>
+              {/* Row 1: Circle + Title + Tag (horizontal) */}
+              <div className="flex items-center" style={{ gap: 'clamp(4px, 1vh, 8px)' }}>
+                {/* Profile Circle */}
+                <div
+                  className="rounded-full overflow-hidden bg-white flex-shrink-0"
+                  style={{
+                    width: 'clamp(24px, 4vh, 32px)',
+                    height: 'clamp(24px, 4vh, 32px)',
+                  }}
+                >
+                  {profileImage ? (
+                    <Image
+                      src={profileImage}
+                      alt={creatorName}
+                      width={32}
+                      height={32}
+                      className="object-cover w-full h-full"
+                    />
+                  ) : (
+                    <div className="w-full h-full bg-white" />
+                  )}
+                </div>
+
+                {/* Title */}
+                <span 
+                  className="font-poppins font-semibold text-white"
+                  style={{ 
+                    fontSize: 'clamp(11px, 1.8vh, 13px)',
+                    lineHeight: '100%',
+                  }}
+                >
+                  {title}
+                </span>
+
+                {/* Category Tag */}
+                <div 
+                  className="rounded-full bg-gray-600/90"
+                  style={{
+                    padding: 'clamp(2px, 0.5vh, 4px) clamp(6px, 1vh, 10px)',
+                  }}
+                >
+                  <span 
+                    className="font-poppins font-medium text-white"
+                    style={{ 
+                      fontSize: 'clamp(8px, 1.2vh, 9px)',
+                      lineHeight: '100%',
+                    }}
+                  >
+                    {category}
+                  </span>
+                </div>
+              </div>
+
+              {/* Row 2: Creator Name */}
+              <p 
+                className="font-poppins font-medium text-white/80"
+                style={{ 
+                  fontSize: 'clamp(9px, 1.5vh, 11px)',
+                  lineHeight: '100%',
+                }}
+              >
+                by {creatorName}
+              </p>
+            </div>
+
+            {/* Right Side: Metrics (Absolutely positioned) */}
+            <div 
+              className="absolute flex flex-col items-center"
+              style={{
+                bottom: 'clamp(1px, 0.3vh, 2px)',
+                right: 'clamp(12px, 2vh, 16px)',
+                gap: 'clamp(10px, 2vh, 14px)',
+              }}
+            >
+              {/* Likes */}
+              <div className="flex flex-col items-center" style={{ gap: 'clamp(2px, 0.5vh, 4px)' }}>
+                <img 
+                  src="/favorite.png" 
+                  alt="Likes"
+                  style={{ 
+                    width: 'clamp(18px, 3vh, 24px)',
+                    height: 'clamp(18px, 3vh, 24px)',
+                  }}
+                />
+                <span 
+                  className="text-white font-poppins font-semibold"
+                  style={{ 
+                    fontSize: 'clamp(10px, 1.6vh, 12px)',
+                    lineHeight: '100%',
+                  }}
+                >
+                  {formatCount(likes)}
+                </span>
+              </div>
+
+              {/* Views - "Right Eye" */}
+              <div className="flex flex-col items-center" style={{ gap: 'clamp(2px, 0.5vh, 4px)' }}>
+                <img 
+                  src="/eye.png" 
+                  alt="Views"
+                  style={{ 
+                    width: 'clamp(18px, 3vh, 24px)',
+                    height: 'clamp(18px, 3vh, 24px)',
+                  }}
+                />
+                <span 
+                  className="text-white font-poppins font-semibold"
+                  style={{ 
+                    fontSize: 'clamp(10px, 1.6vh, 12px)',
+                    lineHeight: '100%',
+                  }}
+                >
+                  {formatCount(views)}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
