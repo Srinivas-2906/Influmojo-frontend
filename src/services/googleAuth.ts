@@ -90,7 +90,7 @@ class GoogleAuthService {
     if (!this.googleClientId) {
       try {
         const config = await loadRuntimeConfig();
-        this.googleClientId = config.GOOGLE_CLIENT_ID || '';
+        this.googleClientId = config?.GOOGLE_CLIENT_ID || '';
       } catch (error) {
         console.warn('⚠️ Failed to load runtime config, falling back to build-time config:', error);
         this.googleClientId = ENV.GOOGLE_CLIENT_ID || '';
