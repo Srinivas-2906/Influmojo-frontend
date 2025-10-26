@@ -10,6 +10,8 @@ import { SearchConnectSection } from "@/components/ui/organisms/SearchConnectSec
 import { HeyFamSection } from "@/components/ui/organisms/HeyFamSection";
 import { FeaturedInfluencersSection } from "@/components/ui/organisms/FeaturedInfluencersSection";
 import { AvailableCampaignsSection } from "@/components/ui/organisms/AvailableCampaignsSection";
+import { AppDownloadSection } from "@/components/ui/organisms/AppDownloadSection";
+import { Footer } from "@/components/ui/organisms/Footer";
 
 /**
  * Landing Page - Complete landing page with all sections
@@ -73,6 +75,16 @@ export default function LandingPage() {
 	const handleCampaignLike = (campaignId: number | string) => {
 		console.log('Toggle like campaign:', campaignId);
 		// Toggle like state in Redux or API
+	};
+
+	const handleGooglePlayClick = () => {
+		console.log('Navigate to Google Play Store');
+		// Open Google Play Store link
+	};
+
+	const handleAppStoreClick = () => {
+		console.log('Navigate to App Store');
+		// Open App Store link
 	};
 
 	return (
@@ -143,6 +155,25 @@ export default function LandingPage() {
 				onHowItWorks={handleInfluencerHowItWorks}
 			/>
 		</div>
+
+		{/* App Download Section - Above Footer */}
+		<div className="relative z-10">
+			<AppDownloadSection 
+				onGooglePlayClick={handleGooglePlayClick}
+				onAppStoreClick={handleAppStoreClick}
+			/>
+		</div>
+
+		{/* White Space Gap */}
+		<div 
+			className="relative z-10 bg-white" 
+			style={{ 
+				height: 'clamp(40px, 7.31vh, 54px)', // ~54px white gap
+			}} 
+		/>
+
+		{/* Footer Section */}
+		<Footer />
 		</div>
 	);
 }

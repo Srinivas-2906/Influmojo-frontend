@@ -8,7 +8,7 @@ const platforms = [
   { 
     id: 'youtube', 
     name: 'YouTube', 
-    icon: '/assets/icons/pyoutube.png',
+    icon: '/assets/icons/youtube-fam.png',
     background: '#20536D',
     border: 'none',
     textColor: '#FFFFFF',
@@ -16,7 +16,7 @@ const platforms = [
   { 
     id: 'instagram', 
     name: 'Instagram', 
-    icon: '/assets/icons/pInstagram.png',
+    icon: '/assets/icons/insta-fam.png',
     background: '#FFFFFF',
     border: '2px solid #20536D',
     textColor: '#20536D',
@@ -24,7 +24,7 @@ const platforms = [
   { 
     id: 'facebook', 
     name: 'Facebook', 
-    icon: '/assets/icons/pFacebook.png',
+    icon: '/assets/icons/facebook-fam.png',
     background: '#FFFFFF',
     border: '2px solid #20536D',
     textColor: '#20536D',
@@ -32,7 +32,7 @@ const platforms = [
   { 
     id: 'linkedin', 
     name: 'LinkedIn', 
-    icon: '/assets/icons/pLinkedin.png',
+    icon: '/assets/icons/linkedin-fam.png',
     background: '#FFFFFF',
     border: '2px solid #20536D',
     textColor: '#20536D',
@@ -58,7 +58,7 @@ export const PlatformFilter = ({
           <button
             key={platform.id}
             onClick={() => onPlatformChange?.(platform.id)}
-            className="font-poppins font-semibold flex items-center justify-center gap-3 transition-all duration-200 hover:opacity-90"
+            className="font-poppins font-semibold flex items-center justify-center transition-all duration-200 hover:opacity-90"
             style={{
               width: 'calc((100% - 72px) / 4)', // Same width as cards (4 tabs like 4 cards)
               height: 'clamp(56px, 8.66vh, 64px)', // 64/739 = 8.66vh
@@ -69,6 +69,7 @@ export const PlatformFilter = ({
               fontSize: 'clamp(13px, 2.17vh, 16px)',
               lineHeight: '120%',
               flexShrink: 0, // Don't shrink
+              gap: 'clamp(4px, 0.81vh, 6px)', // Reduced gap between icon and text
             }}
           >
             <img

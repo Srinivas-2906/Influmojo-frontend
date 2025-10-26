@@ -83,7 +83,7 @@ export const SearchBar = ({
           }}
         >
           <img 
-            src="/search.png" 
+            src="/assets/icons/search.png" 
             alt="Search"
             className="w-full h-full object-contain"
           />
@@ -102,7 +102,7 @@ export const SearchBar = ({
         }}
       >
         <img 
-          src="/settings.png" 
+          src="/assets/icons/settings.png" 
           alt="Filter Settings"
           className="w-full h-full object-cover pointer-events-none"
         />

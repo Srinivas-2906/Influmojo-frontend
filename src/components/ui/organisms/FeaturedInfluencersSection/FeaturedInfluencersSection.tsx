@@ -2,7 +2,7 @@
 
 import React, { useState, useRef } from 'react';
 import { cn } from '@/lib/utils';
-import { InfluencerCard } from '@/components/features/influencer/InfluencerCard';
+import { FeaturedInfluencerCard } from '@/components/features/influencer/FeaturedInfluencerCard';
 import { FeaturedInfluencersSectionProps } from './FeaturedInfluencersSection.types';
 
 export const FeaturedInfluencersSection = ({ 
@@ -14,67 +14,73 @@ export const FeaturedInfluencersSection = ({
 
   const CARDS_PER_PAGE = 4;
 
-  // Sample data - same as HeyFamSection
+  // Sample data - with platform for social chips
   const influencers = [
     {
       id: 1,
-      mediaUrl: '/card1.gif',
+      mediaUrl: '/assets/gifs/card1.gif',
       mediaType: 'gif' as const,
       title: 'Hey Whats UP',
       category: 'Education',
       creatorName: 'Alex Johnson',
       likes: 125000,
       views: 450000,
+      platform: 'instagram' as const,
     },
     {
       id: 2,
-      mediaUrl: '/card1.gif',
+      mediaUrl: '/assets/gifs/card1.gif',
       mediaType: 'gif' as const,
       title: 'MADEIRA',
       category: 'Travel',
       creatorName: 'Sarah Williams',
       likes: 200000,
       views: 650000,
+      platform: 'facebook' as const,
     },
     {
       id: 3,
-      mediaUrl: '/card1.gif',
+      mediaUrl: '/assets/gifs/card1.gif',
       mediaType: 'gif' as const,
       title: 'Hey Whats UP',
       category: 'Education',
       creatorName: 'Alex Johnson',
       likes: 125000,
       views: 450000,
+      platform: 'youtube' as const,
     },
     {
       id: 4,
-      mediaUrl: '/card1.gif',
+      mediaUrl: '/assets/gifs/card1.gif',
       mediaType: 'gif' as const,
       title: 'Dream the folklore',
       category: 'Lifestyle',
       creatorName: 'Mike Chen',
       likes: 180000,
       views: 520000,
+      platform: 'linkedin' as const,
     },
     {
       id: 5,
-      mediaUrl: '/card1.gif',
+      mediaUrl: '/assets/gifs/card1.gif',
       mediaType: 'gif' as const,
       title: 'MADEIRA',
       category: 'Travel',
       creatorName: 'Sarah Williams',
       likes: 200000,
       views: 650000,
+      platform: 'instagram' as const,
     },
     {
       id: 6,
-      mediaUrl: '/card1.gif',
+      mediaUrl: '/assets/gifs/card1.gif',
       mediaType: 'gif' as const,
       title: 'Tech Talk',
       category: 'Technology',
       creatorName: 'Emma Davis',
       likes: 150000,
       views: 480000,
+      platform: 'facebook' as const,
     },
   ];
 
@@ -198,13 +204,13 @@ export const FeaturedInfluencersSection = ({
                 disabled={currentPage === 0}
                 className="rounded-[100px] overflow-hidden flex items-center justify-center flex-shrink-0 hover:opacity-90 hover:scale-105 transition-all duration-200 border-0 p-0 cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:scale-100"
                 style={{
-                  width: 'clamp(28px, 4.06vh, 30px)',
-                  height: 'clamp(28px, 4.06vh, 30px)',
+                  width: 'clamp(32px, 5.41vh, 40px)', // Increased size
+                  height: 'clamp(32px, 5.41vh, 40px)',
                   background: 'transparent',
                 }}
               >
                 <img
-                  src="/arrowprev.png"
+                  src="/assets/icons/arrowprev.png"
                   alt="Previous"
                   className="w-full h-full object-cover pointer-events-none"
                 />
@@ -215,13 +221,13 @@ export const FeaturedInfluencersSection = ({
                 disabled={currentPage >= totalPages - 1}
                 className="rounded-[100px] overflow-hidden flex items-center justify-center flex-shrink-0 hover:opacity-90 hover:scale-105 transition-all duration-200 border-0 p-0 cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:scale-100"
                 style={{
-                  width: 'clamp(28px, 4.06vh, 30px)',
-                  height: 'clamp(28px, 4.06vh, 30px)',
+                  width: 'clamp(32px, 5.41vh, 40px)', // Increased size
+                  height: 'clamp(32px, 5.41vh, 40px)',
                   background: 'transparent',
                 }}
               >
                 <img
-                  src="/arrownext.png"
+                  src="/assets/icons/arrownext.png"
                   alt="Next"
                   className="w-full h-full object-cover pointer-events-none"
                 />
@@ -250,7 +256,7 @@ export const FeaturedInfluencersSection = ({
                   width: 'calc((100% - 72px) / 4)', // 4 cards with gaps
                 }}
               >
-                <InfluencerCard
+                <FeaturedInfluencerCard
                   mediaUrl={influencer.mediaUrl}
                   mediaType={influencer.mediaType}
                   title={influencer.title}
@@ -258,6 +264,7 @@ export const FeaturedInfluencersSection = ({
                   creatorName={influencer.creatorName}
                   likes={influencer.likes}
                   views={influencer.views}
+                  platform={influencer.platform}
                   className="w-full"
                 />
               </div>

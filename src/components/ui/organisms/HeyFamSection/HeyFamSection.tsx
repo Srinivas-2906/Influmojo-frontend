@@ -19,7 +19,7 @@ export const HeyFamSection = ({ className }: HeyFamSectionProps) => {
   const influencers = [
     {
       id: 1,
-      mediaUrl: '/card1.gif',
+      mediaUrl: '/assets/gifs/card1.gif',
       mediaType: 'gif' as const,
       title: 'Hey Whats UP',
       category: 'Education',
@@ -29,7 +29,7 @@ export const HeyFamSection = ({ className }: HeyFamSectionProps) => {
     },
     {
       id: 2,
-      mediaUrl: '/card1.gif',
+      mediaUrl: '/assets/gifs/card1.gif',
       mediaType: 'gif' as const,
       title: 'Hey Whats UP',
       category: 'Education',
@@ -39,7 +39,7 @@ export const HeyFamSection = ({ className }: HeyFamSectionProps) => {
     },
     {
       id: 3,
-      mediaUrl: '/card1.gif',
+      mediaUrl: '/assets/gifs/card1.gif',
       mediaType: 'gif' as const,
       title: 'Hey Whats UP',
       category: 'Education',
@@ -49,7 +49,7 @@ export const HeyFamSection = ({ className }: HeyFamSectionProps) => {
     },
     {
       id: 4,
-      mediaUrl: '/card1.gif',
+      mediaUrl: '/assets/gifs/card1.gif',
       mediaType: 'gif' as const,
       title: 'Hey Whats UP',
       category: 'Education',
@@ -59,7 +59,7 @@ export const HeyFamSection = ({ className }: HeyFamSectionProps) => {
     },
     {
       id: 5,
-      mediaUrl: '/card1.gif',
+      mediaUrl: '/assets/gifs/card1.gif',
       mediaType: 'gif' as const,
       title: 'MADEIRA',
       category: 'Travel',
@@ -69,7 +69,7 @@ export const HeyFamSection = ({ className }: HeyFamSectionProps) => {
     },
     {
       id: 6,
-      mediaUrl: '/card1.gif',
+      mediaUrl: '/assets/gifs/card1.gif',
       mediaType: 'gif' as const,
       title: 'Dream the folklore',
       category: 'Lifestyle',
@@ -79,7 +79,7 @@ export const HeyFamSection = ({ className }: HeyFamSectionProps) => {
     },
     {
       id: 7,
-      mediaUrl: '/card1.gif',
+      mediaUrl: '/assets/gifs/card1.gif',
       mediaType: 'gif' as const,
       title: 'Tech Reviews',
       category: 'Technology',
@@ -89,7 +89,7 @@ export const HeyFamSection = ({ className }: HeyFamSectionProps) => {
     },
     {
       id: 8,
-      mediaUrl: '/card1.gif',
+      mediaUrl: '/assets/gifs/card1.gif',
       mediaType: 'gif' as const,
       title: 'Fashion Vibes',
       category: 'Fashion',
@@ -229,7 +229,7 @@ export const HeyFamSection = ({ className }: HeyFamSectionProps) => {
             className="flex justify-center"
             style={{
               gap: '24px', // Same gap as cards
-              marginTop: '2px', // Almost touching cards
+              marginTop: '0px', // Closer to cards
             }}
           >
             <button
@@ -237,13 +237,13 @@ export const HeyFamSection = ({ className }: HeyFamSectionProps) => {
               disabled={currentPage === 0}
               className="rounded-[100px] overflow-hidden flex items-center justify-center flex-shrink-0 hover:opacity-90 hover:scale-105 transition-all duration-200 border-0 p-0 cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:scale-100"
               style={{
-                width: 'clamp(28px, 4.06vh, 30px)', // Reduced from 34px
-                height: 'clamp(28px, 4.06vh, 30px)',
+                width: 'clamp(32px, 5.41vh, 40px)', // Increased size
+                height: 'clamp(32px, 5.41vh, 40px)',
                 background: 'transparent',
               }}
             >
               <img
-                src="/arrowprev.png"
+                src="/assets/icons/arrowprev.png"
                 alt="Previous"
                 className="w-full h-full object-cover pointer-events-none"
               />
@@ -254,13 +254,13 @@ export const HeyFamSection = ({ className }: HeyFamSectionProps) => {
               disabled={currentPage >= totalPages - 1}
               className="rounded-[100px] overflow-hidden flex items-center justify-center flex-shrink-0 hover:opacity-90 hover:scale-105 transition-all duration-200 border-0 p-0 cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:scale-100"
               style={{
-                width: 'clamp(28px, 4.06vh, 30px)', // Reduced from 34px
-                height: 'clamp(28px, 4.06vh, 30px)',
+                width: 'clamp(32px, 5.41vh, 40px)', // Increased size
+                height: 'clamp(32px, 5.41vh, 40px)',
                 background: 'transparent',
               }}
             >
               <img
-                src="/arrownext.png"
+                src="/assets/icons/arrownext.png"
                 alt="Next"
                 className="w-full h-full object-cover pointer-events-none"
               />

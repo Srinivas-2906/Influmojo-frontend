@@ -16,14 +16,14 @@ export const SearchConnectSection = ({
 
   // Sample categories - using the same image for all as requested
   const categories: Category[] = [
-    { id: '1', name: 'Fashion', imageUrl: '/cardfashion.jpg' },
-    { id: '2', name: 'Trainer', imageUrl: '/cardfashion.jpg' },
-    { id: '3', name: 'Yoga', imageUrl: '/cardfashion.jpg' },
-    { id: '4', name: 'Business', imageUrl: '/cardfashion.jpg' },
-    { id: '5', name: 'Beauty', imageUrl: '/cardfashion.jpg' },
-    { id: '6', name: 'Gaming', imageUrl: '/cardfashion.jpg' },
-    { id: '7', name: 'Tech', imageUrl: '/cardfashion.jpg' },
-    { id: '8', name: 'Food', imageUrl: '/cardfashion.jpg' },
+    { id: '1', name: 'Fashion', imageUrl: '/assets/media/images/cardfashion.jpg' },
+    { id: '2', name: 'Trainer', imageUrl: '/assets/media/images/cardfashion.jpg' },
+    { id: '3', name: 'Yoga', imageUrl: '/assets/media/images/cardfashion.jpg' },
+    { id: '4', name: 'Business', imageUrl: '/assets/media/images/cardfashion.jpg' },
+    { id: '5', name: 'Beauty', imageUrl: '/assets/media/images/cardfashion.jpg' },
+    { id: '6', name: 'Gaming', imageUrl: '/assets/media/images/cardfashion.jpg' },
+    { id: '7', name: 'Tech', imageUrl: '/assets/media/images/cardfashion.jpg' },
+    { id: '8', name: 'Food', imageUrl: '/assets/media/images/cardfashion.jpg' },
   ];
 
   const cardsPerPage = 6;
@@ -143,7 +143,7 @@ export const SearchConnectSection = ({
             }}
           >
             <img
-              src="/search-status 1.png"
+              src="/assets/icons/search-status 1.png"
               alt="Search"
               className="w-full h-full object-contain"
             />
@@ -162,7 +162,7 @@ export const SearchConnectSection = ({
           }}
         >
           <img
-            src="/settings.png"
+            src="/assets/icons/settings.png"
             alt="Filter Settings"
             className="w-full h-full object-cover pointer-events-none"
           />
@@ -224,7 +224,7 @@ export const SearchConnectSection = ({
               }}
             >
               <img
-                src="/arrowprev.png"
+                src="/assets/icons/arrowprev.png"
                 alt="Previous"
                 className="w-full h-full object-cover pointer-events-none"
               />
@@ -241,7 +241,7 @@ export const SearchConnectSection = ({
               }}
             >
               <img
-                src="/arrownext.png"
+                src="/assets/icons/arrownext.png"
                 alt="Next"
                 className="w-full h-full object-cover pointer-events-none"
               />

@@ -82,7 +82,7 @@ export const InfluencerCard = ({
             }}
           >
             <img
-              src="/play.png"
+              src="/assets/icons/play.png"
               alt={isPaused ? 'Play' : 'Pause'}
               className="w-full h-full object-contain"
             />
@@ -98,7 +98,7 @@ export const InfluencerCard = ({
             }}
           >
             <img
-              src="/volume.png"
+              src="/assets/icons/volume.png"
               alt={isMuted ? 'Unmute' : 'Mute'}
               className="w-full h-full object-contain"
             />
@@ -203,7 +203,7 @@ export const InfluencerCard = ({
               {/* Likes */}
               <div className="flex flex-col items-center" style={{ gap: 'clamp(2px, 0.5vh, 4px)' }}>
                 <img 
-                  src="/favorite.png" 
+                  src="/assets/icons/favorite.png" 
                   alt="Likes"
                   style={{ 
                     width: 'clamp(18px, 3vh, 24px)',
@@ -224,7 +224,7 @@ export const InfluencerCard = ({
               {/* Views - "Right Eye" */}
               <div className="flex flex-col items-center" style={{ gap: 'clamp(2px, 0.5vh, 4px)' }}>
                 <img 
-                  src="/eye.png" 
+                  src="/assets/icons/eye.png" 
                   alt="Views"
                   style={{ 
                     width: 'clamp(18px, 3vh, 24px)',

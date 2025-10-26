@@ -251,7 +251,7 @@ export const InfluencerSection = ({
                         }}
                       >
                         <img
-                          src="/play.png"
+                          src="/assets/icons/play.png"
                           alt={isPaused1 ? 'Play' : 'Pause'}
                           className="w-full h-full object-contain"
                         />
@@ -265,7 +265,7 @@ export const InfluencerSection = ({
                         }}
                       >
                         <img
-                          src="/volume.png"
+                          src="/assets/icons/volume.png"
                           alt={isMuted1 ? 'Unmute' : 'Mute'}
                           className="w-full h-full object-contain"
                         />
@@ -329,7 +329,7 @@ export const InfluencerSection = ({
                         }}
                       >
                         <img
-                          src="/play.png"
+                          src="/assets/icons/play.png"
                           alt={isPaused2 ? 'Play' : 'Pause'}
                           className="w-full h-full object-contain"
                         />
@@ -343,7 +343,7 @@ export const InfluencerSection = ({
                         }}
                       >
                         <img
-                          src="/volume.png"
+                          src="/assets/icons/volume.png"
                           alt={isMuted2 ? 'Unmute' : 'Mute'}
                           className="w-full h-full object-contain"
                         />

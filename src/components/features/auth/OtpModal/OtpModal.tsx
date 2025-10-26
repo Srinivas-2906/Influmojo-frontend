@@ -259,7 +259,7 @@ export const OtpModal = ({ onClose }: OtpModalProps) => {
                 >
                   {/* OTP Icon from Vector.png */}
                   <img 
-                    src="/Vector.png" 
+                    src="/assets/icons/Vector.png" 
                     alt="OTP" 
                     className="w-5 h-5"
                   />

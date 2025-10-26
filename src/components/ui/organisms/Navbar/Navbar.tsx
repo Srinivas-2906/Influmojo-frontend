@@ -83,7 +83,7 @@ export const Navbar = ({ onClose, onLoginClick, className = "" }: NavbarProps) =
               }}
             >
               <img
-                src="/Main Logo.png"
+                src="/assets/logo/Main Logo.png"
                 alt="Influmojo"
                 className="object-contain"
                 style={{
@@ -161,7 +161,7 @@ export const Navbar = ({ onClose, onLoginClick, className = "" }: NavbarProps) =
                 }}
               >
                 <img
-                  src="/gplay.png"
+                  src="/assets/icons/gplay.png"
                   alt="Get it on Google Play"
                   className="object-contain"
                   style={{
@@ -170,7 +170,7 @@ export const Navbar = ({ onClose, onLoginClick, className = "" }: NavbarProps) =
                   }}
                 />
                 <img
-                  src="/appstore.png"
+                  src="/assets/icons/appstore.png"
                   alt="Download on the App Store"
                   className="object-contain"
                   style={{
@@ -258,8 +258,8 @@ export const Navbar = ({ onClose, onLoginClick, className = "" }: NavbarProps) =
                 );
               })}
               <div className="pt-3 space-y-2">
-                <img src="/gplay.png" alt="Google Play" className="h-[29px] w-auto object-contain" />
-                <img src="/appstore.png" alt="App Store" className="h-[29px] w-auto object-contain" />
+                <img src="/assets/icons/gplay.png" alt="Google Play" className="h-[29px] w-auto object-contain" />
+                <img src="/assets/icons/appstore.png" alt="App Store" className="h-[29px] w-auto object-contain" />
               </div>
             </nav>
           </div>
