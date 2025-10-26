@@ -32,13 +32,14 @@ export const CTASection = ({
       <div className="max-w-[1440px] mx-auto w-full px-4 flex flex-col items-center">
         {/* Heading - "Where Brands and Influencers Grow Together" */}
         <h2
-          className="font-poppins font-medium text-tertiary text-center mb-8"
+          className="font-poppins font-bold text-tertiary text-center mb-8"
           style={{
-            width: 'clamp(300px, 60.14vw, 866px)',   // 866/1440 = 60.14vw
-            fontSize: 'clamp(24px, 4.87vh, 36px)',    // 36/739 = 4.87vh
-            lineHeight: '100%',
-            letterSpacing: '2%',
+            width: 'clamp(300px, 60.14vw, 866px)',
+            fontSize: 'clamp(20px, 4.06vh, 30px)',
+            lineHeight: '120%',
+            letterSpacing: '0%',
             maxWidth: '90%',
+            marginBottom: '4px',
           }}
         >
           {heading}

@@ -14,20 +14,24 @@ export const SearchConnectSection = ({
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const [currentPage, setCurrentPage] = useState(0);
 
-  // Sample categories - using the same image for all as requested
+  // Categories with respective images
   const categories: Category[] = [
-    { id: '1', name: 'Fashion', imageUrl: '/assets/media/images/cardfashion.jpg' },
-    { id: '2', name: 'Trainer', imageUrl: '/assets/media/images/cardfashion.jpg' },
-    { id: '3', name: 'Yoga', imageUrl: '/assets/media/images/cardfashion.jpg' },
-    { id: '4', name: 'Business', imageUrl: '/assets/media/images/cardfashion.jpg' },
-    { id: '5', name: 'Beauty', imageUrl: '/assets/media/images/cardfashion.jpg' },
-    { id: '6', name: 'Gaming', imageUrl: '/assets/media/images/cardfashion.jpg' },
-    { id: '7', name: 'Tech', imageUrl: '/assets/media/images/cardfashion.jpg' },
-    { id: '8', name: 'Food', imageUrl: '/assets/media/images/cardfashion.jpg' },
+    { id: '1', name: 'Fashion', imageUrl: '/assets/media/images/fashion.jpg' },
+    { id: '2', name: 'Trainer', imageUrl: '/assets/media/images/trainer.jpg' },
+    { id: '3', name: 'Yoga', imageUrl: '/assets/media/images/yoga.jpg' },
+    { id: '4', name: 'Business', imageUrl: '/assets/media/images/business.jpg' },
+    { id: '5', name: 'Beauty', imageUrl: '/assets/media/images/beauty.jpg' },
+    { id: '6', name: 'Gaming', imageUrl: '/assets/media/images/gaming.jpg' },
+    { id: '7', name: 'Tech', imageUrl: '/assets/media/images/tech.jpg' },
+    { id: '8', name: 'Food', imageUrl: '/assets/media/images/food.jpg' },
+    { id: '9', name: 'Fitness', imageUrl: '/assets/media/images/sports and fitness.jpg' },
+    { id: '10', name: 'Travel', imageUrl: '/assets/media/images/travel.jpg' },
+    { id: '11', name: 'Music', imageUrl: '/assets/media/images/entertainment.jpg' },
+    { id: '12', name: 'Art', imageUrl: '/assets/media/images/photography.jpg' },
   ];
 
-  const cardsPerPage = 6;
-  const totalPages = Math.ceil(categories.length / cardsPerPage);
+  const CARDS_PER_PAGE = 6;
+  const totalPages = Math.ceil(categories.length / CARDS_PER_PAGE);
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -42,21 +46,23 @@ export const SearchConnectSection = ({
       ? Math.max(0, currentPage - 1)
       : Math.min(totalPages - 1, currentPage + 1);
 
-    const scrollAmount = container.offsetWidth;
+    setCurrentPage(newPage);
+
+    // Calculate scroll amount for exactly 6 cards (one full container width)
+    const scrollAmount = newPage * container.offsetWidth;
+    
     container.scrollTo({
-      left: newPage * scrollAmount,
+      left: scrollAmount,
       behavior: 'smooth',
     });
-
-    setCurrentPage(newPage);
   };
 
   return (
     <section
       className={`relative w-full px-4 md:px-[74px] ${className}`}
       style={{
-        paddingTop: 'clamp(20px, 4.06vh, 30px)',
-        paddingBottom: 'clamp(40px, 8.66vh, 64px)',
+        paddingTop: 'clamp(30px, 4.06vh, 40px)',
+        paddingBottom: 'clamp(30px, 4.06vh, 40px)',
       }}
     >
       <div
@@ -68,29 +74,31 @@ export const SearchConnectSection = ({
       {/* Headline and Tagline */}
       <div className="text-center mb-8">
         <h2
-          className="font-bold mb-4"
+          className="font-poppins font-bold"
           style={{
-            fontFamily: 'Roboto Serif, serif',
-            fontSize: 'clamp(20px, 4.06vh, 30px)', // 30/739 = 4.06vh
-            lineHeight: '50%',
-            color: '#20536D',
+            fontSize: 'clamp(20px, 4.06vh, 30px)',
+            lineHeight: '120%',
             letterSpacing: '0%',
+            color: '#20536D',
+            marginBottom: '4px',
           }}
         >
           Search. Connect. Collaborate
         </h2>
-        <p
-          className="text-center mx-auto"
+        <h3
+          className="font-alice text-center mx-auto"
           style={{
-            fontSize: 'clamp(14px, 2.71vh, 20px)', // Increased font size
-            lineHeight: '150%',
-            color: '#6B7280',
-            maxWidth: 'clamp(320px, 50vw, 720px)', // Wider to allow natural break after "smart"
+            fontSize: 'clamp(18px, 3.25vh, 24px)',
+            lineHeight: '120%',
+            fontWeight: 400,
+            letterSpacing: '0%',
+            color: '#20536D',
+            maxWidth: 'clamp(320px, 50vw, 720px)',
           }}
         >
           Find influencers and brands that share your vibe, powered by smart <br />
           filters, verified data, and a touch of Mojo.
-        </p>
+        </h3>
       </div>
 
       {/* Search and Filter */}
@@ -211,7 +219,7 @@ export const SearchConnectSection = ({
             View All
           </button>
 
-          {/* Arrow Buttons - Full image style like filter button */}
+          {/* Arrow Buttons */}
           <div className="flex" style={{ gap: 'clamp(8px, 1.11vw, 12px)' }}>
             <button
               onClick={() => scrollToPage('left')}
@@ -232,7 +240,7 @@ export const SearchConnectSection = ({
 
             <button
               onClick={() => scrollToPage('right')}
-              disabled={currentPage === totalPages - 1}
+              disabled={currentPage >= totalPages - 1}
               className="rounded-[100px] overflow-hidden flex items-center justify-center flex-shrink-0 hover:opacity-90 hover:scale-105 transition-all duration-200 border-0 p-0 cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:scale-100"
               style={{
                 width: 'clamp(30px, 4.60vh, 34px)',
@@ -250,21 +258,29 @@ export const SearchConnectSection = ({
         </div>
       </div>
 
-      {/* Category Cards - Horizontal Scroll (6 cards at a time) */}
+      {/* Category Cards - 6 cards per page */}
       <div
         ref={scrollContainerRef}
         className="flex overflow-hidden scrollbar-hide"
         style={{
           gap: 'clamp(12px, 1.67vw, 24px)',
+          scrollBehavior: 'smooth',
         }}
       >
         {categories.map((category) => (
-          <CategoryCard
+          <div
             key={category.id}
-            categoryName={category.name}
-            imageUrl={category.imageUrl}
-            onClick={() => onCategoryClick?.(category.name)}
-          />
+            className="flex-shrink-0"
+            style={{
+              width: `calc((100% - ${(CARDS_PER_PAGE - 1) * 24}px) / ${CARDS_PER_PAGE})`,
+            }}
+          >
+            <CategoryCard
+              categoryName={category.name}
+              imageUrl={category.imageUrl}
+              onClick={() => onCategoryClick?.(category.name)}
+            />
+          </div>
         ))}
       </div>
       </div>

@@ -14,21 +14,20 @@ export const Navbar = ({ onClose, onLoginClick, className = "" }: NavbarProps) =
   ];
 
   return (
-    <div className={`w-full ${className}`} style={{ zIndex: 50 }}>
-      {/* Top gap */}
-        <div className="mt-6 md:mt-8 w-full px-1 sm:px-1 md:px-1">
-        {/* Outer pill bar (responsive width + cap) */}
+    <nav className={`fixed top-0 left-0 right-0 w-full ${className}`} style={{ zIndex: 50, paddingTop: 'clamp(12px, 2vw, 24px)' }}>
+      {/* Outer pill bar (responsive width + cap) */}
+      <div className="max-w-[1440px] mx-auto px-4 md:px-[74px]">
         <div
           className="
             mx-auto rounded-[100px]
             flex items-center overflow-visible relative
           "
           style={{
-            width: "clamp(95%, 90vw, 1400px)",
+            width: "100%",
             height: "clamp(48px, 6vw, 60px)",
-            background: "linear-gradient(135deg, rgba(68, 68, 68, 0.4) 0%, rgba(100, 100, 100, 0.3) 50%, rgba(68, 68, 68, 0.4) 100%)",
-            backdropFilter: "blur(80px) saturate(180%)",
-            WebkitBackdropFilter: "blur(80px) saturate(180%)",
+            background: "linear-gradient(135deg, rgba(68, 68, 68, 0.25) 0%, rgba(100, 100, 100, 0.2) 50%, rgba(68, 68, 68, 0.25) 100%)",
+            backdropFilter: "blur(60px) saturate(180%)",
+            WebkitBackdropFilter: "blur(60px) saturate(180%)",
             boxShadow: `
               inset 0 1px 1px rgba(255, 255, 255, 0.15),
               inset 0 -1px 1px rgba(0, 0, 0, 0.1)
@@ -239,7 +238,7 @@ export const Navbar = ({ onClose, onLoginClick, className = "" }: NavbarProps) =
 
       {/* Mobile dropdown */}
       {isMenuOpen && (
-        <div className="lg:hidden px-3 sm:px-4 md:px-6 mt-2">
+        <div className="lg:hidden px-4 md:px-[74px] mt-2">
           <div className="rounded-2xl border border-white/30 bg-white/10 backdrop-blur-[10px] shadow-[0_8px_32px_rgba(0,0,0,0.1)]">
             <nav className="space-y-2 p-4">
               {navItems.map((item) => {
@@ -280,7 +279,7 @@ export const Navbar = ({ onClose, onLoginClick, className = "" }: NavbarProps) =
             </button>
         </div>
       )}
-    </div>
+    </nav>
   );
 };
 

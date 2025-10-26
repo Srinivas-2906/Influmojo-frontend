@@ -45,8 +45,8 @@ export const BrandSection = ({
         className
       )}
       style={{
-        paddingTop: 'clamp(40px, 8.66vh, 64px)',
-        paddingBottom: 'clamp(40px, 8.66vh, 64px)',
+        paddingTop: 'clamp(30px, 4.06vh, 40px)',
+        paddingBottom: 'clamp(30px, 4.06vh, 40px)',
       }}
     >
       <div className="max-w-[1440px] mx-auto">
@@ -82,17 +82,17 @@ export const BrandSection = ({
            <div 
              className="flex flex-col sm:flex-row gap-4 lg:gap-6 items-start flex-shrink-0"
            >
-             {/* Card 1 - Influencer */}
-             <div
-               className="relative overflow-visible"
-               style={{
-                 borderRadius: '10px',
-                 width: 'clamp(150px, 18vw, 260px)',  // Increased from 198px to 260px
-                 height: 'clamp(380px, 38vh, 540px)',  // Increased height
-                 flexShrink: 0,
-                 marginTop: 'clamp(12px, 1.5vh, 24px)',  // 24px down (positive margin)
-               }}
-             >
+                                                                                                               {/* Card 1 - Influencer */}
+                                 <div
+                   className="relative overflow-visible"
+                   style={{
+                     borderRadius: '10px',
+                     width: 'clamp(130px, 15vw, 190px)',  // Slightly increased width
+                     height: 'clamp(340px, 34vh, 480px)',  // Slightly decreased height
+                     flexShrink: 0,
+                     marginTop: 'clamp(12px, 1.5vh, 24px)',  // 24px down (positive margin)
+                   }}
+                 >
               {/* Glass border effect */}
               <div
                 className="absolute inset-0 rounded-[10px] pointer-events-none z-10"
@@ -160,17 +160,17 @@ export const BrandSection = ({
               </div>
             </div>
 
-             {/* Card 2 - Destination */}
-             <div
-               className="relative overflow-visible"
-               style={{
-                 borderRadius: '10px',
-                 width: 'clamp(150px, 18vw, 260px)',  // Increased from 198px to 260px
-                 height: 'clamp(380px, 38vh, 540px)',  // Increased height
-                 flexShrink: 0,
-                 marginTop: 'clamp(-12px, -1.5vh, -24px)',  // 24px up (negative margin)
-               }}
-             >
+                                                                                                               {/* Card 2 - Destination */}
+                                 <div
+                   className="relative overflow-visible"
+                   style={{
+                     borderRadius: '10px',
+                     width: 'clamp(130px, 15vw, 190px)',  // Slightly increased width
+                     height: 'clamp(340px, 34vh, 480px)',  // Slightly decreased height
+                     flexShrink: 0,
+                     marginTop: 'clamp(-12px, -1.5vh, -24px)',  // 24px up (negative margin)
+                   }}
+                 >
               {/* Glass border effect */}
               <div
                 className="absolute inset-0 rounded-[10px] pointer-events-none z-10"
@@ -251,8 +251,11 @@ export const BrandSection = ({
             <h1 
               className="text-tertiary font-poppins font-bold"
               style={{
-                fontSize: 'clamp(24px, 4vh, 36px)',
-                lineHeight: '110%',
+                fontSize: 'clamp(20px, 4.06vh, 30px)',
+                lineHeight: '120%',
+                letterSpacing: '0%',
+                color: '#20536D',
+                marginBottom: '4px',
               }}
             >
               Find the perfect influencers in seconds
@@ -260,10 +263,13 @@ export const BrandSection = ({
 
             {/* Sub Heading */}
             <p 
-              className="text-tertiary font-poppins font-medium"
+              className="text-tertiary font-alice"
               style={{
-                fontSize: 'clamp(14px, 2vh, 18px)',
-                lineHeight: '130%',
+                fontSize: 'clamp(18px, 3.25vh, 24px)',
+                lineHeight: '120%',
+                fontWeight: 400,
+                letterSpacing: '0%',
+                color: '#20536D',
               }}
             >
               Your next big campaign starts with the right influencer with Influmojo.
@@ -303,10 +309,11 @@ export const BrandSection = ({
                       />
                     </div>
                     <span 
-                      className="text-tertiary font-poppins font-medium"
+                      className="text-tertiary font-alice"
                       style={{
-                        fontSize: 'clamp(12px, 1.8vh, 16px)',
+                        fontSize: 'clamp(14px, 2vh, 18px)',
                         lineHeight: '130%',
+                        fontWeight: 400,
                       }}
                     >
                       {feature.text}

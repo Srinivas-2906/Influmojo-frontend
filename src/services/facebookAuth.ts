@@ -61,7 +61,7 @@ class FacebookAuthService {
     // Load runtime config to get Facebook App ID
     try {
       const config = await loadRuntimeConfig();
-      this.appId = config.FACEBOOK_APP_ID || '';
+      this.appId = config?.FACEBOOK_APP_ID || '';
     } catch (error) {
       console.warn('⚠️ Failed to load runtime config, falling back to build-time config:', error);
       this.appId = ENV.FACEBOOK_APP_ID || '';

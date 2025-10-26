@@ -14,7 +14,7 @@ export const FeaturedInfluencersSection = ({
 
   const CARDS_PER_PAGE = 4;
 
-  // Sample data - with platform for social chips
+  // Sample data - alternating GIFs with platform for social chips
   const influencers = [
     {
       id: 1,
@@ -29,7 +29,7 @@ export const FeaturedInfluencersSection = ({
     },
     {
       id: 2,
-      mediaUrl: '/assets/gifs/card1.gif',
+      mediaUrl: '/assets/gifs/729a27f8e4c5395070431b1552f2d4dbb0a558d0.gif',
       mediaType: 'gif' as const,
       title: 'MADEIRA',
       category: 'Travel',
@@ -40,7 +40,7 @@ export const FeaturedInfluencersSection = ({
     },
     {
       id: 3,
-      mediaUrl: '/assets/gifs/card1.gif',
+      mediaUrl: '/assets/gifs/deacdfd2d77bbfcb77b66c069745243ff7f60317.gif',
       mediaType: 'gif' as const,
       title: 'Hey Whats UP',
       category: 'Education',
@@ -62,7 +62,7 @@ export const FeaturedInfluencersSection = ({
     },
     {
       id: 5,
-      mediaUrl: '/assets/gifs/card1.gif',
+      mediaUrl: '/assets/gifs/729a27f8e4c5395070431b1552f2d4dbb0a558d0.gif',
       mediaType: 'gif' as const,
       title: 'MADEIRA',
       category: 'Travel',
@@ -73,7 +73,7 @@ export const FeaturedInfluencersSection = ({
     },
     {
       id: 6,
-      mediaUrl: '/assets/gifs/card1.gif',
+      mediaUrl: '/assets/gifs/deacdfd2d77bbfcb77b66c069745243ff7f60317.gif',
       mediaType: 'gif' as const,
       title: 'Tech Talk',
       category: 'Technology',
@@ -108,8 +108,8 @@ export const FeaturedInfluencersSection = ({
     <section 
       className={cn('w-full px-4 md:px-[74px]', className)}
       style={{
-        paddingTop: 'clamp(20px, 4.06vh, 30px)',
-        paddingBottom: 'clamp(40px, 8.66vh, 64px)',
+        paddingTop: 'clamp(30px, 4.06vh, 40px)',
+        paddingBottom: 'clamp(30px, 4.06vh, 40px)',
       }}
     >
       <div className="max-w-[1440px] mx-auto">

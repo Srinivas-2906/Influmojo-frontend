@@ -11,7 +11,7 @@ export const AppDownloadSection = ({
 }: AppDownloadSectionProps) => {
   return (
     <section
-      className={cn('w-full relative overflow-hidden', className)}
+      className={cn('w-full px-4 md:px-[74px] relative overflow-hidden', className)}
       style={{
         height: 'clamp(200px, 35vh, 260px)', // Optimized for laptop: 260px (was 288px)
         backgroundColor: '#F8F4E8',
@@ -35,10 +35,10 @@ export const AppDownloadSection = ({
         style={{
           width: 'clamp(260px, 23.61vw, 340px)', // Reduced: 340px (was 394px)
           height: 'clamp(260px, 46vh, 340px)', // Reduced proportionally
-          left: 'clamp(520px, 62.5vw, 900px)', // Adjusted left position
+          left: 'clamp(460px, 57vw, 820px)', // Moved a little more to the right
           top: '50%',
           transform: 'translateY(-50%)',
-          opacity: 0.5,
+          opacity: 0.8,
         }}
       >
         <img
@@ -49,14 +49,13 @@ export const AppDownloadSection = ({
       </div>
 
       <div className="relative z-10 w-full h-full max-w-[1440px] mx-auto">
-        <div className="relative h-full">
+        <div className="relative h-full" style={{ paddingLeft: 'clamp(12px, 1.11vw, 16px)', paddingRight: 'clamp(12px, 1.11vw, 16px)' }}>
           {/* Left Section - Logo + Text Content (Separate Container with gaps) */}
           <div 
             className="flex items-start" 
             style={{ 
               gap: 'clamp(12px, 1.39vw, 20px)',
               paddingTop: 'clamp(20px, 4.19vh, 31px)', // Small gap from top (31px at Figma)
-              paddingLeft: 'clamp(12px, 1.11vw, 16px)', // Small gap from left (16px at Figma)
             }}
           >
             {/* App Logo - Reduced Size */}
@@ -139,17 +138,17 @@ export const AppDownloadSection = ({
             </div>
           </div>
 
-          {/* Download Section - Text + Buttons (Absolutely Positioned) */}
+          {/* Download Section - Centered */}
           <div 
-            className="absolute flex flex-col items-center" 
+            className="absolute flex flex-col items-center justify-center" 
             style={{ 
               gap: 'clamp(8px, 1.62vh, 12px)',
-              left: 'clamp(380px, 41.67vw, 600px)',
-              top: '75%', // Moved down more
-              transform: 'translateY(-50%)',
+              left: '50%',
+              top: '75%',
+              transform: 'translate(-50%, -50%)',
             }}
           >
-            {/* Download Text */}
+            {/* Download Text - Centered */}
             <h3
               className="font-inter font-semibold text-center"
               style={{
@@ -157,13 +156,14 @@ export const AppDownloadSection = ({
                 lineHeight: '1.1',
                 letterSpacing: '0%',
                 color: '#20536D',
+                whiteSpace: 'nowrap',
               }}
             >
               Download influmojo App
             </h3>
 
-            {/* App Store Buttons */}
-            <div className="flex items-center" style={{ gap: 'clamp(12px, 1.67vw, 24px)' }}>
+            {/* App Store Buttons - Centered */}
+            <div className="flex items-center justify-center" style={{ gap: 'clamp(12px, 1.67vw, 24px)' }}>
               {/* Google Play */}
               <button
                 onClick={onGooglePlayClick}
@@ -204,7 +204,7 @@ export const AppDownloadSection = ({
             style={{
               width: 'clamp(280px, 25vw, 360px)',
               height: 'clamp(210px, 37vh, 274px)',
-              right: 'clamp(60px, 6.94vw, 100px)', // Moved to right
+              right: 'clamp(0px, 0vw, 10px)', // Moved further to the right
               top: '52%', // Moved down
               transform: 'translateY(-50%)',
             }}

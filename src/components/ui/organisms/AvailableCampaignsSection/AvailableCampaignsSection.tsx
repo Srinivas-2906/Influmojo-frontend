@@ -62,7 +62,22 @@ export const AvailableCampaignsSection = ({
       currency: 'INR',
       duration: '3 Weeks',
       applied: 28,
-      isTrending: false,
+      isTrending: true,
+      isLiked: false,
+    },
+    {
+      id: 4,
+      title: 'Tech Startup Influencer Campaign',
+      brand: 'TechCorp',
+      location: 'Mumbai',
+      description: 'Join the TechCorp creator community! Leverage your unique voice to shape content that reaches millions and drives the narrative for India\'s leading tech platform.',
+      influencerImage: '/assets/campaign-card-img.png',
+      budgetMin: 20,
+      budgetMax: 40,
+      currency: 'INR',
+      duration: '2 Months',
+      applied: 35,
+      isTrending: true,
       isLiked: false,
     },
   ];
@@ -91,8 +106,8 @@ export const AvailableCampaignsSection = ({
     <section
       className={cn('w-full px-4 md:px-[74px] bg-white', className)}
       style={{
-        paddingTop: 'clamp(40px, 8.66vh, 64px)',
-        paddingBottom: 'clamp(40px, 8.66vh, 64px)',
+        paddingTop: 'clamp(30px, 4.06vh, 40px)',
+        paddingBottom: 'clamp(30px, 4.06vh, 40px)',
       }}
     >
       <div className="max-w-[1440px] mx-auto">
@@ -117,7 +132,7 @@ export const AvailableCampaignsSection = ({
         <div
           className="flex items-start justify-between"
           style={{
-            marginBottom: 'clamp(24px, 3.47vh, 32px)',
+            marginBottom: 'clamp(12px, 2.44vh, 18px)',
           }}
         >
           {/* Left - Heading */}
@@ -129,21 +144,23 @@ export const AvailableCampaignsSection = ({
             <h2
               className="font-poppins font-bold text-tertiary"
               style={{
-                fontSize: 'clamp(24px, 4.06vh, 36px)',
+                fontSize: 'clamp(20px, 4.06vh, 30px)',
                 lineHeight: '120%',
                 letterSpacing: '0%',
+                color: '#20536D',
                 marginBottom: '4px',
               }}
             >
               Discover Our Latest High-Impact Campaigns,
             </h2>
             <h3
-              className="font-poppins text-tertiary"
+              className="font-alice text-tertiary"
               style={{
                 fontSize: 'clamp(18px, 3.25vh, 24px)',
                 fontWeight: 400,
                 lineHeight: '120%',
                 letterSpacing: '0%',
+                color: '#20536D',
               }}
             >
               Real Results, Authentic Stories: Our Work
@@ -180,11 +197,13 @@ export const AvailableCampaignsSection = ({
               <button
                 onClick={() => scroll('left')}
                 disabled={currentPage === 0}
-                className="rounded-full overflow-hidden flex items-center justify-center flex-shrink-0 hover:opacity-90 hover:scale-105 transition-all duration-200 border-0 p-0 cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:scale-100"
+                className="rounded-full overflow-hidden flex items-center justify-center flex-shrink-0 hover:opacity-90 hover:scale-105 transition-all duration-200 cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:scale-100"
                 style={{
                   width: 'clamp(36px, 4.06vh, 40px)',
                   height: 'clamp(36px, 4.06vh, 40px)',
-                  background: '#1A2332',
+                  background: '#20536D',
+                  border: 'none',
+                  padding: 0,
                 }}
               >
                 <svg
@@ -207,11 +226,13 @@ export const AvailableCampaignsSection = ({
               <button
                 onClick={() => scroll('right')}
                 disabled={currentPage >= totalPages - 1}
-                className="rounded-full overflow-hidden flex items-center justify-center flex-shrink-0 hover:opacity-90 hover:scale-105 transition-all duration-200 border-0 p-0 cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:scale-100"
+                className="rounded-full overflow-hidden flex items-center justify-center flex-shrink-0 hover:opacity-90 hover:scale-105 transition-all duration-200 cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:scale-100"
                 style={{
                   width: 'clamp(36px, 4.06vh, 40px)',
                   height: 'clamp(36px, 4.06vh, 40px)',
-                  background: '#1A2332',
+                  background: '#20536D',
+                  border: 'none',
+                  padding: 0,
                 }}
               >
                 <svg

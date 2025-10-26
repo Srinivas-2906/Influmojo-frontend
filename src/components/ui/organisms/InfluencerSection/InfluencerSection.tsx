@@ -41,8 +41,8 @@ export const InfluencerSection = ({
         className
       )}
       style={{
-        paddingTop: 'clamp(40px, 8.66vh, 64px)',
-        paddingBottom: 'clamp(40px, 8.66vh, 64px)',
+        paddingTop: 'clamp(30px, 4.06vh, 40px)',
+        paddingBottom: 'clamp(30px, 4.06vh, 40px)',
       }}
     >
       <div className="max-w-[1440px] mx-auto">
@@ -85,8 +85,11 @@ export const InfluencerSection = ({
                   <h1 
                     className="text-tertiary font-poppins font-bold"
                     style={{
-                      fontSize: 'clamp(24px, 4vh, 36px)',
-                      lineHeight: '110%',
+                      fontSize: 'clamp(20px, 4.06vh, 30px)',
+                      lineHeight: '120%',
+                      letterSpacing: '0%',
+                      color: '#20536D',
+                      marginBottom: '4px',
                     }}
                   >
                     Get Discovered. Get Paid !
@@ -94,10 +97,13 @@ export const InfluencerSection = ({
 
                   {/* Sub Heading */}
                   <p 
-                    className="text-tertiary font-poppins font-medium"
+                    className="text-tertiary font-alice"
                     style={{
-                      fontSize: 'clamp(14px, 2vh, 18px)',
-                      lineHeight: '130%',
+                      fontSize: 'clamp(18px, 3.25vh, 24px)',
+                      lineHeight: '120%',
+                      fontWeight: 400,
+                      letterSpacing: '0%',
+                      color: '#20536D',
                     }}
                   >
                     Hey Influencer, find legit brands, create fire content, and watch your influence turn into real impact. All hustle, no hassle — that's Influmojo.
@@ -137,10 +143,11 @@ export const InfluencerSection = ({
                             />
                           </div>
                           <span 
-                            className="text-tertiary font-poppins font-medium"
+                            className="text-tertiary font-alice"
                             style={{
-                              fontSize: 'clamp(12px, 1.8vh, 16px)',
+                              fontSize: 'clamp(14px, 2vh, 18px)',
                               lineHeight: '130%',
+                              fontWeight: 400,
                             }}
                           >
                             {feature.text}
@@ -196,16 +203,16 @@ export const InfluencerSection = ({
                   className="flex flex-col sm:flex-row gap-4 lg:gap-6 items-start flex-shrink-0 order-1 lg:order-2"
                 >
                   {/* Card 1 - Portrait */}
-                  <div
-                    className="relative overflow-visible"
-                    style={{
-                      borderRadius: '10px',
-                      width: 'clamp(150px, 18vw, 260px)',
-                      height: 'clamp(380px, 38vh, 540px)',
-                      flexShrink: 0,
-                      marginTop: 'clamp(12px, 1.5vh, 24px)',
-                    }}
-                  >
+                                     <div
+                     className="relative overflow-visible"
+                     style={{
+                       borderRadius: '10px',
+                       width: 'clamp(130px, 15vw, 190px)',  // Slightly increased width
+                       height: 'clamp(340px, 34vh, 480px)',
+                       flexShrink: 0,
+                       marginTop: 'clamp(12px, 1.5vh, 24px)',
+                     }}
+                   >
                     {/* Glass border effect */}
                     <div
                       className="absolute inset-0 rounded-[10px] pointer-events-none z-10"
@@ -274,16 +281,16 @@ export const InfluencerSection = ({
                   </div>
 
                   {/* Card 2 - Scenic */}
-                  <div
-                    className="relative overflow-visible"
-                    style={{
-                      borderRadius: '10px',
-                      width: 'clamp(150px, 18vw, 260px)',
-                      height: 'clamp(380px, 38vh, 540px)',
-                      flexShrink: 0,
-                      marginTop: 'clamp(-12px, -1.5vh, -24px)',
-                    }}
-                  >
+                                     <div
+                     className="relative overflow-visible"
+                     style={{
+                       borderRadius: '10px',
+                       width: 'clamp(130px, 15vw, 190px)',  // Slightly increased width
+                       height: 'clamp(340px, 34vh, 480px)',
+                       flexShrink: 0,
+                       marginTop: 'clamp(-12px, -1.5vh, -24px)',
+                     }}
+                   >
                     {/* Glass border effect */}
                     <div
                       className="absolute inset-0 rounded-[10px] pointer-events-none z-10"

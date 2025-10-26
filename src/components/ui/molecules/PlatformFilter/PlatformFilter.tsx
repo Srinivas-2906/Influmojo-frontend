@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { cn } from '@/lib/utils';
-import { PlatformFilterProps } from './PlatformFilter.types';
+import { PlatformFilterProps, Platform } from './PlatformFilter.types';
 
 const platforms = [
   { 
@@ -57,7 +57,7 @@ export const PlatformFilter = ({
         return (
           <button
             key={platform.id}
-            onClick={() => onPlatformChange?.(platform.id)}
+            onClick={() => onPlatformChange?.(platform.id as Platform)}
             className="font-poppins font-semibold flex items-center justify-center transition-all duration-200 hover:opacity-90"
             style={{
               width: 'calc((100% - 72px) / 4)', // Same width as cards (4 tabs like 4 cards)

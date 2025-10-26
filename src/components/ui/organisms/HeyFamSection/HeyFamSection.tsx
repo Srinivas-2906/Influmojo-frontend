@@ -15,7 +15,7 @@ export const HeyFamSection = ({ className }: HeyFamSectionProps) => {
   const CARDS_PER_PAGE = 4;
   const CARD_GAP = 24; // Gap in pixels
 
-  // Sample data - replace with real data later (8 cards for demo)
+  // Sample data - alternating GIFs
   const influencers = [
     {
       id: 1,
@@ -29,7 +29,7 @@ export const HeyFamSection = ({ className }: HeyFamSectionProps) => {
     },
     {
       id: 2,
-      mediaUrl: '/assets/gifs/card1.gif',
+      mediaUrl: '/assets/gifs/729a27f8e4c5395070431b1552f2d4dbb0a558d0.gif',
       mediaType: 'gif' as const,
       title: 'Hey Whats UP',
       category: 'Education',
@@ -39,7 +39,7 @@ export const HeyFamSection = ({ className }: HeyFamSectionProps) => {
     },
     {
       id: 3,
-      mediaUrl: '/assets/gifs/card1.gif',
+      mediaUrl: '/assets/gifs/deacdfd2d77bbfcb77b66c069745243ff7f60317.gif',
       mediaType: 'gif' as const,
       title: 'Hey Whats UP',
       category: 'Education',
@@ -59,7 +59,7 @@ export const HeyFamSection = ({ className }: HeyFamSectionProps) => {
     },
     {
       id: 5,
-      mediaUrl: '/assets/gifs/card1.gif',
+      mediaUrl: '/assets/gifs/729a27f8e4c5395070431b1552f2d4dbb0a558d0.gif',
       mediaType: 'gif' as const,
       title: 'MADEIRA',
       category: 'Travel',
@@ -69,7 +69,7 @@ export const HeyFamSection = ({ className }: HeyFamSectionProps) => {
     },
     {
       id: 6,
-      mediaUrl: '/assets/gifs/card1.gif',
+      mediaUrl: '/assets/gifs/deacdfd2d77bbfcb77b66c069745243ff7f60317.gif',
       mediaType: 'gif' as const,
       title: 'Dream the folklore',
       category: 'Lifestyle',
@@ -89,7 +89,7 @@ export const HeyFamSection = ({ className }: HeyFamSectionProps) => {
     },
     {
       id: 8,
-      mediaUrl: '/assets/gifs/card1.gif',
+      mediaUrl: '/assets/gifs/729a27f8e4c5395070431b1552f2d4dbb0a558d0.gif',
       mediaType: 'gif' as const,
       title: 'Fashion Vibes',
       category: 'Fashion',
@@ -124,8 +124,8 @@ export const HeyFamSection = ({ className }: HeyFamSectionProps) => {
     <section 
       className={cn('w-full px-4 md:px-[74px]', className)}
       style={{
-        paddingTop: 'clamp(20px, 4.06vh, 30px)',      // Reduced top spacing
-        paddingBottom: 'clamp(40px, 8.66vh, 64px)',   // Bottom spacing
+        paddingTop: 'clamp(30px, 4.06vh, 40px)',      // Reduced top spacing
+        paddingBottom: 'clamp(30px, 4.06vh, 40px)',   // Bottom spacing
       }}
     >
       <div className="max-w-[1440px] mx-auto">

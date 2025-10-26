@@ -10,13 +10,21 @@ import { SearchConnectSection } from "@/components/ui/organisms/SearchConnectSec
 import { HeyFamSection } from "@/components/ui/organisms/HeyFamSection";
 import { FeaturedInfluencersSection } from "@/components/ui/organisms/FeaturedInfluencersSection";
 import { AvailableCampaignsSection } from "@/components/ui/organisms/AvailableCampaignsSection";
+import { BrandsScrollingSection } from "@/components/ui/organisms/BrandsScrollingSection";
+import { TestimonialsSection } from "@/components/ui/organisms/TestimonialsSection";
+import { StoriesSection } from "@/components/ui/organisms/StoriesSection";
 import { AppDownloadSection } from "@/components/ui/organisms/AppDownloadSection";
 import { Footer } from "@/components/ui/organisms/Footer";
+import { Navbar } from "@/components/ui/organisms/Navbar";
 
 /**
  * Landing Page - Complete landing page with all sections
  */
 export default function LandingPage() {
+	const handleLoginClick = () => {
+		console.log('Login clicked');
+		// Handle login
+	};
 	const handleInfluencerSignup = () => {
 		console.log('Navigate to influencer signup');
 		// Navigate to /signup-creator
@@ -77,6 +85,11 @@ export default function LandingPage() {
 		// Toggle like state in Redux or API
 	};
 
+	const handleViewAllStories = () => {
+		console.log('View All Stories clicked');
+		// Navigate to /stories or /success-stories
+	};
+
 	const handleGooglePlayClick = () => {
 		console.log('Navigate to Google Play Store');
 		// Open Google Play Store link
@@ -89,10 +102,13 @@ export default function LandingPage() {
 
 	return (
 		<div className="w-full min-h-screen bg-white relative">
+			{/* Fixed Navbar */}
+			<Navbar onLoginClick={handleLoginClick} />
+			
 			{/* Hero Section */}
 			<HeroSection
 				backgroundImage="https://storage.googleapis.com/tagjs-prod.appspot.com/v1/P9rchu1gMB/722yx9gv_expires_30_days.png"
-				showNavbar={true}
+				showNavbar={false}
 				showLoginModal={true}
 				showSearchBar={true}
 				showHeroText={true}
@@ -138,6 +154,11 @@ export default function LandingPage() {
 			/>
 		</div>
 
+	{/* Brands Scrolling Section - Below I'm Brand */}
+	<div className="relative z-10">
+		<BrandsScrollingSection />
+	</div>
+
 	{/* Available Campaigns Section - Below Brand Section */}
 	<div className="relative z-10">
 		<AvailableCampaignsSection 
@@ -154,6 +175,16 @@ export default function LandingPage() {
 				onRegisterInfluencer={handleInfluencerSignup}
 				onHowItWorks={handleInfluencerHowItWorks}
 			/>
+		</div>
+
+		{/* Testimonials Section */}
+		<div className="relative z-10">
+			<TestimonialsSection />
+		</div>
+
+		{/* Stories Section */}
+		<div className="relative z-10">
+			<StoriesSection onViewAll={handleViewAllStories} />
 		</div>
 
 		{/* App Download Section - Above Footer */}
