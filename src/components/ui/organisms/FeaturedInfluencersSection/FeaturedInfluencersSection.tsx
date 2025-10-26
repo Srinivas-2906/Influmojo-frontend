@@ -124,102 +124,109 @@ export const FeaturedInfluencersSection = ({
           Featured Influencers
         </button>
 
-        {/* Heading - Two different fonts */}
-        <div
-          style={{
-            maxWidth: 'clamp(500px, 44.44vw, 640px)',
-            marginBottom: 'clamp(4px, 0.81vh, 6px)', // Even closer to View All/Arrows
-          }}
-        >
-          {/* First part - Poppins Bold */}
-          <h2
-            className="font-poppins font-bold"
-            style={{
-              fontSize: 'clamp(20px, 4.06vh, 30px)',
-              lineHeight: '120%', // Reduced from 150% to tighten spacing
-              letterSpacing: '0%',
-              color: '#20536D',
-              marginBottom: '4px', // Very small gap between lines
-            }}
-          >
-            Stop Scrolling, Start Stanning.
-          </h2>
-          
-          {/* Second part - Alice Regular */}
-          <h3
-            className="font-alice"
-            style={{
-              fontSize: 'clamp(18px, 3.25vh, 24px)',
-              fontWeight: 400,
-              lineHeight: '120%', // Reduced from 150%
-              letterSpacing: '0%',
-              color: '#20536D',
-            }}
-          >
-            Meet the Influencers That Are Lowkey Everything.
-          </h3>
-        </div>
-
-        {/* View All and Arrows - Closer to cards */}
+        {/* Flex Container - Heading (Left) and Controls (Right) - Independent */}
         <div 
-          className="flex items-center justify-end"
+          className="flex items-start justify-between"
           style={{
-            marginBottom: 'clamp(2px, 0.41vh, 3px)', // Even closer to cards
+            marginBottom: 'clamp(12px, 2.44vh, 18px)', // Spacing to cards
           }}
         >
-          {/* View All Button */}
-          <button
-            onClick={onViewAll}
-            className="font-poppins font-semibold text-white transition-all duration-200 hover:opacity-90"
+          {/* Left - Heading - Two different fonts */}
+          <div
             style={{
-              width: 'auto',
-              minWidth: 'clamp(80px, 6.67vw, 96px)',
-              height: 'clamp(30px, 4.60vh, 34px)',
-              background: '#F37135',
-              borderRadius: '100px',
-              padding: 'clamp(8px, 1.35vh, 10px) clamp(18px, 1.67vw, 24px)',
-              fontSize: 'clamp(10px, 1.62vh, 12px)',
-              lineHeight: '120%',
+              maxWidth: 'clamp(500px, 44.44vw, 640px)',
             }}
           >
-            View All
-          </button>
-
-          {/* Arrow Buttons */}
-          <div className="flex ml-4" style={{ gap: 'clamp(8px, 1.11vw, 12px)' }}>
-            <button
-              onClick={() => scroll('left')}
-              disabled={currentPage === 0}
-              className="rounded-[100px] overflow-hidden flex items-center justify-center flex-shrink-0 hover:opacity-90 hover:scale-105 transition-all duration-200 border-0 p-0 cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:scale-100"
+            {/* First part - Poppins Bold */}
+            <h2
+              className="font-poppins font-bold"
               style={{
-                width: 'clamp(28px, 4.06vh, 30px)',
-                height: 'clamp(28px, 4.06vh, 30px)',
-                background: 'transparent',
+                fontSize: 'clamp(20px, 4.06vh, 30px)',
+                lineHeight: '120%',
+                letterSpacing: '0%',
+                color: '#20536D',
+                marginBottom: '4px', // Very small gap between lines
               }}
             >
-              <img
-                src="/arrowprev.png"
-                alt="Previous"
-                className="w-full h-full object-cover pointer-events-none"
-              />
-            </button>
-
-            <button
-              onClick={() => scroll('right')}
-              disabled={currentPage >= totalPages - 1}
-              className="rounded-[100px] overflow-hidden flex items-center justify-center flex-shrink-0 hover:opacity-90 hover:scale-105 transition-all duration-200 border-0 p-0 cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:scale-100"
+              Stop Scrolling, Start Stanning.
+            </h2>
+            
+            {/* Second part - Alice Regular */}
+            <h3
+              className="font-alice"
               style={{
-                width: 'clamp(28px, 4.06vh, 30px)',
-                height: 'clamp(28px, 4.06vh, 30px)',
-                background: 'transparent',
+                fontSize: 'clamp(18px, 3.25vh, 24px)',
+                fontWeight: 400,
+                lineHeight: '120%',
+                letterSpacing: '0%',
+                color: '#20536D',
               }}
             >
-              <img
-                src="/arrownext.png"
-                alt="Next"
-                className="w-full h-full object-cover pointer-events-none"
-              />
+              Meet the Influencers That Are Lowkey Everything.
+            </h3>
+          </div>
+
+          {/* Right - View All and Arrows */}
+          <div 
+            className="flex items-center flex-shrink-0"
+            style={{
+              alignSelf: 'flex-end', // Move down to bottom of flex container
+            }}
+          >
+            {/* View All Button */}
+            <button
+              onClick={onViewAll}
+              className="font-poppins font-semibold text-white transition-all duration-200 hover:opacity-90"
+              style={{
+                width: 'auto',
+                minWidth: 'clamp(80px, 6.67vw, 96px)',
+                height: 'clamp(30px, 4.60vh, 34px)',
+                background: '#F37135',
+                borderRadius: '100px',
+                padding: 'clamp(8px, 1.35vh, 10px) clamp(18px, 1.67vw, 24px)',
+                fontSize: 'clamp(10px, 1.62vh, 12px)',
+                lineHeight: '120%',
+              }}
+            >
+              View All
             </button>
+
+            {/* Arrow Buttons */}
+            <div className="flex ml-4" style={{ gap: 'clamp(8px, 1.11vw, 12px)' }}>
+              <button
+                onClick={() => scroll('left')}
+                disabled={currentPage === 0}
+                className="rounded-[100px] overflow-hidden flex items-center justify-center flex-shrink-0 hover:opacity-90 hover:scale-105 transition-all duration-200 border-0 p-0 cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:scale-100"
+                style={{
+                  width: 'clamp(28px, 4.06vh, 30px)',
+                  height: 'clamp(28px, 4.06vh, 30px)',
+                  background: 'transparent',
+                }}
+              >
+                <img
+                  src="/arrowprev.png"
+                  alt="Previous"
+                  className="w-full h-full object-cover pointer-events-none"
+                />
+              </button>
+
+              <button
+                onClick={() => scroll('right')}
+                disabled={currentPage >= totalPages - 1}
+                className="rounded-[100px] overflow-hidden flex items-center justify-center flex-shrink-0 hover:opacity-90 hover:scale-105 transition-all duration-200 border-0 p-0 cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:scale-100"
+                style={{
+                  width: 'clamp(28px, 4.06vh, 30px)',
+                  height: 'clamp(28px, 4.06vh, 30px)',
+                  background: 'transparent',
+                }}
+              >
+                <img
+                  src="/arrownext.png"
+                  alt="Next"
+                  className="w-full h-full object-cover pointer-events-none"
+                />
+              </button>
+            </div>
           </div>
         </div>
 

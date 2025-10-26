@@ -158,9 +158,10 @@ export const HeyFamSection = ({ className }: HeyFamSectionProps) => {
             className="font-poppins font-bold"
             style={{
               fontSize: 'clamp(20px, 4.06vh, 30px)', // 30/739 = 4.06vh
-              lineHeight: '150%',
+              lineHeight: '120%', // Same as Featured Influencers
               letterSpacing: '0%',
               color: '#20536D', // Dark teal for white background
+              marginBottom: '4px', // Very small gap between lines
             }}
           >
             Hey FAM, Ready for Your Next Obsession?
@@ -172,7 +173,7 @@ export const HeyFamSection = ({ className }: HeyFamSectionProps) => {
             style={{
               fontSize: 'clamp(18px, 3.25vh, 24px)', // 24/739 = 3.25vh
               fontWeight: 400,
-              lineHeight: '150%',
+              lineHeight: '120%', // Same as Featured Influencers
               letterSpacing: '0%',
               color: '#20536D', // Dark teal for white background
             }}

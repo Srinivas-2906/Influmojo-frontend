@@ -83,7 +83,7 @@ export const SearchConnectSection = ({
         <p
           className="text-center mx-auto"
           style={{
-            fontSize: 'clamp(12px, 2.03vh, 15px)', // 15/739 = 2.03vh
+            fontSize: 'clamp(14px, 2.71vh, 20px)', // Increased font size
             lineHeight: '150%',
             color: '#6B7280',
             maxWidth: 'clamp(320px, 50vw, 720px)', // Wider to allow natural break after "smart"
@@ -101,15 +101,15 @@ export const SearchConnectSection = ({
         style={{
           marginTop: 'clamp(20px, 4.06vh, 30px)',
           marginBottom: 'clamp(30px, 6.09vh, 45px)',
-          gap: 'clamp(8px, 1.11vw, 16px)',
+          gap: 'clamp(6px, 0.69vw, 10px)', // Reduced gap between search and filter
         }}
       >
         {/* Search Box - Using search-bar 2.png as icon inside */}
         <div
           className="relative flex items-center"
           style={{
-            width: 'clamp(300px, 29.44vw, 424px)', // 424/1440 = 29.44vw
-            height: 'clamp(48px, 7.31vh, 54px)', // 54/739 = 7.31vh
+            width: 'clamp(280px, 27.08vw, 390px)', // Reduced from 424px to 390px
+            height: 'clamp(44px, 6.63vh, 49px)', // Reduced from 54px to 49px
             background: 'rgba(239, 239, 239, 0.7)', // Semi-transparent for glassmorphism
             border: '1px solid rgba(255, 255, 255, 0.8)',
             borderRadius: 'clamp(20px, 5.42vh, 40px)', // 40/739 = 5.42vh
@@ -157,8 +157,8 @@ export const SearchConnectSection = ({
           onClick={onFilterClick}
           className="rounded-[100px] overflow-hidden flex items-center justify-center flex-shrink-0 hover:opacity-90 hover:scale-105 transition-all duration-200 border-0 p-0 cursor-pointer"
           style={{
-            width: 'clamp(48px, 7.31vh, 54px)',
-            height: 'clamp(48px, 7.31vh, 54px)',
+            width: 'clamp(44px, 6.63vh, 49px)', // Reduced to match search bar height
+            height: 'clamp(44px, 6.63vh, 49px)',
             background: 'transparent',
           }}
         >

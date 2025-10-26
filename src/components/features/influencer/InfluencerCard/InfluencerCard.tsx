@@ -119,7 +119,7 @@ export const InfluencerCard = ({
             {/* Left Side: Circle + Title + Tag + Author */}
             <div className="flex flex-col" style={{ gap: 'clamp(2px, 0.5vh, 4px)' }}>
               {/* Row 1: Circle + Title + Tag (horizontal) */}
-              <div className="flex items-center" style={{ gap: 'clamp(4px, 1vh, 8px)' }}>
+              <div className="flex items-center" style={{ gap: 'clamp(8px, 1.4vh, 12px)' }}>
                 {/* Profile Circle */}
                 <div
                   className="rounded-full overflow-hidden bg-white flex-shrink-0"
@@ -152,18 +152,25 @@ export const InfluencerCard = ({
                   {title}
                 </span>
 
-                {/* Category Tag */}
+                {/* Category Tag - Glassmorphism */}
                 <div 
-                  className="rounded-full bg-gray-600/90"
+                  className="rounded-full flex items-center justify-center"
                   style={{
-                    padding: 'clamp(2px, 0.5vh, 4px) clamp(6px, 1vh, 10px)',
+                    minHeight: 'clamp(17px, 2.57vh, 19px)', // 19px from Figma
+                    padding: '2px 6px', // Exact Figma padding
+                    background: 'rgba(255, 255, 255, 0.25)', // #FFFFFF40
+                    border: '0.5px solid rgba(255, 255, 255, 0.5)', // #FFFFFF80
+                    backdropFilter: 'blur(50px)',
+                    WebkitBackdropFilter: 'blur(50px)',
                   }}
                 >
                   <span 
-                    className="font-poppins font-medium text-white"
+                    className="font-poppins text-white text-center whitespace-nowrap"
                     style={{ 
-                      fontSize: 'clamp(8px, 1.2vh, 9px)',
+                      fontWeight: 500, // Medium
+                      fontSize: 'clamp(9px, 1.35vh, 10px)', // 10px from Figma
                       lineHeight: '100%',
+                      letterSpacing: '0%',
                     }}
                   >
                     {category}
@@ -187,7 +194,7 @@ export const InfluencerCard = ({
             <div 
               className="absolute flex flex-col items-center"
               style={{
-                bottom: 'clamp(1px, 0.3vh, 2px)',
+                bottom: 'clamp(10px, 1.5vh, 12px)', // Moved up from bottom
                 right: 'clamp(12px, 2vh, 16px)',
                 gap: 'clamp(10px, 2vh, 14px)',
               }}

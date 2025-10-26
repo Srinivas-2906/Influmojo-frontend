@@ -68,8 +68,8 @@ export default function LandingPage() {
 
 		{/* Search Connect Collaborate Section - Below Stats */}
 		<div className="relative z-10 bg-white" style={{ 
-			paddingTop: 'clamp(40px, 8vh, 60px)',
-			paddingBottom: 'clamp(20px, 4vh, 30px)', // Reduced bottom padding
+			paddingTop: 'clamp(20px, 4vh, 30px)', // Reduced - closer to stats
+			paddingBottom: 'clamp(20px, 4vh, 30px)',
 		}}>
 			<SearchConnectSection 
 				onSearch={handleSearch}
