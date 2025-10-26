@@ -13,7 +13,7 @@ const nextConfig = {
     formats: ['image/avif', 'image/webp'],
   },
   experimental: {
-    optimizeCss: true,
+    // optimizeCss: true, // Disabled due to missing critters module
   },
   webpack: (config) => {
     config.resolve.fallback = {
