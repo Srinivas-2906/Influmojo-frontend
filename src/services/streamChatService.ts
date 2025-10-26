@@ -49,7 +49,7 @@ class StreamChatService {
     try {
       console.log('🔧 Initializing StreamChat client...');
       
-      this.client = StreamChat.getInstance(apiKey);
+      this.client = new StreamChat(apiKey);
       
       console.log('✅ StreamChat client initialized');
       return this.client;
