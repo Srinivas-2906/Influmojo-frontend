@@ -1,6 +1,7 @@
 # Influmojo Frontend
 
-> **Modern frontend built with Atomic Design System, Redux Toolkit, and Next.js 14**
+> **Modern frontend built with Atomic Design System, Redux Toolkit, and Next.js 14**  
+> **Updated: New landing page with navbar, sections, and optimized responsive design**
 
 🎨 **Atomic Design** | ⚡ **Redux Toolkit** | 📱 **Responsive** | 🎯 **Type-Safe**
 
