@@ -350,5 +350,5 @@ declare global {
 }
 
 // Export singleton instance
-export const facebookAuthService = new FacebookAuthService();
+export const facebookAuthService = typeof window !== 'undefined' ? new FacebookAuthService() : null as any;
 export default facebookAuthService;

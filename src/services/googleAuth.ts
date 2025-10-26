@@ -285,4 +285,4 @@ class GoogleAuthService {
 }
 
 // Create singleton instance
-export const googleAuthService = new GoogleAuthService(); 
+export const googleAuthService = typeof window !== 'undefined' ? new GoogleAuthService() : null as any; 

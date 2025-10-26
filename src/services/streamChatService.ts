@@ -308,4 +308,4 @@ class StreamChatService {
   }
 }
 
-export const streamChatService = new StreamChatService();
+export const streamChatService = typeof window !== 'undefined' ? new StreamChatService() : null as any;
