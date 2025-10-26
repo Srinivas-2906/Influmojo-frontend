@@ -156,7 +156,7 @@ export const AvailableCampaignsSection = ({
             <h3
               className="font-alice text-tertiary"
               style={{
-                fontSize: 'clamp(18px, 3.25vh, 24px)',
+                fontSize: 'clamp(16px, 2.9vh, 22px)', // Reduced
                 fontWeight: 400,
                 lineHeight: '120%',
                 letterSpacing: '0%',

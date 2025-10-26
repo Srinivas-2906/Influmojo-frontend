@@ -32,14 +32,14 @@ export const CTASection = ({
       <div className="max-w-[1440px] mx-auto w-full px-4 flex flex-col items-center">
         {/* Heading - "Where Brands and Influencers Grow Together" */}
         <h2
-          className="font-poppins font-bold text-tertiary text-center mb-8"
+          className="font-poppins font-semibold text-tertiary text-center mb-8"
           style={{
-            width: 'clamp(300px, 60.14vw, 866px)',
+            width: 'clamp(400px, 66.67vw, 960px)',  // Wider than buttons (640px)
             fontSize: 'clamp(20px, 4.06vh, 30px)',
             lineHeight: '120%',
             letterSpacing: '0%',
             maxWidth: '90%',
-            marginBottom: '4px',
+            marginBottom: 'clamp(16px, 3.5vh, 32px)',  // More space between heading and buttons
           }}
         >
           {heading}
@@ -50,7 +50,7 @@ export const CTASection = ({
           className="flex items-center justify-center"
           style={{
             gap: 'clamp(16px, 1.67vw, 24px)',        // Gap between buttons
-            width: 'clamp(300px, 44.44vw, 640px)',   // 640/1440 = 44.44vw
+            width: 'clamp(300px, 40vw, 576px)',     // Reduced from 640px to 576px
           }}
         >
         {/* Join as Influencer Button */}
@@ -58,8 +58,8 @@ export const CTASection = ({
           onClick={handleInfluencerClick}
           className="rounded-[100px] font-poppins font-bold flex items-center justify-center hover:bg-secondary hover:text-white transition-all duration-200"
           style={{
-            width: 'clamp(150px, 21.39vw, 308px)',   // 308/1440 = 21.39vw
-            height: 'clamp(48px, 7.31vh, 54px)',     // 54/739 = 7.31vh
+            width: 'clamp(140px, 19vw, 274px)',     // Reduced from 308px to 274px
+            height: 'clamp(40px, 5.95vh, 44px)',    // Reduced from 54px to 44px
             background: '#F8F4E8',
             border: '1.5px solid #F37135',
             fontSize: 'clamp(14px, 2.44vh, 18px)',   // 18/739 = 2.44vh
@@ -76,8 +76,8 @@ export const CTASection = ({
           onClick={handleBrandClick}
           className="rounded-[100px] font-poppins font-bold flex items-center justify-center hover:bg-secondary hover:text-white transition-all duration-200"
           style={{
-            width: 'clamp(150px, 21.39vw, 308px)',   // 308/1440 = 21.39vw
-            height: 'clamp(48px, 7.31vh, 54px)',     // 54/739 = 7.31vh
+            width: 'clamp(140px, 19vw, 274px)',     // Reduced from 308px to 274px
+            height: 'clamp(40px, 5.95vh, 44px)',    // Reduced from 54px to 44px
             background: '#F8F4E8',
             border: '1.5px solid #F37135',
             fontSize: 'clamp(14px, 2.44vh, 18px)',   // 18/739 = 2.44vh

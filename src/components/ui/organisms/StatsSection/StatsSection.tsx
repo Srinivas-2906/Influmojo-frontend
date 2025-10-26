@@ -29,12 +29,11 @@ export const StatsSection = ({ stats, className }: StatsSectionProps) => {
       }}
     >
       <div className="max-w-[1440px] mx-auto w-full px-4">
-        {/* Stats Container - Stretched to fill width with equal gaps */}
+        {/* Stats Container - Stretched with equal spacing */}
         <div
           className="flex items-center justify-between w-full"
           style={{
-            maxWidth: '90%',  // Stretch to 95% of container width
-            gap: 'clamp(20px, 4vw, 80px)',  // Equal gaps between stats that scale with screen
+            gap: 'clamp(20px, 4vw, 60px)',  // Space between stats
           }}
         >
         {displayStats.map((stat: StatItem, index: number) => {
@@ -44,11 +43,7 @@ export const StatsSection = ({ stats, className }: StatsSectionProps) => {
           return (
             <div
               key={index}
-              className="flex flex-col items-center justify-center"
-              style={{
-                flex: '1 1 0',  // Equal width distribution
-                minWidth: '0',   // Prevent overflow
-              }}
+              className="flex flex-col items-center justify-center flex-shrink-0"
             >
               {/* Value (e.g., "10k+") - Larger, different color per stat */}
               <div

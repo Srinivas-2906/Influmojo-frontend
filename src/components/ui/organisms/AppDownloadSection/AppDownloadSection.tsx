@@ -35,7 +35,7 @@ export const AppDownloadSection = ({
         style={{
           width: 'clamp(260px, 23.61vw, 340px)', // Reduced: 340px (was 394px)
           height: 'clamp(260px, 46vh, 340px)', // Reduced proportionally
-          left: 'clamp(460px, 57vw, 820px)', // Moved a little more to the right
+          left: 'clamp(480px, 58vw, 840px)', // Moved a little more to the right
           top: '50%',
           transform: 'translateY(-50%)',
           opacity: 0.8,

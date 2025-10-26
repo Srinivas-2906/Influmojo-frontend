@@ -87,7 +87,7 @@ export const StoriesSection = ({ onViewAll, className }: StoriesSectionProps) =>
             <h3
               className="font-alice"
               style={{
-                fontSize: 'clamp(18px, 3.25vh, 24px)',
+                fontSize: 'clamp(16px, 2.9vh, 22px)', // Reduced
                 fontWeight: 400,
                 lineHeight: '120%',
                 letterSpacing: '0%',
@@ -194,8 +194,8 @@ export const StoriesSection = ({ onViewAll, className }: StoriesSectionProps) =>
               <svg
                 className="absolute bottom-0 right-0 pointer-events-none"
                 style={{
-                  width: '200px',
-                  height: '200px',
+                  width: '120px',
+                  height: '120px',
                 }}
                 viewBox="0 0 207 203"
                 xmlns="http://www.w3.org/2000/svg"

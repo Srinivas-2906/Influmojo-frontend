@@ -88,7 +88,7 @@ export const SearchConnectSection = ({
         <h3
           className="font-alice text-center mx-auto"
           style={{
-            fontSize: 'clamp(18px, 3.25vh, 24px)',
+            fontSize: 'clamp(16px, 2.9vh, 22px)', // Reduced
             lineHeight: '120%',
             fontWeight: 400,
             letterSpacing: '0%',

@@ -41,8 +41,8 @@ export const InfluencerSection = ({
         className
       )}
       style={{
-        paddingTop: 'clamp(30px, 4.06vh, 40px)',
-        paddingBottom: 'clamp(30px, 4.06vh, 40px)',
+        paddingTop: 'clamp(40px, 5.4vh, 50px)',
+        paddingBottom: 'clamp(16px, 2.17vh, 24px)',
       }}
     >
       <div className="max-w-[1440px] mx-auto">
@@ -65,10 +65,10 @@ export const InfluencerSection = ({
           className="relative overflow-hidden bg-[#F8F4E8]"
           style={{
             borderRadius: '14px',
-            minHeight: 'clamp(600px, 60vh, 872px)',
+            padding: 'clamp(20px, 3vh, 40px)',
           }}
         >
-          <div className="relative z-10 py-16">
+          <div className="relative z-10">
             <div className="flex justify-center w-full items-center">
               <div 
                 className="flex flex-col lg:flex-row justify-between items-center gap-8 lg:gap-12 w-full max-w-[90%]"
@@ -99,7 +99,7 @@ export const InfluencerSection = ({
                   <p 
                     className="text-tertiary font-alice"
                     style={{
-                      fontSize: 'clamp(18px, 3.25vh, 24px)',
+                      fontSize: 'clamp(16px, 2.9vh, 22px)', // Reduced
                       lineHeight: '120%',
                       fontWeight: 400,
                       letterSpacing: '0%',

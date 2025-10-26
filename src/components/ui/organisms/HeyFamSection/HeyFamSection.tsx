@@ -171,7 +171,7 @@ export const HeyFamSection = ({ className }: HeyFamSectionProps) => {
           <h3
             className="font-alice"
             style={{
-              fontSize: 'clamp(18px, 3.25vh, 24px)', // 24/739 = 3.25vh
+              fontSize: 'clamp(16px, 2.9vh, 22px)', // Reduced
               fontWeight: 400,
               lineHeight: '120%', // Same as Featured Influencers
               letterSpacing: '0%',
