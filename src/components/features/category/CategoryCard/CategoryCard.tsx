@@ -12,7 +12,7 @@ export const CategoryCard = ({
   return (
     <div
       onClick={onClick}
-      className={`relative overflow-hidden cursor-pointer group ${className}`}
+      className={`relative overflow-hidden cursor-pointer group flex-shrink-0 ${className}`}
       style={{
         width: 'clamp(150px, 13.82vw, 199px)', // 199/1440 = 13.82vw
         height: 'clamp(100px, 20.30vh, 150px)', // 150/739 = 20.30vh

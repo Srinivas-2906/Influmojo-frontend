@@ -29,29 +29,29 @@ export const CTASection = ({
         background: '#F8F4E8',  // Cream/beige background
       }}
     >
-      {/* Heading - "Where Brands and Influencers Grow Together" */}
-      <h2
-        className="font-poppins font-medium text-tertiary text-center mb-8"
-        style={{
-          width: 'clamp(300px, 60.14vw, 866px)',   // 866/1440 = 60.14vw
-          fontSize: 'clamp(24px, 4.87vh, 36px)',    // 36/739 = 4.87vh
-          lineHeight: '100%',
-          letterSpacing: '2%',
-          maxWidth: '90%',
-        }}
-      >
-        {heading}
-      </h2>
+      <div className="max-w-[1440px] mx-auto w-full px-4 flex flex-col items-center">
+        {/* Heading - "Where Brands and Influencers Grow Together" */}
+        <h2
+          className="font-poppins font-medium text-tertiary text-center mb-8"
+          style={{
+            width: 'clamp(300px, 60.14vw, 866px)',   // 866/1440 = 60.14vw
+            fontSize: 'clamp(24px, 4.87vh, 36px)',    // 36/739 = 4.87vh
+            lineHeight: '100%',
+            letterSpacing: '2%',
+            maxWidth: '90%',
+          }}
+        >
+          {heading}
+        </h2>
 
-      {/* CTA Buttons Group */}
-      <div
-        className="flex items-center justify-center"
-        style={{
-          gap: 'clamp(16px, 1.67vw, 24px)',        // Gap between buttons
-          width: 'clamp(300px, 44.44vw, 640px)',   // 640/1440 = 44.44vw
-          maxWidth: '90%',
-        }}
-      >
+        {/* CTA Buttons Group */}
+        <div
+          className="flex items-center justify-center"
+          style={{
+            gap: 'clamp(16px, 1.67vw, 24px)',        // Gap between buttons
+            width: 'clamp(300px, 44.44vw, 640px)',   // 640/1440 = 44.44vw
+          }}
+        >
         {/* Join as Influencer Button */}
         <button
           onClick={handleInfluencerClick}
@@ -87,6 +87,7 @@ export const CTASection = ({
         >
           Join as Brand
         </button>
+        </div>
       </div>
     </section>
   );

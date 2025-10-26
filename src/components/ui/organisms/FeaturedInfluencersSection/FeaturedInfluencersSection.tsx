@@ -258,7 +258,7 @@ export const FeaturedInfluencersSection = ({
                   creatorName={influencer.creatorName}
                   likes={influencer.likes}
                   views={influencer.views}
-                  className="w-full h-auto"
+                  className="w-full"
                 />
               </div>
             ))}

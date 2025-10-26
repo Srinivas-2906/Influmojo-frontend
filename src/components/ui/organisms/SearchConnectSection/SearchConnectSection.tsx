@@ -53,19 +53,18 @@ export const SearchConnectSection = ({
 
   return (
     <section
-      className={`relative ${className}`}
+      className={`relative w-full px-4 md:px-[74px] ${className}`}
       style={{
-        width: 'clamp(95%, 89.65vw, 1291px)', // 1291/1440 = 89.65vw
-        height: 'auto',
-        minHeight: 'clamp(350px, 62.25vh, 460px)', // 460/739 = 62.25vh
-        margin: '0 auto', // Centered, no vertical margin (parent wrapper handles spacing)
-        border: '1px solid #E5E7EB', // Light gray border for white background
-        borderRadius: 'clamp(12px, 2.17vh, 16px)',
-        padding: 'clamp(24px, 4.06vh, 30px) clamp(20px, 2.78vw, 40px)',
-        background: '#FFFFFF', // White background
-        boxShadow: '0 2px 8px rgba(0, 0, 0, 0.05)', // Subtle shadow
+        paddingTop: 'clamp(20px, 4.06vh, 30px)',
+        paddingBottom: 'clamp(40px, 8.66vh, 64px)',
       }}
     >
+      <div
+        className="max-w-[1440px] mx-auto"
+        style={{
+          minHeight: 'clamp(350px, 62.25vh, 460px)', // 460/739 = 62.25vh
+        }}
+      >
       {/* Headline and Tagline */}
       <div className="text-center mb-8">
         <h2
@@ -254,26 +253,20 @@ export const SearchConnectSection = ({
       {/* Category Cards - Horizontal Scroll (6 cards at a time) */}
       <div
         ref={scrollContainerRef}
-        className="flex gap-6 overflow-hidden scrollbar-hide"
+        className="flex overflow-hidden scrollbar-hide"
         style={{
           gap: 'clamp(12px, 1.67vw, 24px)',
         }}
       >
         {categories.map((category) => (
-          <div
+          <CategoryCard
             key={category.id}
-            style={{
-              width: 'calc((100% - 120px) / 6)', // 6 cards with gaps: (100% - 5 gaps × 24px) / 6
-              flexShrink: 0,
-            }}
-          >
-            <CategoryCard
-              categoryName={category.name}
-              imageUrl={category.imageUrl}
-              onClick={() => onCategoryClick?.(category.name)}
-            />
-          </div>
+            categoryName={category.name}
+            imageUrl={category.imageUrl}
+            onClick={() => onCategoryClick?.(category.name)}
+          />
         ))}
+      </div>
       </div>
     </section>
   );

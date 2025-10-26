@@ -32,14 +32,15 @@ export const InfluencerCard = ({
   return (
     <div
       className={cn(
-        'relative rounded-2xl overflow-hidden',
+        'relative overflow-hidden',
         'bg-[#CFCFCF]',
         className
       )}
       style={{
+        borderRadius: '10px',
         aspectRatio: '309 / 548',
-        height: 'clamp(400px, 70vh, 548px)',
-        maxHeight: '548px',
+        height: 'clamp(350px, 60vh, 480px)',
+        maxHeight: '480px',
       }}
     >
       {/* Media Content */}

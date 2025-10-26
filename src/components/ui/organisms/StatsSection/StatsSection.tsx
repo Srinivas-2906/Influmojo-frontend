@@ -28,14 +28,15 @@ export const StatsSection = ({ stats, className }: StatsSectionProps) => {
         paddingRight: 'clamp(20px, 4vw, 40px)',       // Minimal horizontal padding
       }}
     >
-      {/* Stats Container - Stretched to fill width with equal gaps */}
-      <div
-        className="flex items-center justify-between w-full"
-        style={{
-          maxWidth: '90%',  // Stretch to 95% of container width
-          gap: 'clamp(20px, 4vw, 80px)',  // Equal gaps between stats that scale with screen
-        }}
-      >
+      <div className="max-w-[1440px] mx-auto w-full px-4">
+        {/* Stats Container - Stretched to fill width with equal gaps */}
+        <div
+          className="flex items-center justify-between w-full"
+          style={{
+            maxWidth: '90%',  // Stretch to 95% of container width
+            gap: 'clamp(20px, 4vw, 80px)',  // Equal gaps between stats that scale with screen
+          }}
+        >
         {displayStats.map((stat: StatItem, index: number) => {
           // All stats are Bold (700)
           const fontWeightClass = 'font-bold';
@@ -84,6 +85,7 @@ export const StatsSection = ({ stats, className }: StatsSectionProps) => {
             </div>
           );
         })}
+        </div>
       </div>
     </section>
   );

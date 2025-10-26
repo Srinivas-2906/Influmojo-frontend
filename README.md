@@ -8,7 +8,9 @@
 
 ## 📚 Documentation
 
+- **[🔄 Change Workflow](./CHANGE_WORKFLOW.md)** - ⚠️ **MANDATORY: Read this before making ANY changes**
 - **[📖 Development Guide](./DEVELOPMENT_GUIDE.md)** - Complete guide for building components
+- **[📱 Responsive Design Strategy](./RESPONSIVE_DESIGN_STRATEGY.md)** - Responsive patterns and formulas
 - **[🎯 Landing Page Setup](./LANDING_PAGE_SETUP.md)** - Landing page implementation
 - **[🎨 Hey FAM Section](./HEY_FAM_SECTION_COMPLETE.md)** - Influencer cards section
 - **[🏛️ Component Guides](./src/components/ui/)** - Individual component docs
@@ -182,11 +184,13 @@ className="text-sm md:text-base lg:text-lg"
 ## 📖 For New Developers
 
 ### **Start Here:**
-1. Read **[DEVELOPMENT_GUIDE.md](./DEVELOPMENT_GUIDE.md)** - Complete development guide
-2. Explore existing components in `src/components/`
-3. Check component README files for usage examples
-4. Follow the 3-file component pattern
-5. Use design tokens from `tailwind.config.js`
+1. **⚠️ FIRST:** Read **[CHANGE_WORKFLOW.md](./CHANGE_WORKFLOW.md)** - Mandatory workflow before making ANY changes
+2. Read **[DEVELOPMENT_GUIDE.md](./DEVELOPMENT_GUIDE.md)** - Complete development guide
+3. Read **[RESPONSIVE_DESIGN_STRATEGY.md](./RESPONSIVE_DESIGN_STRATEGY.md)** - Responsive patterns
+4. Explore existing components in `src/components/`
+5. Check component README files for usage examples
+6. Follow the 3-file component pattern
+7. Use design tokens from `tailwind.config.js`
 
 ### **Building Your First Component:**
 See the [Development Guide](./DEVELOPMENT_GUIDE.md) for step-by-step instructions.

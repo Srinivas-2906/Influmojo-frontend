@@ -8,6 +8,7 @@ const nextConfig = {
       'influmojo-staging.s3.ap-south-1.amazonaws.com',
       'lh3.googleusercontent.com',
       'platform-lookaside.fbsbx.com',
+      'images.unsplash.com',
     ],
     formats: ['image/avif', 'image/webp'],
   },
