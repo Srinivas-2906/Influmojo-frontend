@@ -5,7 +5,7 @@ import { buildApiUrl } from '@/utils/apiUrlBuilder';
 export class RuntimeApiService {
   private async getApiUrl(): Promise<string> {
     const config = await loadRuntimeConfig();
-    return config.API_URL;
+    return config?.API_URL || '';
   }
 
   async googleLogin(idToken: string) {
