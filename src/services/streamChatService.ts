@@ -49,7 +49,8 @@ class StreamChatService {
     try {
       console.log('🔧 Initializing StreamChat client...');
       
-      this.client = new StreamChat(apiKey);
+      const StreamChatClient = (await import('stream-chat')).StreamChat;
+      this.client = new StreamChatClient(apiKey);
       
       console.log('✅ StreamChat client initialized');
       return this.client;
