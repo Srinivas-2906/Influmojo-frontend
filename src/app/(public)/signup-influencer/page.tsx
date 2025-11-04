@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Navbar } from '@/components/ui/organisms/Navbar';
+import { SignupNavbar } from '@/components/ui/organisms/SignupNavbar';
 import { SignupForm, SignupData } from '@/components/features/auth/SignupForm';
 import { OtpVerificationCard } from '@/components/features/auth/OtpVerificationCard';
 import { BenefitsSection } from '@/components/ui/organisms/BenefitsSection';
@@ -111,9 +111,9 @@ export default function SignupInfluencerPage() {
 
   return (
     <div className="w-full min-h-screen relative overflow-x-hidden bg-white">
-      {/* Fixed Navbar - Above all sections */}
+      {/* Fixed SignupNavbar - Above all sections */}
       <div className="relative z-50">
-        <Navbar onLoginClick={handleLoginClick} />
+        <SignupNavbar onLoginClick={handleLoginClick} />
       </div>
 
       {/* Hero Section - Two Column Layout with Background */}
