@@ -10,11 +10,11 @@ export const Navbar = ({ onClose, onLoginClick, className = "" }: NavbarProps) =
     { label: "Influencer", href: "/influencer", isActive: true },
     { label: "Brand", href: "/brand", isActive: true },
     { label: "About Us", href: "/about" },
-    { label: "Insights", href: "/insights", hasDropdown: true },
+    { label: "Support", href: "/support", hasDropdown: true },
   ];
 
   return (
-    <nav className={`fixed top-0 left-0 right-0 w-full ${className}`} style={{ zIndex: 50, paddingTop: 'clamp(12px, 2vw, 24px)' }}>
+    <nav className={`fixed top-0 left-0 right-0 w-full ${className}`} style={{ zIndex: 50, paddingTop: 'clamp(12px, 3.13vh, 24px)' }}>
       {/* Outer pill bar (responsive width + cap) */}
       <div className="max-w-[1440px] mx-auto px-4 md:px-[74px]">
         <div
@@ -24,61 +24,43 @@ export const Navbar = ({ onClose, onLoginClick, className = "" }: NavbarProps) =
           "
           style={{
             width: "100%",
-            height: "clamp(48px, 6vw, 60px)",
-            background: "linear-gradient(135deg, rgba(68, 68, 68, 0.25) 0%, rgba(100, 100, 100, 0.2) 50%, rgba(68, 68, 68, 0.25) 100%)",
-            backdropFilter: "blur(60px) saturate(180%)",
-            WebkitBackdropFilter: "blur(60px) saturate(180%)",
-            boxShadow: `
-              inset 0 1px 1px rgba(255, 255, 255, 0.15),
-              inset 0 -1px 1px rgba(0, 0, 0, 0.1)
+            maxWidth: 'clamp(1100px, 94.58vw, 1292px)', // 1292/1366 = 94.58vw
+            height: 'clamp(52px, 7.81vh, 60px)', // 60/768 = 7.81vh
+            background: `
+              linear-gradient(0deg, rgba(248, 244, 232, 0.09), rgba(248, 244, 232, 0.09)),
+              linear-gradient(0deg, rgba(68, 68, 68, 0.3), rgba(68, 68, 68, 0.3))
             `,
+            backdropFilter: 'blur(50px)',
+            WebkitBackdropFilter: 'blur(50px)',
+            border: '2px solid #FFFFFF',
+            borderRadius: '100px',
           }}
         >
-          {/* Gradient border overlay */}
-          <div
-            className="absolute inset-0 rounded-[100px] pointer-events-none"
-            style={{
-              background: `
-                linear-gradient(90deg,
-                  rgba(255, 255, 255, 1) 0%,
-                  rgba(255, 255, 255, 0.95) 10%,
-                  rgba(255, 255, 255, 0.4) 30%,
-                  rgba(255, 255, 255, 0.1) 50%,
-                  rgba(255, 255, 255, 0.4) 70%,
-                  rgba(255, 255, 255, 0.95) 90%,
-                  rgba(255, 255, 255, 1) 100%
-                )
-              `,
-              WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
-              WebkitMaskComposite: 'xor',
-              mask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
-              maskComposite: 'exclude',
-              padding: '2px',
-            }}
-          />
         
           {/* inner content */}
           <div 
             className="flex w-full items-center justify-between"
         style={{
               gap: "clamp(8px, 2vw, 24px)",
-              paddingTop: "clamp(2px, 0.5vw, 4px)",
-              paddingBottom: "clamp(2px, 0.5vw, 4px)",
-              paddingLeft: "clamp(2px, 0.5vw, 6px)",
-              paddingRight: "clamp(2px, 0.5vw, 6px)",
+              paddingTop: "2px", // Minimal padding
+              paddingBottom: "2px", // Minimal padding
+              paddingLeft: "4px", // Minimal padding - hugs left
+              paddingRight: "4px", // Minimal padding - hugs right
             }}
           >
 
             {/* LEFT — logo chip (responsive) */}
             <div
               className="
-                rounded-[110px]
+                rounded-[109.94px]
                 bg-[linear-gradient(98.76deg,#E23F14_24.98%,#F37135_100.33%)]
                 flex items-center justify-center
               "
               style={{
-                height: "clamp(40px, 5vw, 52px)",
-                padding: "clamp(8px, 1vw, 12px)",
+                height: 'clamp(40px, 6.25vh, 48px)', // Reduced height
+                minWidth: 'auto', // Auto width
+                padding: '4px 16px', // Reduced padding - hugs content
+                gap: '8px', // Reduced gap
               }}
             >
               <img
@@ -86,10 +68,8 @@ export const Navbar = ({ onClose, onLoginClick, className = "" }: NavbarProps) =
                 alt="Influmojo"
                 className="object-contain"
                 style={{
-                  height: "clamp(32px, 4vw, 40px)",
-                  width: "clamp(70px, 8vw, 100px)",
-                  maxHeight: "100%",
-                  maxWidth: "100%",
+                  height: "clamp(28px, 4.69vh, 36px)", // Reduced logo size
+                  width: "auto",
                 }}
               />
         </div>
@@ -107,14 +87,14 @@ export const Navbar = ({ onClose, onLoginClick, className = "" }: NavbarProps) =
                 role="navigation"
                 aria-label="Main navigation"
                 style={{
-                  gap: "clamp(8px, 1.5vw, 24px)",
+                  gap: "clamp(6px, 0.88vw, 12px)", // Reduced gap between items
                 }}
               >
                 {navItems.map((item) => {
                   const base =
-                    "font-poppins font-semibold transition-colors duration-200 flex items-center";
+                    "font-roboto font-bold transition-colors duration-200 flex items-center justify-center";
                   const active =
-                    "bg-[linear-gradient(98.76deg,#E23F14_24.73%,#F37135_100%)] rounded-[110px] text-white";
+                    "bg-[linear-gradient(98.37deg,#E23F14_24.73%,#F37135_100%)] rounded-[109.94px] text-white";
                   const normal = "text-white/90 hover:text-white";
                   return (
                     <a
@@ -122,8 +102,14 @@ export const Navbar = ({ onClose, onLoginClick, className = "" }: NavbarProps) =
                       href={item.href}
                       className={`${base} ${item.isActive ? active : normal}`}
                       style={{
-                        fontSize: "clamp(12px, 1.2vw, 16px)",
-                        padding: "clamp(4px, 0.5vw, 8px) clamp(8px, 1vw, 12px)",
+                        height: item.isActive ? 'clamp(20px, 2.99vh, 23px)' : 'auto', // 23px for active items from Figma
+                        fontSize: 'clamp(13px, 2.08vh, 16px)', // 16px from Figma
+                        fontWeight: 700, // Bold from Figma
+                        lineHeight: '100%',
+                        letterSpacing: '0%',
+                        padding: item.isActive ? '2px 12px' : '4px 8px', // Active: exact Figma padding (2px 12px)
+                        gap: item.isActive ? '10.99px' : '8px', // Exact Figma gap for active
+                        minWidth: 'auto', // Hugs text
                       }}
                     >
                       {item.label}
@@ -135,8 +121,8 @@ export const Navbar = ({ onClose, onLoginClick, className = "" }: NavbarProps) =
                           stroke="currentColor"
                           aria-hidden="true"
                           style={{
-                            width: "clamp(12px, 1vw, 16px)",
-                            height: "clamp(12px, 1vw, 16px)",
+                            width: 'clamp(10px, 1.56vh, 12px)',
+                            height: 'clamp(10px, 1.56vh, 12px)',
                           }}
                         >
                           <path
@@ -190,17 +176,17 @@ export const Navbar = ({ onClose, onLoginClick, className = "" }: NavbarProps) =
               <button
                 onClick={onLoginClick}
                 className="
-                  rounded-[110px]
+                  rounded-[109.94px]
                   text-white font-poppins font-semibold
                   bg-[linear-gradient(98.76deg,#E23F14_24.98%,#F37135_100.33%)]
                   hover:opacity-90 focus-visible:ring-2 focus-visible:ring-secondary
                   flex items-center justify-center
                 "
                 style={{
-                  height: "clamp(40px, 5vw, 52px)",
-                  minWidth: "clamp(80px, 8vw, 113px)",
-                  padding: "clamp(8px, 1vw, 24px)",
-                  fontSize: "clamp(12px, 1.2vw, 16px)",
+                  height: 'clamp(40px, 6.25vh, 48px)', // Reduced height - same as logo
+                  minWidth: 'auto', // Auto width - hugs content
+                  padding: '4px 20px', // Reduced padding - hugs text
+                  fontSize: 'clamp(14px, 2.34vh, 18px)', // Increased font size
                 }}
               >
                 Login

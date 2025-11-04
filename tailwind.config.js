@@ -47,6 +47,10 @@ module.exports = {
         // Secondary Typeface - Alice (italic) - matching mobile with fallbacks
         'alice': ['var(--font-alice)', 'Georgia', 'Times New Roman', 'serif'],
         'alice-italic': ['var(--font-alice)', 'Georgia', 'Times New Roman', 'serif'],
+        
+        // Roboto fonts for signup page
+        'roboto': ['var(--font-roboto)', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Helvetica Neue', 'Arial', 'sans-serif'],
+        'roboto-serif': ['var(--font-roboto-serif)', 'Georgia', 'Times New Roman', 'serif'],
       },
       fontSize: {
         // Font sizes based on mobile app brand guidelines

@@ -11,21 +11,23 @@ export const AppDownloadSection = ({
 }: AppDownloadSectionProps) => {
   return (
     <section
-      className={cn('w-full px-4 md:px-[74px] relative overflow-hidden', className)}
+      className={cn('w-full px-4 md:px-[40px] relative overflow-visible', className)}
       style={{
-        height: 'clamp(200px, 35vh, 260px)', // Optimized for laptop: 260px (was 288px)
+        minHeight: 'clamp(280px, 45vh, 350px)', // Increased height with good spacing
+        paddingTop: 'clamp(50px, 7.81vh, 60px)', // Increased top padding
+        paddingBottom: 'clamp(50px, 7.81vh, 60px)', // Increased bottom padding
         backgroundColor: '#F8F4E8',
       }}
     >
-      {/* Background Image with Opacity - Same as footer */}
+      {/* Background Image with Opacity - Hashtag text at top */}
       <div 
         className="absolute inset-0 pointer-events-none"
         style={{
-          backgroundImage: 'url(/assets/media/images/footer-bg.png)',
+          backgroundImage: 'url(/assets/media/images/appdownload%20bg.png)',
           backgroundSize: 'cover',
-          backgroundPosition: 'center',
+          backgroundPosition: 'top center', // Hashtag appears at top
           backgroundRepeat: 'no-repeat',
-          opacity: 0.04, // Very subtle - 4%
+          opacity: 0.02, // Same as How It Works sections - 2%
         }}
       />
 
@@ -49,20 +51,19 @@ export const AppDownloadSection = ({
       </div>
 
       <div className="relative z-10 w-full h-full max-w-[1440px] mx-auto">
-        <div className="relative h-full" style={{ paddingLeft: 'clamp(12px, 1.11vw, 16px)', paddingRight: 'clamp(12px, 1.11vw, 16px)' }}>
-          {/* Left Section - Logo + Text Content (Separate Container with gaps) */}
+        <div className="relative h-full flex items-center">
+          {/* Left Section - Logo + Text Content + Download Buttons (Vertical Flow) */}
           <div 
             className="flex items-start" 
             style={{ 
               gap: 'clamp(12px, 1.39vw, 20px)',
-              paddingTop: 'clamp(20px, 4.19vh, 31px)', // Small gap from top (31px at Figma)
             }}
           >
-            {/* App Logo - Reduced Size */}
+            {/* App Logo */}
             <div
               style={{
-                width: 'clamp(80px, 7.64vw, 110px)', // Reduced: 110px (was 129px)
-                height: 'clamp(80px, 14.88vh, 110px)', // Reduced proportionally
+                width: 'clamp(80px, 7.64vw, 110px)',
+                height: 'clamp(80px, 14.88vh, 110px)',
                 flexShrink: 0,
               }}
             >
@@ -73,17 +74,17 @@ export const AppDownloadSection = ({
               />
             </div>
 
-            {/* Text Content */}
-            <div className="flex flex-col" style={{ gap: 'clamp(8px, 1.62vh, 12px)' }}>
+            {/* Text Content + Download Buttons */}
+            <div className="flex flex-col" style={{ gap: 'clamp(10px, 2.08vh, 16px)' }}>
               {/* Main Heading */}
               <h2
                 className="font-inter font-semibold"
                 style={{
-                  fontSize: 'clamp(20px, 4.06vh, 30px)', // Reduced: 30px (was 34px)
-                  lineHeight: '1.1', // Optimized for laptop screens
+                  fontSize: 'clamp(20px, 4.06vh, 30px)',
+                  lineHeight: '1.1',
                   letterSpacing: '0%',
                   color: '#20536D',
-                  maxWidth: 'clamp(380px, 38.89vw, 560px)', // Reduced width
+                  maxWidth: 'clamp(380px, 38.89vw, 560px)',
                 }}
               >
                 India's First Tech-Enabled Influencer Marketing App
@@ -93,12 +94,12 @@ export const AppDownloadSection = ({
               <h3
                 className="font-alice"
                 style={{
-                  fontSize: 'clamp(16px, 2.84vh, 21px)', // Reduced: 21px (was 24px)
+                  fontSize: 'clamp(16px, 2.84vh, 21px)',
                   fontWeight: 400,
-                  lineHeight: '1.1', // Optimized for laptop screens
+                  lineHeight: '1.1',
                   letterSpacing: '0%',
                   color: '#20536D',
-                  maxWidth: 'clamp(260px, 23.61vw, 340px)', // Reduced width
+                  maxWidth: 'clamp(260px, 23.61vw, 340px)',
                 }}
               >
                 Revolutionizing Brand-Influencer Collaborations.
@@ -114,7 +115,7 @@ export const AppDownloadSection = ({
                       src="/assets/icons/star.png"
                       alt=""
                       style={{
-                        width: 'clamp(14px, 2.30vh, 17px)', // Reduced: 17px (was 19px)
+                        width: 'clamp(14px, 2.30vh, 17px)',
                         height: 'clamp(14px, 2.30vh, 17px)',
                       }}
                     />
@@ -125,9 +126,9 @@ export const AppDownloadSection = ({
                 <span
                   className="font-alice"
                   style={{
-                    fontSize: 'clamp(13px, 2.17vh, 16px)', // Reduced: 16px (was 18px)
+                    fontSize: 'clamp(13px, 2.17vh, 16px)',
                     fontWeight: 400,
-                    lineHeight: '1.1', // Optimized for laptop screens
+                    lineHeight: '1.1',
                     letterSpacing: '0%',
                     color: '#20536D',
                   }}
@@ -135,77 +136,70 @@ export const AppDownloadSection = ({
                   Trusted by 15,000+ Users
                 </span>
               </div>
+
+              {/* Download Buttons Container */}
+              <div style={{ marginTop: 'clamp(20px, 3.39vh, 26px)' }}>
+                {/* Download Text - Centered between buttons */}
+                <h3
+                  className="font-inter font-semibold text-center"
+                  style={{
+                    fontSize: 'clamp(14px, 2.44vh, 18px)',
+                    lineHeight: '1.1',
+                    letterSpacing: '0%',
+                    color: '#20536D',
+                    marginBottom: 'clamp(10px, 1.82vh, 14px)', // Gap before buttons
+                    width: 'calc(clamp(100px, 8.68vw, 125px) * 2 + clamp(12px, 1.67vw, 24px))', // Width = button + gap + button
+                  }}
+                >
+                  Download influmojo App
+                </h3>
+
+                {/* App Store Buttons - Left Aligned with stars */}
+                <div className="flex items-center" style={{ gap: 'clamp(12px, 1.67vw, 24px)' }}>
+                  {/* Google Play */}
+                  <button
+                    onClick={onGooglePlayClick}
+                    className="hover:opacity-90 transition-opacity cursor-pointer"
+                    style={{
+                      width: 'clamp(100px, 8.68vw, 125px)',
+                      height: 'clamp(30px, 4.87vh, 36px)',
+                    }}
+                  >
+                    <img
+                      src="/assets/icons/gplay.png"
+                      alt="Get it on Google Play"
+                      className="w-full h-full object-contain"
+                    />
+                  </button>
+
+                  {/* App Store */}
+                  <button
+                    onClick={onAppStoreClick}
+                    className="hover:opacity-90 transition-opacity cursor-pointer"
+                    style={{
+                      width: 'clamp(100px, 8.68vw, 125px)',
+                      height: 'clamp(30px, 4.87vh, 36px)',
+                    }}
+                  >
+                    <img
+                      src="/assets/icons/appstore.png"
+                      alt="Download on the App Store"
+                      className="w-full h-full object-contain"
+                    />
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
 
-          {/* Download Section - Centered */}
-          <div 
-            className="absolute flex flex-col items-center justify-center" 
-            style={{ 
-              gap: 'clamp(8px, 1.62vh, 12px)',
-              left: '50%',
-              top: '75%',
-              transform: 'translate(-50%, -50%)',
-            }}
-          >
-            {/* Download Text - Centered */}
-            <h3
-              className="font-inter font-semibold text-center"
-              style={{
-                fontSize: 'clamp(14px, 2.44vh, 18px)',
-                lineHeight: '1.1',
-                letterSpacing: '0%',
-                color: '#20536D',
-                whiteSpace: 'nowrap',
-              }}
-            >
-              Download influmojo App
-            </h3>
-
-            {/* App Store Buttons - Centered */}
-            <div className="flex items-center justify-center" style={{ gap: 'clamp(12px, 1.67vw, 24px)' }}>
-              {/* Google Play */}
-              <button
-                onClick={onGooglePlayClick}
-                className="hover:opacity-90 transition-opacity cursor-pointer"
-                style={{
-                  width: 'clamp(100px, 8.68vw, 125px)',
-                  height: 'clamp(30px, 4.87vh, 36px)',
-                }}
-              >
-                <img
-                  src="/assets/icons/gplay.png"
-                  alt="Get it on Google Play"
-                  className="w-full h-full object-contain"
-                />
-              </button>
-
-              {/* App Store */}
-              <button
-                onClick={onAppStoreClick}
-                className="hover:opacity-90 transition-opacity cursor-pointer"
-                style={{
-                  width: 'clamp(100px, 8.68vw, 125px)',
-                  height: 'clamp(30px, 4.87vh, 36px)',
-                }}
-              >
-                <img
-                  src="/assets/icons/appstore.png"
-                  alt="Download on the App Store"
-                  className="w-full h-full object-contain"
-                />
-              </button>
-            </div>
-          </div>
-
-          {/* Phone Mockups (Absolutely Positioned - Separate) */}
+          {/* Phone Mockups - Positioned Below Heading */}
           <div
             className="absolute flex-shrink-0"
             style={{
               width: 'clamp(280px, 25vw, 360px)',
               height: 'clamp(210px, 37vh, 274px)',
-              right: 'clamp(0px, 0vw, 10px)', // Moved further to the right
-              top: '52%', // Moved down
+              right: 'clamp(0px, 0vw, 10px)',
+              top: '50%', // Centered vertically
               transform: 'translateY(-50%)',
             }}
           >

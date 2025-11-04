@@ -14,7 +14,7 @@ export const FeaturedInfluencersSection = ({
 
   const CARDS_PER_PAGE = 4;
 
-  // Sample data - alternating GIFs with platform for social chips
+  // Sample data - with platform for social chips
   const influencers = [
     {
       id: 1,
@@ -29,7 +29,7 @@ export const FeaturedInfluencersSection = ({
     },
     {
       id: 2,
-      mediaUrl: '/assets/gifs/729a27f8e4c5395070431b1552f2d4dbb0a558d0.gif',
+      mediaUrl: '/assets/gifs/card1.gif',
       mediaType: 'gif' as const,
       title: 'MADEIRA',
       category: 'Travel',
@@ -40,7 +40,7 @@ export const FeaturedInfluencersSection = ({
     },
     {
       id: 3,
-      mediaUrl: '/assets/gifs/deacdfd2d77bbfcb77b66c069745243ff7f60317.gif',
+      mediaUrl: '/assets/gifs/card1.gif',
       mediaType: 'gif' as const,
       title: 'Hey Whats UP',
       category: 'Education',
@@ -62,7 +62,7 @@ export const FeaturedInfluencersSection = ({
     },
     {
       id: 5,
-      mediaUrl: '/assets/gifs/729a27f8e4c5395070431b1552f2d4dbb0a558d0.gif',
+      mediaUrl: '/assets/gifs/card1.gif',
       mediaType: 'gif' as const,
       title: 'MADEIRA',
       category: 'Travel',
@@ -73,7 +73,7 @@ export const FeaturedInfluencersSection = ({
     },
     {
       id: 6,
-      mediaUrl: '/assets/gifs/deacdfd2d77bbfcb77b66c069745243ff7f60317.gif',
+      mediaUrl: '/assets/gifs/card1.gif',
       mediaType: 'gif' as const,
       title: 'Tech Talk',
       category: 'Technology',
@@ -108,8 +108,8 @@ export const FeaturedInfluencersSection = ({
     <section 
       className={cn('w-full px-4 md:px-[74px]', className)}
       style={{
-        paddingTop: 'clamp(30px, 4.06vh, 40px)',
-        paddingBottom: 'clamp(30px, 4.06vh, 40px)',
+        paddingTop: 'clamp(20px, 4.06vh, 30px)',
+        paddingBottom: 'clamp(40px, 8.66vh, 64px)',
       }}
     >
       <div className="max-w-[1440px] mx-auto">
@@ -204,8 +204,8 @@ export const FeaturedInfluencersSection = ({
                 disabled={currentPage === 0}
                 className="rounded-[100px] overflow-hidden flex items-center justify-center flex-shrink-0 hover:opacity-90 hover:scale-105 transition-all duration-200 border-0 p-0 cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:scale-100"
                 style={{
-                  width: 'clamp(32px, 5.41vh, 40px)', // Increased size
-                  height: 'clamp(32px, 5.41vh, 40px)',
+                  width: 'clamp(28px, 4.06vh, 30px)',
+                  height: 'clamp(28px, 4.06vh, 30px)',
                   background: 'transparent',
                 }}
               >
