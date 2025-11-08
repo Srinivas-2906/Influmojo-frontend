@@ -26,13 +26,13 @@ export const CTASection = ({
       style={{
         paddingTop: 'clamp(40px, 8.66vh, 64px)',      // Top spacing
         paddingBottom: 'clamp(40px, 8.66vh, 64px)',   // Bottom spacing
-        background: '#F8F4E8',  // Cream/beige background
+        background: 'radial-gradient(ellipse 110% 200% at center, #F37135 0%, #E23F14 100%)',
       }}
     >
       <div className="max-w-[1440px] mx-auto w-full px-4 flex flex-col items-center">
         {/* Heading - "Where Brands and Influencers Grow Together" */}
         <h2
-          className="font-poppins font-semibold text-tertiary text-center mb-8"
+          className="font-poppins font-semibold text-center mb-8"
           style={{
             width: 'clamp(400px, 66.67vw, 960px)',  // Wider than buttons (640px)
             fontSize: 'clamp(20px, 4.06vh, 30px)',
@@ -40,6 +40,7 @@ export const CTASection = ({
             letterSpacing: '0%',
             maxWidth: '90%',
             marginBottom: 'clamp(16px, 3.5vh, 32px)',  // More space between heading and buttons
+            color: '#FFFFFF',
           }}
         >
           {heading}
@@ -56,16 +57,17 @@ export const CTASection = ({
         {/* Join as Influencer Button */}
         <button
           onClick={handleInfluencerClick}
-          className="rounded-[100px] font-poppins font-bold flex items-center justify-center hover:bg-secondary hover:text-white transition-all duration-200"
+          className="rounded-[100px] font-poppins font-bold flex items-center justify-center hover:bg-opacity-90 transition-all duration-200"
           style={{
             width: 'clamp(140px, 19vw, 274px)',     // Reduced from 308px to 274px
             height: 'clamp(40px, 5.95vh, 44px)',    // Reduced from 54px to 44px
-            background: '#F8F4E8',
-            border: '1.5px solid #F37135',
+            background: '#FFFFFF',
+            border: 'none',
             fontSize: 'clamp(14px, 2.44vh, 18px)',   // 18/739 = 2.44vh
             lineHeight: '100%',
             letterSpacing: '0%',
-            color: '#20536D',
+            color: '#F37135',
+            boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)',
           }}
         >
           Join as Influencer
@@ -74,16 +76,17 @@ export const CTASection = ({
         {/* Join as Brand Button */}
         <button
           onClick={handleBrandClick}
-          className="rounded-[100px] font-poppins font-bold flex items-center justify-center hover:bg-secondary hover:text-white transition-all duration-200"
+          className="rounded-[100px] font-poppins font-bold flex items-center justify-center hover:bg-opacity-90 transition-all duration-200"
           style={{
             width: 'clamp(140px, 19vw, 274px)',     // Reduced from 308px to 274px
             height: 'clamp(40px, 5.95vh, 44px)',    // Reduced from 54px to 44px
-            background: '#F8F4E8',
-            border: '1.5px solid #F37135',
+            background: '#FFFFFF',
+            border: 'none',
             fontSize: 'clamp(14px, 2.44vh, 18px)',   // 18/739 = 2.44vh
             lineHeight: '100%',
             letterSpacing: '0%',
-            color: '#20536D',
+            color: '#F37135',
+            boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)',
           }}
         >
           Join as Brand
