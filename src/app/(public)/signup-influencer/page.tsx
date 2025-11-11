@@ -125,97 +125,64 @@ export default function SignupInfluencerPage() {
           paddingBottom: 'clamp(40px, 6.51vh, 50px)', // Bottom padding
         }}
       >
-        {/* Background Image with Overlay - Only for Hero Section */}
+        {/* Background Image with Overlay - Same as landing page */}
         <div
           className="absolute inset-0 bg-cover bg-center bg-no-repeat"
           style={{
-            backgroundImage: 'url(/assets/media/images/signup%20background.png)',
+            backgroundImage: 'url(https://storage.googleapis.com/tagjs-prod.appspot.com/v1/P9rchu1gMB/722yx9gv_expires_30_days.png)',
             opacity: 1,
             zIndex: 0,
           }}
         >
-          {/* Dark Overlay */}
+          {/* Dark Overlay - Darker to match design */}
           <div
             className="absolute inset-0"
             style={{
-              background: '#00000033',
+              background: 'rgba(0, 0, 0, 0.6)', // Darker overlay 60% opacity
             }}
           />
         </div>
           <div className="relative z-10 w-full max-w-[1440px] mx-auto">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
               {/* Left Column - Marketing Content */}
-              <div className="flex flex-col" style={{ 
-                paddingTop: 'clamp(140px, 22.79vh, 175px)', // Even further down - push left content down more
-                paddingBottom: 'clamp(20px, 3.91vh, 30px)' // Minimal bottom padding
+              <div className="flex flex-col justify-end" style={{ 
+                minHeight: '80vh',
+                paddingTop: 'clamp(40px, 8vh, 80px)',
+                paddingBottom: 'clamp(48px, 12vh, 96px)',
+                paddingRight: 'clamp(20px, 3vw, 40px)'
               }}>
-                {/* Headline 1 */}
-                <h2
-                  className="font-roboto text-white"
-                  style={{
-                    fontWeight: 400, // Reduced from 500 (Regular weight)
-                    fontSize: 'clamp(15px, 2.34vh, 18px)', // Reduced for laptop: 18px at 768vh
-                    lineHeight: '100%',
-                    letterSpacing: '0%',
-                    marginBottom: 'clamp(12px, 1.95vh, 15px)', // Reduced gap - closer to main heading
-                  }}
-                >
-                  Influencer, Let's Light Up Your Mojo!
-                </h2>
-
-                {/* Main Heading */}
+                {/* Main Heading - Large and Bold */}
                 <h1
                   className="font-roboto-serif text-white"
                   style={{
                     fontWeight: 700,
-                    fontSize: 'clamp(28px, 5.47vh, 42px)', // Reduced: 42px at 768vh (was 54px)
-                    lineHeight: '130%', // Increased from 110% for better spacing between lines
-                    letterSpacing: '0%',
-                    marginBottom: 'clamp(16px, 2.86vh, 22px)', // Reduced gap
+                    fontSize: 'clamp(40px, 7.8vh, 72px)', // Larger heading
+                    lineHeight: '110%',
+                    letterSpacing: '-1%',
+                    marginBottom: 'clamp(24px, 4vh, 36px)',
                   }}
                 >
-                  Verified Gigs.
+                  Get Verified Collabs.
                   <br />
-                  Real Brands.
-                  <br />
-                  Zero Hassle.
+                  Get Paid Instantly.
                 </h1>
 
                 {/* Tagline */}
                 <p
                   className="font-roboto text-white"
                   style={{
-                    fontWeight: 500,
-                    fontSize: 'clamp(13px, 2.08vh, 16px)', // Reduced: 16px at 768vh (was 18px)
-                    lineHeight: '140%', // Reduced line-height
+                    fontWeight: 300,
+                    fontSize: 'clamp(16px, 2.6vh, 20px)',
+                    lineHeight: '150%',
                     letterSpacing: '0%',
-                    marginBottom: 'clamp(20px, 3.65vh, 28px)', // Reduced gap
-                    maxWidth: '420px', // Slightly reduced
+                    maxWidth: '520px',
+                    opacity: 0.95
                   }}
                 >
-                  Find trusted collaborations that actually value your work,
+                  Influmojo gives you instant access to brand
                   <br />
-                  no DMs, no delays, no drama.
+                  collaborations - transparent, secure, and hassle-free.
                 </p>
-
-                {/* CTA Button */}
-                <button
-                  onClick={handleExploreCampaigns}
-                  className="font-roboto text-white transition-all hover:opacity-90"
-                  style={{
-                    width: 'clamp(220px, 18vw, 260px)', // Reduced: 260px (was 280px)
-                    height: 'clamp(42px, 5.99vh, 46px)', // Reduced: 46px at 768vh (was 51px)
-                    borderRadius: '100px',
-                    background: '#F37135',
-                    border: '1.5px solid #FFFFFF',
-                    fontSize: 'clamp(13px, 1.95vh, 15px)', // Reduced: 15px (was 16px)
-                    fontWeight: 700,
-                    lineHeight: '100%',
-                    letterSpacing: '0%',
-                  }}
-                >
-                  Explore Live Campaigns
-                </button>
               </div>
 
               {/* Right Column - Form/OTP Card */}
@@ -245,9 +212,30 @@ export default function SignupInfluencerPage() {
       {/* Benefits Section - Why Join Influmojo */}
       <BenefitsSection />
 
+      {/* CTA Button between Benefits and How It Works */}
+      <div className="w-full flex justify-center px-2" style={{ marginTop: 'clamp(20px, 3vh, 28px)', marginBottom: 'clamp(4px, 0.8vh, 8px)' }}>
+        <button
+          onClick={handleExploreCampaigns}
+          className="font-roboto text-white transition-all hover:opacity-90 flex items-center justify-center"
+          style={{
+            width: 'clamp(220px, 22vw, 280px)',
+            height: 'clamp(44px, 6.6vh, 51px)',
+            borderRadius: '999px',
+            background: '#F37135',
+            border: 'none',
+            fontSize: 'clamp(14px, 2.1vh, 16px)',
+            fontWeight: 600,
+            lineHeight: '100%',
+            boxShadow: '0px 8px 20px rgba(243, 113, 53, 0.35)',
+          }}
+        >
+          Join the Influencer network
+        </button>
+      </div>
+
       {/* How It Works Section - All 3 Steps with Sticky Overlay + App Download */}
       <HowItWorksScrollContainer 
-        className="mt-[clamp(24px,3.65vh,28px)]"
+        className="mt-[clamp(4px,1vh,8px)]"
         nextSection={
           <AppDownloadSection 
             onGooglePlayClick={() => console.log('Google Play clicked')}
@@ -256,40 +244,43 @@ export default function SignupInfluencerPage() {
         }
       />
 
-      {/* Available Campaigns Section - pulled up to reduce gap */}
-      <div style={{ marginTop: '-20vh', paddingTop: 'clamp(50px, 7.81vh, 60px)' }}>
-        <AvailableCampaignsSection
-          onViewAll={() => console.log('View All campaigns')}
-          onApply={(campaignId) => console.log('Apply to campaign:', campaignId)}
-          onView={(campaignId) => console.log('View campaign:', campaignId)}
-          onToggleLike={(campaignId) => console.log('Toggle like:', campaignId)}
-          className="!px-4 md:!px-[40px]"
-        />
-      </div>
+      {/* Post How-It-Works Container */}
+      <div className="w-full bg-white">
+        {/* Available Campaigns Section - pulled up to reduce gap */}
+        <div style={{ marginTop: '-20vh', paddingTop: 'clamp(50px, 7.81vh, 60px)' }}>
+          <AvailableCampaignsSection
+            onViewAll={() => console.log('View All campaigns')}
+            onApply={(campaignId) => console.log('Apply to campaign:', campaignId)}
+            onView={(campaignId) => console.log('View campaign:', campaignId)}
+            onToggleLike={(campaignId) => console.log('Toggle like:', campaignId)}
+            className="!px-4 md:!px-[40px]"
+          />
+        </div>
 
-      {/* Featured Influencers Section - with top padding for separation */}
-      <div style={{ paddingTop: 'clamp(50px, 7.81vh, 60px)' }}>
-        <FeaturedInfluencersSection
-          onViewAll={() => console.log('View All featured influencers')}
-          className="!px-4 md:!px-[40px]"
-        />
-      </div>
+        {/* Featured Influencers Section - with top padding for separation */}
+        <div style={{ paddingTop: 'clamp(50px, 7.81vh, 60px)' }}>
+          <FeaturedInfluencersSection
+            onViewAll={() => console.log('View All featured influencers')}
+            className="!px-4 md:!px-[40px]"
+          />
+        </div>
 
-      {/* Testimonials Section - with top padding for separation */}
-      <div style={{ paddingTop: 'clamp(50px, 7.81vh, 60px)' }}>
-        <TestimonialsSection className="!px-4 md:!px-[40px]" />
-      </div>
+        {/* Testimonials Section - with top padding for separation */}
+        <div style={{ paddingTop: 'clamp(50px, 7.81vh, 60px)' }}>
+          <TestimonialsSection className="!px-4 md:!px-[40px]" />
+        </div>
 
-      {/* Influencer Movement Section - with top padding for separation */}
-      <div style={{ paddingTop: 'clamp(50px, 7.81vh, 60px)' }}>
-        <InfluencerMovementSection
-          onJoinClick={() => console.log('Join the Influencer Movement')}
-        />
-      </div>
+        {/* Influencer Movement Section - with top padding for separation */}
+        <div style={{ paddingTop: 'clamp(50px, 7.81vh, 60px)' }}>
+          <InfluencerMovementSection
+            onJoinClick={() => console.log('Join the Influencer Movement')}
+          />
+        </div>
 
-      {/* Footer - with top padding for separation */}
-      <div style={{ paddingTop: 'clamp(50px, 7.81vh, 60px)' }}>
-        <Footer />
+        {/* Footer - with top padding for separation */}
+        <div style={{ paddingTop: 'clamp(50px, 7.81vh, 60px)' }}>
+          <Footer />
+        </div>
       </div>
     </div>
   );

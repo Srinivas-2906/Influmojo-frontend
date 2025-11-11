@@ -47,10 +47,10 @@ export const HowItWorksSection = ({ className, isSticky = true }: HowItWorksSect
             }}
           />
         </div>
-
+        
         <div className="relative w-full h-full max-w-[1440px] mx-auto px-4 md:px-[40px]">
           <button
-            className="absolute font-roboto font-semibold text-white transition-all hover:opacity-90"
+            className="absolute font-roboto-serif font-semibold text-white transition-all hover:opacity-90"
             style={{
               top: 'clamp(36px, 5.73vh, 44px)',
               left: '40px',
@@ -70,25 +70,26 @@ export const HowItWorksSection = ({ className, isSticky = true }: HowItWorksSect
           <h2
             className="absolute font-roboto-serif"
             style={{
-              top: 'clamp(88px, 13.93vh, 107px)',
-              left: '40px',
-              fontSize: 'clamp(24px, 3.91vh, 30px)',
+              top: 'clamp(140px, 22vh, 176px)',
+              left: 'clamp(16px, 17vw, 234px)',
+              fontSize: 'clamp(52px, 7.8vh, 75.3px)',
               fontWeight: 700,
-              lineHeight: '150%',
-              letterSpacing: '0%',
+              lineHeight: '100%',
+              letterSpacing: '0px',
               color: '#20536D',
-              maxWidth: 'clamp(590px, 52.49vw, 717px)',
+              zIndex: 2,
+              maxWidth: 'clamp(320px, 30vw, 420px)',
             }}
           >
-            From Scroll to Collab Your Success Starts Here.
+            Create
           </h2>
 
           <div
             className="absolute font-roboto"
             style={{
-              top: 'clamp(143px, 22.53vh, 173px)',
+              top: 'clamp(98px, 15.5vh, 126px)',
               left: '40px',
-              fontSize: 'clamp(260px, 52.08vh, 400px)',
+              fontSize: 'clamp(240px, 48vh, 360px)',
               fontWeight: 700,
               lineHeight: '100%',
               letterSpacing: '0%',
@@ -103,35 +104,34 @@ export const HowItWorksSection = ({ className, isSticky = true }: HowItWorksSect
           <h3
             className="absolute font-roboto z-10"
             style={{
-              top: 'clamp(190px, 30.21vh, 232px)',
-              left: 'clamp(16px, 17.13vw, 234px)',
-              right: 'clamp(305px, 35vw, 478px)',
-              fontSize: 'clamp(24px, 3.91vh, 30px)',
-              fontWeight: 700,
-              lineHeight: '100%',
+              top: 'clamp(210px, 33.8vh, 266px)',
+              left: 'clamp(16px, 17vw, 234px)',
+              fontSize: 'clamp(24px, 3.9vh, 30px)',
+              fontWeight: 500,
+              lineHeight: '110%',
               letterSpacing: '0%',
               color: '#F37135',
+              maxWidth: 'clamp(320px, 30vw, 420px)',
             }}
           >
-            Build Your Profile
+            List Your Profile
           </h3>
 
           <p
             className="absolute font-roboto z-10"
             style={{
-              top: 'clamp(230px, 36.59vh, 281px)',
-              left: 'clamp(16px, 17.13vw, 234px)',
-              right: 'clamp(305px, 35vw, 478px)',
+              top: 'clamp(246px, 38vh, 292px)',
+              left: 'clamp(16px, 17vw, 234px)',
               fontSize: 'clamp(18px, 3.13vh, 24px)',
               fontWeight: 400,
               lineHeight: '150%',
               letterSpacing: '0%',
               color: '#20536D',
+              marginTop: 'clamp(14px, 2.3vh, 18px)',
+              maxWidth: 'clamp(320px, 30vw, 420px)',
             }}
           >
-            Show your content, connect your platforms,
-            <br />
-            and let brands see your reach, all in one place.
+            Add your niche, rates, and services.
           </p>
 
           <div
@@ -153,24 +153,6 @@ export const HowItWorksSection = ({ className, isSticky = true }: HowItWorksSect
             />
           </div>
 
-          <div
-            className="absolute"
-            style={{
-              top: '7.5%',
-              right: '19%',
-              width: '8.64%',
-              height: '21.7%',
-              maxWidth: '118px',
-              maxHeight: '118px',
-              zIndex: 6,
-            }}
-          >
-            <img
-              src="/assets/media/images/emoji1.png"
-              alt="Thumbs up"
-              className="w-full h-full object-contain"
-            />
-          </div>
 
           <div
             className="absolute bg-white flex items-center justify-center"

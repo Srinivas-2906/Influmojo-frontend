@@ -70,26 +70,27 @@ export const HowItWorksStep3Section = ({ className }: HowItWorksStep3SectionProp
           <h2
             className="absolute font-roboto-serif"
             style={{
-              top: 'clamp(88px, 13.93vh, 107px)', // 107/768 = 13.93vh
-              left: '40px', // Aligned with container padding (40px) - matches Step 1 & 2
-              fontSize: 'clamp(24px, 3.91vh, 30px)', // 30/768 = 3.91vh
+              top: 'clamp(140px, 22vh, 176px)',
+              left: 'clamp(16px, 17vw, 234px)',
+              fontSize: 'clamp(48px, 7vh, 72px)',
               fontWeight: 700,
-              lineHeight: '150%',
-              letterSpacing: '0%',
+              lineHeight: '110%',
+              letterSpacing: '-0.5px',
               color: '#20536D',
-              maxWidth: 'clamp(590px, 52.49vw, 717px)', // 717/1366 = 52.49vw
+              zIndex: 2,
+              maxWidth: 'clamp(320px, 30vw, 420px)',
             }}
           >
-            From Scroll to Collab Your Success Starts Here.
+            Get Paid
           </h2>
 
           {/* Large Number "3" - Faded Background */}
           <div
             className="absolute font-roboto"
             style={{
-              top: 'clamp(143px, 22.53vh, 173px)', // 173/768 = 22.53vh
-              left: '40px', // Aligned with container padding (40px) - matches Step 1 & 2
-              fontSize: 'clamp(260px, 52.08vh, 400px)', // 400/768 = 52.08vh
+              top: 'clamp(98px, 15.5vh, 126px)',
+              left: '40px',
+              fontSize: 'clamp(240px, 48vh, 360px)',
               fontWeight: 700,
               lineHeight: '100%',
               letterSpacing: '0%',
@@ -101,40 +102,41 @@ export const HowItWorksStep3Section = ({ className }: HowItWorksStep3SectionProp
             3
           </div>
 
-          {/* Step Title - "Create & Earn" */}
+          {/* Step Title - "Deliver & Earn" */}
           <h3
             className="absolute font-roboto z-10"
             style={{
-              top: 'clamp(190px, 30.21vh, 232px)', // Same as step 1 & 2
-              left: 'clamp(16px, 17.13vw, 234px)', // Same as step 1 & 2 - closer to number
-              right: 'clamp(305px, 35vw, 478px)', // Responsive right constraint
-              fontSize: 'clamp(24px, 3.91vh, 30px)', // 30/768 = 3.91vh
-              fontWeight: 700,
-              lineHeight: '100%',
+              top: 'clamp(210px, 33.8vh, 266px)',
+              left: 'clamp(16px, 17vw, 234px)',
+              fontSize: 'clamp(24px, 3.9vh, 30px)',
+              fontWeight: 500,
+              lineHeight: '110%',
               letterSpacing: '0%',
               color: '#F37135',
+              maxWidth: 'clamp(320px, 30vw, 420px)',
+              marginBottom: 'clamp(8px, 1.3vh, 12px)',
             }}
           >
-            Create & Earn
+            Deliver & Earn
           </h3>
 
           {/* Step Description */}
           <p
             className="absolute font-roboto z-10"
             style={{
-              top: 'clamp(230px, 36.59vh, 281px)', // Same as step 1 & 2
-              left: 'clamp(16px, 17.13vw, 234px)', // Same as step 1 & 2 - closer to number
-              right: 'clamp(305px, 35vw, 478px)', // Responsive right constraint
-              fontSize: 'clamp(18px, 3.13vh, 24px)', // 24/768 = 3.13vh
+              top: 'clamp(250px, 38.8vh, 298px)',
+              left: 'clamp(16px, 17vw, 234px)',
+              fontSize: 'clamp(18px, 3.13vh, 24px)',
               fontWeight: 400,
               lineHeight: '150%',
               letterSpacing: '0%',
               color: '#20536D',
+              maxWidth: 'clamp(320px, 30vw, 420px)',
             }}
           >
-            Deliver content, track results live, and
+            Complete the collab, and get
             <br />
-            get paid. Hassle-free.
+            paid instantly.
           </p>
 
           {/* iPhone 15 (3) - Aligned with Step 1 & 2 phone position */}
@@ -150,11 +152,11 @@ export const HowItWorksStep3Section = ({ className }: HowItWorksStep3SectionProp
               zIndex: 6,
             }}
           >
-            <img
-              src="/assets/media/images/iphone 3.png"
-              alt="iPhone with Payment"
-              className="w-full h-full object-contain"
-            />
+                  <img
+                    src="/assets/media/images/Iphone 15 2.png"
+                    alt="Collaborate Phone"
+                    className="w-full h-full object-contain"
+                  />
           </div>
 
           {/* Girl 3 (pointing at phone) - Same position as Step 1 & 2 girls */}
@@ -178,24 +180,6 @@ export const HowItWorksStep3Section = ({ className }: HowItWorksStep3SectionProp
           </div>
 
           {/* Emoji3 - Only 1/4th on iPhone */}
-          <div
-            className="absolute"
-            style={{
-              top: '7.5%', // Same as Step 1 & 2
-              right: '19%', // Same as Step 1 & 2
-              width: '8.64%', // Same as Step 1 & 2
-              height: '21.7%', // Same as Step 1 & 2
-              maxWidth: '118px',
-              maxHeight: '118px',
-              zIndex: 7,
-            }}
-          >
-            <img
-              src="/assets/media/images/emoji3.png"
-              alt="Star emoji"
-              className="w-full h-full object-contain"
-            />
-          </div>
 
           {/* "Payment Related No..." Box - Only 1/4th on iPhone */}
           <div
