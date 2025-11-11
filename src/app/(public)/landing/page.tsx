@@ -3,7 +3,6 @@
 import React from "react";
 import { HeroSection } from "@/components/ui/organisms/HeroSection";
 import { CTASection } from "@/components/ui/organisms/CTASection";
-import { BrandSection } from "@/components/ui/organisms/BrandSection";
 import { InfluencerSection } from "@/components/ui/organisms/InfluencerSection";
 import { StatsSection } from "@/components/ui/organisms/StatsSection";
 import { SearchConnectSection } from "@/components/ui/organisms/SearchConnectSection";
@@ -16,6 +15,7 @@ import { StoriesSection } from "@/components/ui/organisms/StoriesSection";
 import { AppDownloadSection } from "@/components/ui/organisms/AppDownloadSection";
 import { Footer } from "@/components/ui/organisms/Footer";
 import { Navbar } from "@/components/ui/organisms/Navbar";
+import { InfluMojoAdvantageSection } from "@/components/ui/organisms/InfluMojoAdvantageSection";
 
 /**
  * Landing Page - Complete landing page with all sections
@@ -146,11 +146,11 @@ export default function LandingPage() {
 		<FeaturedInfluencersSection onViewAll={handleViewAllFeatured} />
 	</div>
 
-		{/* Brand Section - "Find the perfect influencers in seconds" */}
+		{/* InfluMojo Advantage Section */}
 		<div className="relative z-10">
-			<BrandSection 
-				onRegisterBrand={handleBrandSignup}
-				onHowItWorks={handleHowItWorks}
+			<InfluMojoAdvantageSection
+				onPrimaryCta={handleBrandSignup}
+				onSecondaryCta={handleHowItWorks}
 			/>
 		</div>
 
