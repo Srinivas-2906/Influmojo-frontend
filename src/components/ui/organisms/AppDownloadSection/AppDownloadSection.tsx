@@ -15,7 +15,7 @@ export const AppDownloadSection = ({
       style={{
         height: 'clamp(450px, 70.83vh, 544px)', // Match height of Step 1, 2, 3
         paddingTop: 'clamp(50px, 7.81vh, 60px)',
-        paddingBottom: 'clamp(50px, 7.81vh, 60px)',
+        paddingBottom: '0px',
         backgroundColor: '#F8F4E8',
       }}
     >
@@ -38,8 +38,7 @@ export const AppDownloadSection = ({
           width: 'clamp(260px, 23.61vw, 340px)', // Reduced: 340px (was 394px)
           height: 'clamp(260px, 46vh, 340px)', // Reduced proportionally
           left: 'clamp(480px, 58vw, 840px)', // Moved a little more to the right
-          top: '50%',
-          transform: 'translateY(-50%)',
+          bottom: 0,
           opacity: 0.8,
         }}
       >
@@ -47,11 +46,30 @@ export const AppDownloadSection = ({
           src="/assets/logo/mojo-2.png"
           alt=""
           className="w-full h-full object-contain"
+          style={{
+            objectPosition: 'bottom center',
+          }}
         />
       </div>
 
-      <div className="relative z-10 w-full h-full max-w-[1440px] mx-auto">
-        <div className="relative h-full flex items-center">
+      <div className="relative z-10 w-full h-full max-w-[1440px] mx-auto flex flex-col">
+        {/* Banner */}
+        <div className="flex justify-center">
+          <div
+            className="font-roboto font-semibold text-white text-center"
+            style={{
+              background: '#F37135',
+              borderRadius: '999px',
+              padding: 'clamp(8px, 1.3vh, 12px) clamp(18px, 2.6vw, 32px)',
+              fontSize: 'clamp(12px, 2.08vh, 16px)',
+              boxShadow: '0px 10px 24px rgba(243, 113, 53, 0.35)',
+            }}
+          >
+            No DMs. No Delays. No Middlemen. Just verified collabs and guaranteed payments.
+          </div>
+        </div>
+
+        <div className="relative flex-1 w-full mt-[clamp(24px,3.9vh,32px)] flex items-end md:items-center">
           {/* Left Section - Logo + Text Content + Download Buttons (Vertical Flow) */}
           <div 
             className="flex items-start" 
@@ -138,10 +156,15 @@ export const AppDownloadSection = ({
               </div>
 
               {/* Download Buttons Container */}
-              <div style={{ marginTop: 'clamp(20px, 3.39vh, 26px)' }}>
+              <div
+                style={{
+                  marginTop: 'clamp(20px, 3.39vh, 26px)',
+                  marginLeft: 'clamp(152px, 20.83vw, 280px)',
+                }}
+              >
                 {/* Download Text - Centered between buttons */}
                 <h3
-                  className="font-inter font-semibold text-center"
+                  className="font-inter font-semibold"
                   style={{
                     fontSize: 'clamp(14px, 2.44vh, 18px)',
                     lineHeight: '1.1',
@@ -149,6 +172,7 @@ export const AppDownloadSection = ({
                     color: '#20536D',
                     marginBottom: 'clamp(10px, 1.82vh, 14px)', // Gap before buttons
                     width: 'calc(clamp(100px, 8.68vw, 125px) * 2 + clamp(12px, 1.67vw, 24px))', // Width = button + gap + button
+                    textAlign: 'center',
                   }}
                 >
                   Download influmojo App
@@ -194,19 +218,21 @@ export const AppDownloadSection = ({
 
           {/* Phone Mockups - Positioned Below Heading */}
           <div
-            className="absolute flex-shrink-0"
+            className="absolute flex-shrink-0 flex items-end justify-center"
             style={{
               width: 'clamp(280px, 25vw, 360px)',
               height: 'clamp(210px, 37vh, 274px)',
               right: 'clamp(0px, 0vw, 10px)',
-              top: '50%', // Centered vertically
-              transform: 'translateY(-50%)',
+              bottom: 0,
             }}
           >
             <img
               src="/assets/media/images/Phons.png"
               alt="Influmojo App"
               className="w-full h-full object-contain"
+              style={{
+                objectPosition: 'bottom center',
+              }}
             />
           </div>
         </div>

@@ -297,12 +297,12 @@ export const SignupForm = ({
             fontWeight: 700, // SemiBold 600 → 700
             lineHeight: '100%',
             color: '#20536D',
-            gap: 'clamp(8px, 1.11vw, 16px)',
+            gap: 'clamp(6px, 0.8vw, 12px)',
             marginBottom: 'clamp(14px, 2.34vh, 18px)',
           }}
         >
-          <img src="/assets/icons/gmail.png" alt="Gmail" style={{ width: '20px', height: '20px' }} />
-          Sign up with Gmail
+          <img src="/assets/icons/gmail.png" alt="Gmail" style={{ width: '18px', height: '16px' }} />
+          Sign up with email
         </button>
 
         {/* Login Link */}

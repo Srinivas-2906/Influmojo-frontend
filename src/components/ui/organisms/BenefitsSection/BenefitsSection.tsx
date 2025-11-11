@@ -37,29 +37,18 @@ export const BenefitsSection = ({ className }: BenefitsSectionProps) => {
         </button>
 
         {/* Heading */}
-        <div style={{ marginBottom: 'clamp(20px, 3.26vh, 25px)' }}>
+        <div style={{ marginBottom: 'clamp(24px, 3.91vh, 32px)' }}>
           <h2
             className="font-roboto-serif text-tertiary"
             style={{
               fontWeight: 700,
-              fontSize: 'clamp(24px, 3.91vh, 30px)', // 30/768 = 3.91vh
-              lineHeight: '150%',
+              fontSize: 'clamp(28px, 4.3vh, 34px)',
+              lineHeight: '130%',
               letterSpacing: '0%',
             }}
           >
-            Impactful likes. Pure you
+            Why Influencers Love Influmojo
           </h2>
-          <p
-            className="font-roboto text-tertiary"
-            style={{
-              fontWeight: 500,
-              fontSize: 'clamp(18px, 3.13vh, 24px)', // 24/768 = 3.13vh
-              lineHeight: '150%',
-              letterSpacing: '0%',
-            }}
-          >
-            Collabs that value you and your time, no compromises.
-          </p>
         </div>
 
         {/* Grid Container with Central iPhone */}
@@ -73,7 +62,7 @@ export const BenefitsSection = ({ className }: BenefitsSectionProps) => {
               gap: '0', // No gap - boxes touch
             }}
           >
-            {/* Top-Left: Quick Start, Big Impact */}
+            {/* Top-Left: Instant Payments */}
             <div
               className="relative flex flex-col items-center justify-center"
               style={{
@@ -82,11 +71,12 @@ export const BenefitsSection = ({ className }: BenefitsSectionProps) => {
             >
               <div className="flex flex-col items-center" style={{ gap: 'clamp(10px, 1.95vh, 15px)' }}>
                 <img
-                  src="/assets/media/images/quick start.png"
-                  alt="Quick Start"
+                  src="/assets/media/images/instant payments.png"
+                  alt="Instant Payments"
                   style={{
-                    width: 'clamp(60px, 5.42vw, 74px)', // 74/1366 = 5.42vw
-                    height: 'clamp(60px, 9.64vh, 74px)', // 74/768 = 9.64vh
+                    width: 'clamp(48px, 4.5vw, 64px)',
+                    height: 'clamp(48px, 7.5vh, 64px)',
+                    objectFit: 'contain',
                   }}
                 />
                 <h3
@@ -99,7 +89,7 @@ export const BenefitsSection = ({ className }: BenefitsSectionProps) => {
                     color: '#F37135',
                   }}
                 >
-                  Quick Start, Big Impact
+                  Instant Payments
                 </h3>
                 <p
                   className="font-roboto text-center"
@@ -109,15 +99,15 @@ export const BenefitsSection = ({ className }: BenefitsSectionProps) => {
                     lineHeight: '120%',
                     letterSpacing: '0%',
                     color: '#20536D',
-                    maxWidth: '150px',
+                    maxWidth: '190px',
                   }}
                 >
-                  Set up fast. Start earning sooner.
+                  Earn automatically after successful delivery.
                 </p>
               </div>
             </div>
 
-            {/* Top-Right: Real Brands & Collabs */}
+            {/* Top-Right: Verified Brands */}
             <div
               className="relative flex flex-col items-center justify-center"
               style={{
@@ -126,11 +116,12 @@ export const BenefitsSection = ({ className }: BenefitsSectionProps) => {
             >
               <div className="flex flex-col items-center" style={{ gap: 'clamp(10px, 1.95vh, 15px)' }}>
                 <img
-                  src="/assets/media/images/relab brand and collabs.png"
-                  alt="Real Brands"
+                  src="/assets/media/images/Verified Brands.png"
+                  alt="Verified Brands"
                   style={{
-                    width: 'clamp(60px, 5.42vw, 74px)',
-                    height: 'clamp(60px, 9.64vh, 74px)',
+                    width: 'clamp(48px, 4.5vw, 64px)',
+                    height: 'clamp(48px, 7.5vh, 64px)',
+                    objectFit: 'contain',
                   }}
                 />
                 <h3
@@ -142,7 +133,7 @@ export const BenefitsSection = ({ className }: BenefitsSectionProps) => {
                     letterSpacing: '0%',
                   }}
                 >
-                  Real Brands & Collabs
+                  Verified Brands
                 </h3>
                 <p
                   className="font-roboto text-center text-white"
@@ -151,15 +142,17 @@ export const BenefitsSection = ({ className }: BenefitsSectionProps) => {
                     fontSize: 'clamp(13px, 2.08vh, 16px)',
                     lineHeight: '120%',
                     letterSpacing: '0%',
-                    maxWidth: '181px',
+                    maxWidth: '215px',
                   }}
                 >
-                  Work with trusted brands that fit your vibe.
+                  Work only with trusted,
+                  <br />
+                  pre-screened companies.
                 </p>
               </div>
             </div>
 
-            {/* Bottom-Left: Collabs Anytime, Anywhere */}
+            {/* Bottom-Left: Smart Dashboard */}
             <div
               className="relative flex flex-col items-center justify-center"
               style={{
@@ -168,11 +161,12 @@ export const BenefitsSection = ({ className }: BenefitsSectionProps) => {
             >
               <div className="flex flex-col items-center" style={{ gap: 'clamp(10px, 1.95vh, 15px)' }}>
                 <img
-                  src="/assets/media/images/collab anytime.png"
-                  alt="Collabs Anytime"
+                  src="/assets/media/images/smart dashboard.png"
+                  alt="Smart Dashboard"
                   style={{
-                    width: 'clamp(60px, 5.42vw, 74px)',
-                    height: 'clamp(60px, 9.64vh, 74px)',
+                    width: 'clamp(48px, 4.5vw, 64px)',
+                    height: 'clamp(48px, 7.5vh, 64px)',
+                    objectFit: 'contain',
                   }}
                 />
                 <h3
@@ -184,7 +178,7 @@ export const BenefitsSection = ({ className }: BenefitsSectionProps) => {
                     letterSpacing: '0%',
                   }}
                 >
-                  Collabs Anytime, Anywhere
+                  Smart Dashboard
                 </h3>
                 <p
                   className="font-roboto text-center text-white"
@@ -193,15 +187,17 @@ export const BenefitsSection = ({ className }: BenefitsSectionProps) => {
                     fontSize: 'clamp(13px, 2.08vh, 16px)',
                     lineHeight: '120%',
                     letterSpacing: '0%',
-                    maxWidth: '182px',
+                    maxWidth: '210px',
                   }}
                 >
-                  Join campaigns online or in person, it's your call.
+                  Track earnings, performance,
+                  <br />
+                  and engagement.
                 </p>
               </div>
             </div>
 
-            {/* Bottom-Right: Grow Your Mojo */}
+            {/* Bottom-Right: Seamless Experience */}
             <div
               className="relative flex flex-col items-center justify-center"
               style={{
@@ -210,11 +206,12 @@ export const BenefitsSection = ({ className }: BenefitsSectionProps) => {
             >
               <div className="flex flex-col items-center" style={{ gap: 'clamp(10px, 1.95vh, 15px)' }}>
                 <img
-                  src="/assets/media/images/Grow your mojo.png"
-                  alt="Grow Your Mojo"
+                  src="/assets/media/images/seamless exp.png"
+                  alt="Seamless Experience"
                   style={{
-                    width: 'clamp(60px, 5.42vw, 74px)',
-                    height: 'clamp(60px, 9.64vh, 74px)',
+                    width: 'clamp(48px, 4.5vw, 64px)',
+                    height: 'clamp(48px, 7.5vh, 64px)',
+                    objectFit: 'contain',
                   }}
                 />
                 <h3
@@ -227,7 +224,7 @@ export const BenefitsSection = ({ className }: BenefitsSectionProps) => {
                     color: '#F37135',
                   }}
                 >
-                  Grow Your Mojo
+                  Seamless Experience
                 </h3>
                 <p
                   className="font-roboto text-center"
@@ -237,10 +234,12 @@ export const BenefitsSection = ({ className }: BenefitsSectionProps) => {
                     lineHeight: '120%',
                     letterSpacing: '0%',
                     color: '#20536D',
-                    maxWidth: '195px',
+                    maxWidth: '200px',
                   }}
                 >
-                  Track wins, earn more, and level up your creator game.
+                  Focus on creating, not
+                  <br />
+                  chasing deals.
                 </p>
               </div>
             </div>
