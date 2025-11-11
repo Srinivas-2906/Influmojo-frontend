@@ -1,14 +1,12 @@
 'use client';
 
 import React, { useState } from 'react';
-import { SignupNavbar } from '@/components/ui/organisms/SignupNavbar';
 import { SignupForm, SignupData } from '@/components/features/auth/SignupForm';
 import { OtpVerificationCard } from '@/components/features/auth/OtpVerificationCard';
+import { SignupNavbar } from '@/components/ui/organisms/SignupNavbar';
 import { BenefitsSection } from '@/components/ui/organisms/BenefitsSection';
 import { AppDownloadSection } from '@/components/ui/organisms/AppDownloadSection';
-import { HowItWorksSection } from '@/components/ui/organisms/HowItWorksSection';
-import { HowItWorksStep2Section } from '@/components/ui/organisms/HowItWorksStep2Section';
-import { HowItWorksStep3Section } from '@/components/ui/organisms/HowItWorksStep3Section';
+import { HowItWorksScrollContainer } from '@/components/ui/organisms/HowItWorksScrollContainer';
 import { AvailableCampaignsSection } from '@/components/ui/organisms/AvailableCampaignsSection';
 import { FeaturedInfluencersSection } from '@/components/ui/organisms/FeaturedInfluencersSection';
 import { TestimonialsSection } from '@/components/ui/organisms/TestimonialsSection';
@@ -110,7 +108,7 @@ export default function SignupInfluencerPage() {
   };
 
   return (
-    <div className="w-full min-h-screen relative overflow-x-hidden bg-white">
+    <div className="w-full min-h-screen relative bg-white" style={{ overflowX: 'clip' }}>
       {/* Fixed SignupNavbar - Above all sections */}
       <div className="relative z-50">
         <SignupNavbar onLoginClick={handleLoginClick} />
@@ -123,7 +121,7 @@ export default function SignupInfluencerPage() {
           minHeight: '100vh', // Full viewport height
           display: 'flex',
           alignItems: 'flex-start', // Align to top instead of center
-          paddingTop: 'clamp(120px, 19.53vh, 150px)', // Increased padding - more gap below navbar
+          paddingTop: 'clamp(100px, 15.63vh, 120px)', // Added padding for sticky navbar
           paddingBottom: 'clamp(40px, 6.51vh, 50px)', // Bottom padding
         }}
       >
@@ -247,23 +245,19 @@ export default function SignupInfluencerPage() {
       {/* Benefits Section - Why Join Influmojo */}
       <BenefitsSection />
 
-      {/* How It Works Section - Step 1: Build Your Profile */}
-      <HowItWorksSection />
-
-      {/* How It Works Section - Step 2: Find the Right Collabs */}
-      <HowItWorksStep2Section />
-
-      {/* How It Works Section - Step 3: Create & Earn */}
-      <HowItWorksStep3Section />
-
-      {/* App Download Section */}
-      <AppDownloadSection 
-        onGooglePlayClick={() => console.log('Google Play clicked')}
-        onAppStoreClick={() => console.log('App Store clicked')}
+      {/* How It Works Section - All 3 Steps with Sticky Overlay + App Download */}
+      <HowItWorksScrollContainer 
+        className="mt-[clamp(24px,3.65vh,28px)]"
+        nextSection={
+          <AppDownloadSection 
+            onGooglePlayClick={() => console.log('Google Play clicked')}
+            onAppStoreClick={() => console.log('App Store clicked')}
+          />
+        }
       />
 
-      {/* Available Campaigns Section - with top padding for separation */}
-      <div style={{ paddingTop: 'clamp(50px, 7.81vh, 60px)' }}>
+      {/* Available Campaigns Section - pulled up to reduce gap */}
+      <div style={{ marginTop: '-20vh', paddingTop: 'clamp(50px, 7.81vh, 60px)' }}>
         <AvailableCampaignsSection
           onViewAll={() => console.log('View All campaigns')}
           onApply={(campaignId) => console.log('Apply to campaign:', campaignId)}

@@ -5,6 +5,7 @@ import { cn } from '@/lib/utils';
 import { HowItWorksStep3SectionProps } from './HowItWorksStep3Section.types';
 
 export const HowItWorksStep3Section = ({ className }: HowItWorksStep3SectionProps) => {
+
   return (
     <section
       className={cn('relative w-full bg-white', className)}
@@ -17,10 +18,7 @@ export const HowItWorksStep3Section = ({ className }: HowItWorksStep3SectionProp
         className="w-full relative overflow-hidden"
         style={{
           height: 'clamp(450px, 70.83vh, 544px)', // 544/768 = 70.83vh
-          marginTop: 'clamp(44px, 7.03vh, 54px)', // 54/768 = 7.03vh - spacing from previous section
-          marginBottom: 'clamp(40px, 6.51vh, 50px)', // Added bottom padding
           background: '#F8F4E880', // Cream background with opacity
-          // Sticky removed
         }}
       >
         {/* Background Image Container */}

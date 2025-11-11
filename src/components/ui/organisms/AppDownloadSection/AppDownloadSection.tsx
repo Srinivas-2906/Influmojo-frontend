@@ -11,11 +11,11 @@ export const AppDownloadSection = ({
 }: AppDownloadSectionProps) => {
   return (
     <section
-      className={cn('w-full px-4 md:px-[40px] relative overflow-visible', className)}
+      className={cn('w-full px-4 md:px-[40px] relative overflow-hidden', className)}
       style={{
-        minHeight: 'clamp(280px, 45vh, 350px)', // Increased height with good spacing
-        paddingTop: 'clamp(50px, 7.81vh, 60px)', // Increased top padding
-        paddingBottom: 'clamp(50px, 7.81vh, 60px)', // Increased bottom padding
+        height: 'clamp(450px, 70.83vh, 544px)', // Match height of Step 1, 2, 3
+        paddingTop: 'clamp(50px, 7.81vh, 60px)',
+        paddingBottom: 'clamp(50px, 7.81vh, 60px)',
         backgroundColor: '#F8F4E8',
       }}
     >
