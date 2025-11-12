@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Image from 'next/image';
 import { cn } from '@/lib/utils';
 import { CTASectionProps } from './CTASection.types';
 
@@ -22,75 +23,125 @@ export const CTASection = ({
 
   return (
     <section
-      className={cn('w-full flex flex-col items-center justify-center', className)}
+      className={cn(
+        'relative w-full flex flex-col items-center justify-center overflow-hidden',
+        className
+      )}
       style={{
-        paddingTop: 'clamp(40px, 8.66vh, 64px)',      // Top spacing
-        paddingBottom: 'clamp(40px, 8.66vh, 64px)',   // Bottom spacing
-        background: 'radial-gradient(ellipse 110% 200% at center, #F37135 0%, #E23F14 100%)',
+        minHeight: 'clamp(240px, 36vh, 318px)',
+        paddingTop: 'clamp(48px, 8vh, 80px)',
+        paddingBottom: 'clamp(120px, 18vh, 160px)',
+        paddingLeft: 'clamp(16px, 4vw, 48px)',
+        paddingRight: 'clamp(16px, 4vw, 48px)',
+        background: '#E23F14',
       }}
     >
-      <div className="max-w-[1440px] mx-auto w-full px-4 flex flex-col items-center">
-        {/* Heading - "Where Brands and Influencers Grow Together" */}
+      <div className="pointer-events-none absolute -top-[86px] left-1/2 h-[324px] w-[324px] -translate-x-1/2 opacity-[0.05]">
+        <Image
+          src="/assets/media/images/landing M.png"
+          alt="InfluMojo backdrop emblem"
+          fill
+          sizes="324px"
+          priority={false}
+          style={{ objectFit: 'contain' }}
+        />
+      </div>
+      <div className="pointer-events-none absolute top-[193px] left-[188.58px] hidden h-[215px] w-[215px] opacity-[0.05] md:block">
+        <Image
+          src="/assets/media/images/landing 10k M.png"
+          alt="Influencer stat emblem"
+          fill
+          sizes="215px"
+          priority={false}
+          style={{ objectFit: 'contain' }}
+        />
+      </div>
+
+      <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-col items-center px-2">
         <h2
-          className="font-poppins font-semibold text-center mb-8"
+          className="font-roboto-serif font-medium text-center text-white whitespace-normal sm:whitespace-nowrap"
           style={{
-            width: 'clamp(400px, 66.67vw, 960px)',  // Wider than buttons (640px)
-            fontSize: 'clamp(20px, 4.06vh, 30px)',
-            lineHeight: '120%',
-            letterSpacing: '0%',
-            maxWidth: '90%',
-            marginBottom: 'clamp(16px, 3.5vh, 32px)',  // More space between heading and buttons
-            color: '#FFFFFF',
+            fontSize: 'clamp(20px, 2.2vw, 24px)',
+            lineHeight: '100%',
+            letterSpacing: '0.02em',
+            maxWidth: 'clamp(280px, 38.75vw, 558px)',
           }}
         >
           {heading}
         </h2>
 
-        {/* CTA Buttons Group */}
         <div
-          className="flex items-center justify-center"
+          className="relative mt-6 flex w-full max-w-[976px] flex-wrap items-center justify-center gap-4 px-[8px] md:flex-nowrap md:gap-16"
           style={{
-            gap: 'clamp(16px, 1.67vw, 24px)',        // Gap between buttons
-            width: 'clamp(300px, 40vw, 576px)',     // Reduced from 640px to 576px
+            marginTop: 'clamp(40px, 6.2vh, 64px)',
           }}
         >
-        {/* Join as Influencer Button */}
-        <button
-          onClick={handleInfluencerClick}
-          className="rounded-[100px] font-poppins font-bold flex items-center justify-center hover:bg-opacity-90 transition-all duration-200"
-          style={{
-            width: 'clamp(140px, 19vw, 274px)',     // Reduced from 308px to 274px
-            height: 'clamp(40px, 5.95vh, 44px)',    // Reduced from 54px to 44px
-            background: '#FFFFFF',
-            border: 'none',
-            fontSize: 'clamp(14px, 2.44vh, 18px)',   // 18/739 = 2.44vh
-            lineHeight: '100%',
-            letterSpacing: '0%',
-            color: '#F37135',
-            boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)',
-          }}
-        >
-          Join as Influencer
-        </button>
-
-        {/* Join as Brand Button */}
-        <button
-          onClick={handleBrandClick}
-          className="rounded-[100px] font-poppins font-bold flex items-center justify-center hover:bg-opacity-90 transition-all duration-200"
-          style={{
-            width: 'clamp(140px, 19vw, 274px)',     // Reduced from 308px to 274px
-            height: 'clamp(40px, 5.95vh, 44px)',    // Reduced from 54px to 44px
-            background: '#FFFFFF',
-            border: 'none',
-            fontSize: 'clamp(14px, 2.44vh, 18px)',   // 18/739 = 2.44vh
-            lineHeight: '100%',
-            letterSpacing: '0%',
-            color: '#F37135',
-            boxShadow: '0 2px 8px rgba(0, 0, 0, 0.1)',
-          }}
-        >
-          Join as Brand
-        </button>
+          <div className="pointer-events-none absolute left-1/2 top-1/2 h-[324px] w-[324px] -translate-x-1/2 -translate-y-[75%] opacity-70 mix-blend-screen md:-translate-y-[60%]">
+            <Image
+              src="/assets/media/images/landing M.png"
+              alt="CTA background emblem"
+              fill
+              sizes="324px"
+              priority={false}
+              style={{ objectFit: 'contain' }}
+            />
+          </div>
+          <button
+            onClick={handleInfluencerClick}
+            className="relative z-10 w-full max-w-[352px] rounded-[100px] border border-transparent bg-white px-6 py-3 text-center font-roboto font-semibold text-secondary shadow-[4px_4px_4px_rgba(0,0,0,0.25)] transition-transform duration-200 hover:scale-[1.01]"
+            style={{
+              minHeight: 'clamp(48px, 7.4vh, 68px)',
+            }}
+          >
+            <span className="flex items-center justify-center gap-2 whitespace-nowrap">
+              <span
+                className="font-medium"
+                style={{
+                  fontSize: 'clamp(20px, 2.3vw, 34px)',
+                  lineHeight: '100%',
+                }}
+              >
+                Join as an
+              </span>
+              <span
+                className="font-semibold"
+                style={{
+                  fontSize: 'clamp(22px, 2.8vw, 40px)',
+                  lineHeight: '100%',
+                }}
+              >
+                Influencer
+              </span>
+            </span>
+          </button>
+          <button
+            onClick={handleBrandClick}
+            className="relative z-10 w-full max-w-[352px] rounded-[100px] border border-transparent bg-white px-6 py-3 text-center font-roboto font-semibold text-secondary shadow-[4px_4px_4px_rgba(0,0,0,0.25)] transition-transform duration-200 hover:scale-[1.01]"
+            style={{
+              minHeight: 'clamp(48px, 7.4vh, 68px)',
+            }}
+          >
+            <span className="flex items-center justify-center gap-2 whitespace-nowrap">
+              <span
+                className="font-medium"
+                style={{
+                  fontSize: 'clamp(20px, 2.3vw, 34px)',
+                  lineHeight: '100%',
+                }}
+              >
+                Join as a
+              </span>
+              <span
+                className="font-semibold"
+                style={{
+                  fontSize: 'clamp(22px, 2.8vw, 40px)',
+                  lineHeight: '100%',
+                }}
+              >
+                Brand
+              </span>
+            </span>
+          </button>
         </div>
       </div>
     </section>

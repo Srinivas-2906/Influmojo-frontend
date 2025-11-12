@@ -71,8 +71,8 @@ export const HowItWorksSection = ({ className, isSticky = true }: HowItWorksSect
             className="absolute font-roboto-serif"
             style={{
               top: 'clamp(140px, 22vh, 176px)',
-              left: 'clamp(16px, 17vw, 234px)',
-              fontSize: 'clamp(52px, 7.8vh, 75.3px)',
+              left: 'clamp(40px, 21vw, 320px)',
+              fontSize: 'clamp(64px, 9.5vh, 92px)',
               fontWeight: 700,
               lineHeight: '100%',
               letterSpacing: '0px',
@@ -89,7 +89,7 @@ export const HowItWorksSection = ({ className, isSticky = true }: HowItWorksSect
             style={{
               top: 'clamp(98px, 15.5vh, 126px)',
               left: '40px',
-              fontSize: 'clamp(240px, 48vh, 360px)',
+              fontSize: 'clamp(300px, 58vh, 420px)',
               fontWeight: 700,
               lineHeight: '100%',
               letterSpacing: '0%',
@@ -105,8 +105,8 @@ export const HowItWorksSection = ({ className, isSticky = true }: HowItWorksSect
             className="absolute font-roboto z-10"
             style={{
               top: 'clamp(210px, 33.8vh, 266px)',
-              left: 'clamp(16px, 17vw, 234px)',
-              fontSize: 'clamp(24px, 3.9vh, 30px)',
+              left: 'clamp(40px, 21vw, 320px)',
+              fontSize: 'clamp(30px, 5.2vh, 38px)',
               fontWeight: 500,
               lineHeight: '110%',
               letterSpacing: '0%',
@@ -121,8 +121,8 @@ export const HowItWorksSection = ({ className, isSticky = true }: HowItWorksSect
             className="absolute font-roboto z-10"
             style={{
               top: 'clamp(246px, 38vh, 292px)',
-              left: 'clamp(16px, 17vw, 234px)',
-              fontSize: 'clamp(18px, 3.13vh, 24px)',
+              left: 'clamp(40px, 21vw, 320px)',
+              fontSize: 'clamp(21px, 3.9vh, 28px)',
               fontWeight: 400,
               lineHeight: '150%',
               letterSpacing: '0%',

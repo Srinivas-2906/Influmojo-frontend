@@ -5,81 +5,66 @@ import { cn } from '@/lib/utils';
 import { StatsSectionProps, StatItem } from './StatsSection.types';
 
 export const StatsSection = ({ stats, className }: StatsSectionProps) => {
-  // Default stats if none provided
   const defaultStats: StatItem[] = [
-    { value: '10k+', label: 'Influencers', color: '#11714F' },      // Green
-    { value: '15K+', label: 'Campaigns', color: '#FFD365' },        // Orange
-    { value: '35+ Cr', label: 'Earnings', color: '#AAD6F3' },       // Light blue
-    { value: '200+', label: 'Million Reach', color: '#20536D' },    // Dark blue/teal
+    { value: '10k+', label: 'Influencers' },
+    { value: '15k+', label: 'Campaigns' },
+    { value: '35Cr+', label: 'Earnings' },
+    { value: '200M+', label: 'Reach' },
   ];
 
-  const displayStats = stats || defaultStats;
+  const displayStats = stats ?? defaultStats;
 
   return (
-    <section
-      className={cn(
-        'w-full flex items-center justify-center bg-white',
-        className
-      )}
-      style={{
-        paddingTop: 'clamp(20px, 8.66vh, 40px)',      // Top spacing to separate from CTA section
-        paddingBottom: 'clamp(20px, 8.66vh, 40px)',   // Bottom spacing to separate from next section
-        paddingLeft: 'clamp(20px, 4vw, 40px)',        // Minimal horizontal padding
-        paddingRight: 'clamp(20px, 4vw, 40px)',       // Minimal horizontal padding
-      }}
-    >
-      <div className="max-w-[1440px] mx-auto w-full px-4">
-        {/* Stats Container - Stretched with equal spacing */}
-        <div
-          className="flex items-center justify-between w-full"
-          style={{
-            gap: 'clamp(20px, 4vw, 60px)',  // Space between stats
-          }}
-        >
-        {displayStats.map((stat: StatItem, index: number) => {
-          // All stats are Bold (700)
-          const fontWeightClass = 'font-bold';
-          
-          return (
-            <div
-              key={index}
-              className="flex flex-col items-center justify-center flex-shrink-0"
-            >
-              {/* Value (e.g., "10k+") - Larger, different color per stat */}
+    <section className={cn('w-full', className)}>
+      <div
+        className="mx-auto w-full max-w-[1440px] px-2 sm:px-4 lg:px-6"
+        style={{
+          marginTop: 'calc(-1 * min(84px, 9.5vh))',
+          paddingBottom: 'clamp(64px, 12vh, 128px)',
+        }}
+      >
+        <div className="mx-auto grid max-w-[1128px] grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4 lg:gap-6">
+          {displayStats.map((stat: StatItem, index: number) => {
+            const valueColor = stat.color ?? '#FFFFFF';
+            const labelColor = stat.labelColor ?? '#F37135';
+
+            return (
               <div
-                className={`font-poppins ${fontWeightClass} text-center`}
+                key={index}
+                className="grid h-full w-full max-w-[164px] grid-rows-[auto_auto] overflow-hidden rounded-[16px] border border-secondary/70 text-center shadow-[0px_12px_24px_rgba(243,113,53,0.15)]"
                 style={{
-                  fontSize: 'clamp(30px, 6.77vh, 50px)',  // 50/739 = 6.77vh
-                  lineHeight: '120%',
-                  letterSpacing: '0%',
-                  color: stat.color,  // Different color per stat
+                  minHeight: 'clamp(72px, 11vh, 96px)',
+                  margin: '0 auto',
                 }}
               >
-                {stat.value.includes('+') ? (
-                  <>
-                    {stat.value.split('+')[0]}
-                    <span style={{ fontWeight: 900 }}>+</span>
-                  </>
-                ) : (
-                  stat.value
-                )}
+                <div className="flex flex-col items-center justify-center py-3">
+                  <div
+                    className="font-roboto-serif font-semibold text-secondary"
+                    style={{
+                      fontSize: 'clamp(24px, 4vw, 40px)',
+                      lineHeight: '120%',
+                      letterSpacing: '0%',
+                      color: valueColor ?? '#E23F14',
+                    }}
+                  >
+                    {stat.value}
+                  </div>
+                  <div
+                    className="font-roboto font-medium"
+                    style={{
+                      marginTop: 'clamp(0px, 0.2vh, 2px)',
+                      fontSize: 'clamp(20px, 2.8vw, 28px)',
+                      lineHeight: '120%',
+                      letterSpacing: '0%',
+                      color: labelColor,
+                    }}
+                  >
+                    {stat.label}
+                  </div>
+                </div>
               </div>
-              
-              {/* Label (e.g., "Influencers") - Smaller, all orange */}
-              <div
-                className={`font-poppins ${fontWeightClass} text-center`}
-                style={{
-                  fontSize: 'clamp(15px, 4.06vh, 30px)',  // 15-20px smaller (30px instead of 50px)
-                  lineHeight: '120%',
-                  letterSpacing: '0%',
-                  color: '#F37135',  // All labels are orange
-                }}
-              >
-                {stat.label}
-              </div>
-            </div>
-          );
-        })}
+            );
+          })}
         </div>
       </div>
     </section>

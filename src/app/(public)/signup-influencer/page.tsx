@@ -238,6 +238,7 @@ export default function SignupInfluencerPage() {
         className="mt-[clamp(4px,1vh,8px)]"
         nextSection={
           <AppDownloadSection 
+            showBanner
             onGooglePlayClick={() => console.log('Google Play clicked')}
             onAppStoreClick={() => console.log('App Store clicked')}
           />

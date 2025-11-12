@@ -6,8 +6,10 @@ export interface StatItem {
   value: string;
   /** The label/description (e.g., "Influencers", "Campaigns") */
   label: string;
-  /** The color for the text (hex code) */
-  color: string;
+  /** Optional text color (hex code) */
+  color?: string;
+  /** Optional label color override */
+  labelColor?: string;
 }
 
 /**

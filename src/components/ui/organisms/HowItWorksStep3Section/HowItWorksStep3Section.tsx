@@ -71,8 +71,8 @@ export const HowItWorksStep3Section = ({ className }: HowItWorksStep3SectionProp
             className="absolute font-roboto-serif"
             style={{
               top: 'clamp(140px, 22vh, 176px)',
-              left: 'clamp(16px, 17vw, 234px)',
-              fontSize: 'clamp(48px, 7vh, 72px)',
+              left: 'clamp(40px, 21vw, 320px)',
+              fontSize: 'clamp(60px, 9vh, 90px)',
               fontWeight: 700,
               lineHeight: '110%',
               letterSpacing: '-0.5px',
@@ -90,7 +90,7 @@ export const HowItWorksStep3Section = ({ className }: HowItWorksStep3SectionProp
             style={{
               top: 'clamp(98px, 15.5vh, 126px)',
               left: '40px',
-              fontSize: 'clamp(240px, 48vh, 360px)',
+              fontSize: 'clamp(300px, 58vh, 420px)',
               fontWeight: 700,
               lineHeight: '100%',
               letterSpacing: '0%',
@@ -107,8 +107,8 @@ export const HowItWorksStep3Section = ({ className }: HowItWorksStep3SectionProp
             className="absolute font-roboto z-10"
             style={{
               top: 'clamp(210px, 33.8vh, 266px)',
-              left: 'clamp(16px, 17vw, 234px)',
-              fontSize: 'clamp(24px, 3.9vh, 30px)',
+              left: 'clamp(40px, 21vw, 320px)',
+              fontSize: 'clamp(30px, 5.2vh, 38px)',
               fontWeight: 500,
               lineHeight: '110%',
               letterSpacing: '0%',
@@ -125,8 +125,8 @@ export const HowItWorksStep3Section = ({ className }: HowItWorksStep3SectionProp
             className="absolute font-roboto z-10"
             style={{
               top: 'clamp(250px, 38.8vh, 298px)',
-              left: 'clamp(16px, 17vw, 234px)',
-              fontSize: 'clamp(18px, 3.13vh, 24px)',
+              left: 'clamp(40px, 21vw, 320px)',
+              fontSize: 'clamp(21px, 3.9vh, 28px)',
               fontWeight: 400,
               lineHeight: '150%',
               letterSpacing: '0%',
@@ -139,42 +139,22 @@ export const HowItWorksStep3Section = ({ className }: HowItWorksStep3SectionProp
             paid instantly.
           </p>
 
-          {/* iPhone 15 (3) - Aligned with Step 1 & 2 phone position */}
+          {/* Shared Step Illustration (match Step 1 positioning & asset) */}
           <div
             className="absolute"
             style={{
-              top: '13%', // Same as Step 2
-              right: '8%', // Aligned with Step 1 & 2 phone position
-              width: '17%', // Same as Step 2
-              height: '87%', // Same as Step 2
-              maxWidth: '232px',
-              maxHeight: '473px',
-              zIndex: 6,
-            }}
-          >
-                  <img
-                    src="/assets/media/images/Iphone 15 2.png"
-                    alt="Collaborate Phone"
-                    className="w-full h-full object-contain"
-                  />
-          </div>
-
-          {/* Girl 3 (pointing at phone) - Same position as Step 1 & 2 girls */}
-          <div
-            className="absolute"
-            style={{
-              top: '-1.5%', // Same as Step 1 & 2 - extends above
-              right: '-14%', // Same as Step 2 - extends beyond edge
-              width: '36%', // Same as Step 2 for larger scale
-              height: '127%', // Same as Step 1 & 2 - full height
-              maxWidth: '492px', // Same as Step 2
-              maxHeight: '693px', // Same as Step 1 & 2
+              top: '-9.5%',
+              right: '0%',
+              width: '27.16%',
+              height: '127%',
+              maxWidth: '371px',
+              maxHeight: '693px',
               zIndex: 5,
             }}
           >
             <img
-              src="/assets/media/images/girl3.png"
-              alt="Create & Earn"
+              src="/assets/media/images/bypmobile1.png"
+              alt="Create & Earn Illustration"
               className="w-full h-full object-contain"
             />
           </div>
