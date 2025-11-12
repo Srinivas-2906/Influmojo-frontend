@@ -1,19 +1,28 @@
 'use client';
 
-import React, { useRef, useState, useCallback, useMemo } from 'react';
-import {
-  motion,
-  useScroll,
-  useMotionValueEvent,
-  useTransform,
-} from 'framer-motion';
+import React, {
+  useRef,
+  useEffect,
+  useState,
+  useCallback,
+  useMemo,
+  useLayoutEffect,
+} from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Users, ShoppingCart, ShieldCheck, Rocket } from 'lucide-react';
 import Image from 'next/image';
 import { cn } from '@/lib/utils';
+import clsx from 'clsx';
 import {
   AdvantageStep,
   InfluMojoAdvantageSectionProps,
 } from './InfluMojoAdvantageSection.types';
+
+// Register GSAP plugin
+if (typeof window !== 'undefined') {
+  gsap.registerPlugin(ScrollTrigger);
+}
 
 const DEFAULT_STEPS: AdvantageStep[] = [
   {
@@ -67,9 +76,12 @@ const DEFAULT_STEPS: AdvantageStep[] = [
   },
 ];
 
-const ICON_SIZE = 60;
-const ICON_CENTER_TO_CENTER = 200;
-const VERTICAL_LINE_LEFT = 249;
+const ICON_SIZE = 50;
+const INTERSECTION_LEFT = 249;
+const DEFAULT_SLIDE_HEIGHT = 150;
+const ICON_SPACING = 144;
+const INTERSECTION_LEFT_CSS = `clamp(16px, ${(INTERSECTION_LEFT / 1440) * 100}vw, ${INTERSECTION_LEFT}px)`;
+const TEXT_MARGIN_LEFT_CSS = `calc(${INTERSECTION_LEFT_CSS} + 8px)`;
 
 export const InfluMojoAdvantageSection = ({
   className,
@@ -81,42 +93,134 @@ export const InfluMojoAdvantageSection = ({
 }: InfluMojoAdvantageSectionProps) => {
   const steps = useMemo(() => {
     const src = stepsProp && stepsProp.length > 0 ? stepsProp : DEFAULT_STEPS;
-    return src.slice(0, 4);
+    return [
+      {
+        ...src[0],
+        title: 'Verified Influencers',
+        description:
+          'Discover → Add to Cart → Pay → Done.\n\nLaunch verified influencer campaigns in minutes.',
+      },
+      ...src.slice(1, 4),
+    ];
   }, [stepsProp]);
 
   const stepCount = steps.length;
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const [activeStep, setActiveStep] = useState(0);
+  const timelineRef = useRef<HTMLDivElement | null>(null);
+  const slidesRef = useRef<HTMLDivElement | null>(null);
+  const intersectionRef = useRef<HTMLDivElement | null>(null);
+  const iconOffsetsRef = useRef<number[]>([]);
+  const slideOffsetsRef = useRef<number[]>([]);
 
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ['start start', 'end end'],
-  });
+  const [slideHeight, setSlideHeight] = useState(DEFAULT_SLIDE_HEIGHT);
+  const iconSpacing = ICON_SPACING;
+  const [layoutReady, setLayoutReady] = useState(false);
 
-  useMotionValueEvent(scrollYProgress, 'change', (latest) => {
-    if (stepCount === 0) return;
-    
-    // For 4 steps over 600vh (3 transitions × 200vh each):
-    // Icon 1 at intersection: 0vh (0%)
-    // Icon 2 at intersection: 200vh (33.3%)
-    // Icon 3 at intersection: 400vh (66.6%)
-    // Icon 4 at intersection: 600vh (100%)
-    let stepIndex = 0;
-    
-    if (latest >= 0.875) {
-      stepIndex = 3;
-    } else if (latest >= 0.583) {
-      stepIndex = 2;
-    } else if (latest >= 0.292) {
-      stepIndex = 1;
-    } else {
-      stepIndex = 0;
+  const measureLayout = useCallback(() => {
+    if (!slidesRef.current || !timelineRef.current) return;
+
+    const slideEls = Array.from(
+      slidesRef.current.querySelectorAll<HTMLElement>('[data-slide]')
+    );
+    if (slideEls.length === 0) return;
+
+    const firstSlide = slideEls[0];
+    const measuredSlideHeight =
+      firstSlide.getBoundingClientRect().height || DEFAULT_SLIDE_HEIGHT;
+    setSlideHeight(measuredSlideHeight);
+
+    const baseSlideTop = firstSlide.offsetTop;
+    slideOffsetsRef.current = slideEls.map(
+      (slide) => baseSlideTop - slide.offsetTop
+    );
+
+    const iconEls = Array.from(
+      timelineRef.current.querySelectorAll<HTMLElement>('[data-icon]')
+    );
+
+    if (iconEls.length > 0) {
+      const intersectionRect = intersectionRef.current?.getBoundingClientRect();
+      const intersectionCenter =
+        intersectionRect != null
+          ? intersectionRect.left + intersectionRect.width / 2
+          : iconEls[0].getBoundingClientRect().left +
+            iconEls[0].getBoundingClientRect().width / 2;
+
+      iconOffsetsRef.current = iconEls.map((icon) => {
+        const rect = icon.getBoundingClientRect();
+        const iconCenter = rect.left + rect.width / 2;
+        return intersectionCenter - iconCenter;
+      });
+
+      // spacing is fixed from design (ICON_SPACING)
     }
-    
-    if (stepIndex !== activeStep) {
-      setActiveStep(stepIndex);
+
+    setLayoutReady(true);
+  }, []);
+
+  useLayoutEffect(() => {
+    measureLayout();
+    window.addEventListener('resize', measureLayout);
+    return () => {
+      window.removeEventListener('resize', measureLayout);
+    };
+  }, [measureLayout, steps]);
+
+  useEffect(() => {
+    if (!layoutReady) return;
+    if (!containerRef.current || !timelineRef.current || !slidesRef.current) return;
+    if (!iconOffsetsRef.current.length || !slideOffsetsRef.current.length) return;
+
+    if (stepCount <= 1) {
+      gsap.set(timelineRef.current, { x: 0 });
+      gsap.set(slidesRef.current, { y: 0 });
+      return;
     }
-  });
+
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({
+        defaults: { ease: 'power3.inOut' },
+        scrollTrigger: {
+          trigger: containerRef.current,
+          start: 'top top',
+          end: 'bottom bottom',
+          scrub: 0.6,
+          snap:
+            stepCount > 1
+              ? {
+                  snapTo: (value) =>
+                    Math.round(value * (stepCount - 1)) / (stepCount - 1),
+                  duration: 0.4,
+                  ease: 'power3.inOut',
+                }
+              : undefined,
+        },
+      });
+
+      const initialIcon = iconOffsetsRef.current[0] ?? 0;
+      const initialSlide = slideOffsetsRef.current[0] ?? 0;
+      tl.set(timelineRef.current, { x: initialIcon });
+      tl.set(slidesRef.current, { y: initialSlide });
+
+      for (let i = 1; i < stepCount; i += 1) {
+        const iconOffset = iconOffsetsRef.current[i] ?? 0;
+        const slideOffset = slideOffsetsRef.current[i] ?? 0;
+        tl.to(timelineRef.current, { x: iconOffset, duration: 1 }, i - 1);
+        tl.to(
+          slidesRef.current,
+          { y: slideOffset, duration: 1 },
+          i - 1
+        );
+      }
+
+      return () => {
+        tl.scrollTrigger?.kill();
+        tl.kill();
+      };
+    }, containerRef);
+
+    return () => ctx.revert();
+  }, [layoutReady, stepCount, iconSpacing, slideHeight]);
 
   const handleIconClick = useCallback(
     (index: number) => {
@@ -133,51 +237,32 @@ export const InfluMojoAdvantageSection = ({
 
   const primaryLabel = primaryCtaLabel ?? 'Register as a Brand';
   const secondaryLabel = secondaryCtaLabel ?? 'How it works?';
-  
-  // Timeline moves left smoothly: 600px total (3 * 200px) over 400vh
-  const timelineX = useTransform(
-    scrollYProgress,
-    [0, 1],
-    [0, -(stepCount - 1) * ICON_CENTER_TO_CENTER]
-  );
-  
-  // Cards slide up smoothly
-  // Container is 400% tall with 4 cards of 25% each (= 100% of viewport each)
-  // To show all 4 cards, we move from 0% to -300%
-  // This gives us: 0vh=Card1, 100vh=Card2, 200vh=Card3, 300vh=Card4
-  const cardsY = useTransform(
-    scrollYProgress,
-    [0, 1],
-    ['0%', `-${(stepCount - 1) * 100}%`]
-  );
 
   return (
     <section
       ref={containerRef}
       className={cn('relative w-full bg-[#F8F4E8]', className)}
       style={{
-        // Give LOTS of scroll space for very slow, gradual transitions
-        // 3 transitions × 200vh each = 600vh total
-        height: `${(stepCount - 1) * 200}vh`,
+        height: '500vh', // 500vh = 125vh per step, more scroll room
       }}
     >
       <div
         className="sticky top-0 left-0 right-0 z-10 w-full px-4 md:px-[74px]"
         style={{ height: '100vh' }}
       >
-        <div className="relative mx-auto flex h-full w-full max-w-[1440px] flex-col justify-center py-12">
+        <div className="relative mx-auto flex h-full w-full max-w-[1320px] flex-col justify-center py-8">
           {/* Header */}
-          <div className="mb-4 flex flex-col gap-2">
+          <div className="mb-3 flex flex-col gap-2">
             <button
               type="button"
-              className="self-start rounded-full bg-secondary px-5 py-2 font-poppins text-sm font-semibold text-white shadow-sm transition hover:opacity-90"
+              className="self-start rounded-full bg-secondary px-4 py-1.5 font-poppins text-xs font-semibold text-white shadow-sm transition hover:opacity-90"
             >
               I am a Brand
             </button>
             <h2
               className="font-alice text-tertiary"
               style={{
-                fontSize: 'clamp(32px, 3.06vw, 44px)',
+                fontSize: 'clamp(28px, 2.5vw, 36px)',
                 lineHeight: '110%',
               }}
             >
@@ -186,11 +271,11 @@ export const InfluMojoAdvantageSection = ({
           </div>
 
           {/* Centered subheading */}
-          <div className="mb-8 text-center">
+          <div className="mb-6 text-center">
             <h3
               className="font-alice text-tertiary"
               style={{
-                fontSize: 'clamp(24px, 2.08vw, 30px)',
+                fontSize: 'clamp(20px, 1.8vw, 26px)',
                 lineHeight: '110%',
               }}
             >
@@ -198,156 +283,166 @@ export const InfluMojoAdvantageSection = ({
             </h3>
           </div>
 
-          {/* Vertical line */}
-          <div 
+          {/* Vertical line - Fixed at intersection */}
+          <div
+            ref={intersectionRef}
+            data-intersection
             className="absolute w-px bg-tertiary/20 z-0"
             style={{
-              left: `clamp(16px, ${(VERTICAL_LINE_LEFT / 1440) * 100}vw, ${VERTICAL_LINE_LEFT}px)`,
-              top: '200px',
-              bottom: '200px',
+              left: INTERSECTION_LEFT_CSS,
+              top: '150px',
+              bottom: '150px',
             }}
           />
 
-          {/* Cards Container - ONE CARD AT A TIME VISIBLE */}
-          <div className="relative mb-10 overflow-hidden" style={{ height: 'clamp(300px, 42vh, 350px)' }}>
-            <motion.div
-              className="flex flex-col"
-              style={{
-                height: `${stepCount * 100}%`,
-                y: cardsY,
-              }}
-            >
+          {/* ALL SLIDES - GSAP controlled */}
+          <div
+            className="relative mb-6 overflow-hidden"
+            style={{
+              height: slideHeight ? `${slideHeight}px` : 'auto',
+            }}
+          >
+            <div ref={slidesRef} className="w-full">
               {steps.map((step, index) => (
                 <div
                   key={step.id}
-                  className="flex shrink-0 w-full"
-                  style={{ height: `${100 / stepCount}%` }}
+                  data-slide
+                  className="grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-16 w-full items-center py-6"
+                  style={{ paddingRight: INTERSECTION_LEFT_CSS }}
                 >
-                  {/* ONE CARD = Text (left) + Video (right) */}
-                  <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-8 lg:gap-12 w-full items-center">
-                    {/* Left: Text */}
-                    <div className="flex flex-col justify-center gap-3 pl-8 md:pl-12 lg:pl-16">
-                      <h4
-                        className="font-poppins font-semibold text-secondary"
-                        style={{
-                          fontSize: 'clamp(24px, 2.2vw, 32px)',
-                          lineHeight: '120%',
-                        }}
-                      >
-                        {step.title}
-                      </h4>
-                      <div
-                        className="space-y-2 font-poppins text-tertiary"
-                        style={{
-                          fontSize: 'clamp(15px, 1.3vw, 18px)',
-                          lineHeight: '150%',
-                        }}
-                      >
-                        {step.description.split('\n').map((line, i) => (
-                          <p key={i}>{line}</p>
-                        ))}
-                      </div>
+                  {/* Left: Text Content */}
+                  <div
+                    className="flex w-full max-w-[480px] flex-col items-start justify-center gap-2 pr-4 text-left"
+                    style={{ marginLeft: TEXT_MARGIN_LEFT_CSS }}
+                  >
+                    <h4
+                      className={clsx(
+                        'text-secondary',
+                        index === 0 ? 'font-roboto font-medium' : 'font-poppins font-semibold'
+                      )}
+                      style={{
+                        fontSize:
+                          index === 0 ? '30px' : 'clamp(18px, 1.6vw, 22px)',
+                        lineHeight: index === 0 ? '150%' : '120%',
+                      }}
+                    >
+                      {step.title}
+                    </h4>
+                    <div
+                      className={clsx(
+                        index === 0 ? 'font-roboto text-tertiary' : 'font-poppins text-tertiary'
+                      )}
+                      style={{
+                        fontSize:
+                          index === 0 ? '20px' : 'clamp(13px, 1vw, 15px)',
+                        lineHeight: '150%',
+                      }}
+                    >
+                      {step.description.split('\n').map((line, i) => (
+                        <p key={i}>{line}</p>
+                      ))}
                     </div>
+                  </div>
 
-                    {/* Right: Video */}
-                    <div className="flex items-center justify-center lg:justify-start">
-                      <div
-                        className="relative overflow-hidden rounded-2xl border border-white/70 shadow-md"
-                        style={{
-                          width: 'clamp(280px, 24vw, 340px)',
-                          height: 'clamp(220px, 30vh, 240px)',
-                          backgroundColor: step.media?.accentColor ?? '#B8B8B8',
-                        }}
-                      >
-                        {step.media?.type === 'image' && step.media.src && (
-                          <Image
-                            src={step.media.src}
-                            alt={step.media.alt ?? step.title}
-                            fill
-                            className="object-cover"
-                            priority={index === 0}
-                          />
-                        )}
+                  {/* Right: Media Box */}
+                  <div className="flex items-center justify-start">
+                    <div
+                      className="relative overflow-hidden rounded-xl border border-white/70 shadow-md"
+                      style={{
+                        width: 'min(320px, 35vw)',
+                        height: 'min(220px, 24vw)',
+                        backgroundColor: step.media?.accentColor ?? '#B8B8B8',
+                        marginLeft: '40px',
+                      }}
+                    >
+                      {step.media?.type === 'image' && step.media.src && (
+                        <Image
+                          src={step.media.src}
+                          alt={step.media.alt ?? step.title}
+                          fill
+                          className="object-cover"
+                          priority={index === 0}
+                        />
+                      )}
 
-                        {step.media?.type === 'video' && step.media.src && (
-                          <video
-                            autoPlay
-                            loop
-                            muted
-                            playsInline
-                            poster={step.media.poster}
-                            className="absolute inset-0 h-full w-full object-cover"
-                          >
-                            <source src={step.media.src} />
-                          </video>
-                        )}
+                      {step.media?.type === 'video' && step.media.src && (
+                        <video
+                          autoPlay
+                          loop
+                          muted
+                          playsInline
+                          poster={step.media.poster}
+                          className="absolute inset-0 h-full w-full object-cover"
+                        >
+                          <source src={step.media.src} />
+                        </video>
+                      )}
 
-                        {(!step.media || step.media.type === 'placeholder') && (
-                          <div className="flex h-full flex-col items-center justify-center gap-2 text-tertiary/50">
-                            <step.icon className="h-12 w-12" />
-                            <span className="font-poppins text-xs uppercase tracking-wider">
-                              Coming Soon
-                            </span>
-                          </div>
-                        )}
-                      </div>
+                      {(!step.media || step.media.type === 'placeholder') && (
+                        <div className="flex h-full flex-col items-center justify-center gap-2 text-tertiary/50">
+                          <step.icon className="h-10 w-10" />
+                          <span className="font-poppins text-xs uppercase tracking-wider">
+                            Coming Soon
+                          </span>
+                        </div>
+                      )}
                     </div>
                   </div>
                 </div>
               ))}
-            </motion.div>
+            </div>
           </div>
 
-          {/* Timeline */}
-          <div className="relative mb-8 overflow-hidden" style={{ height: '90px' }}>
+          {/* Timeline - GSAP controlled with SNAP */}
+          <div className="relative mb-6" style={{ height: '80px', overflow: 'visible' }}>
+            {/* Horizontal line - Fixed */}
             <div className="pointer-events-none absolute left-0 right-0 top-1/2 h-px -translate-y-1/2 bg-tertiary/20" />
 
-            <motion.div
+            {/* Icons container - GSAP moves this with SNAP */}
+            <div
+              ref={timelineRef}
               className="relative flex items-center py-4"
               style={{
-                x: timelineX,
-                gap: `${ICON_CENTER_TO_CENTER}px`,
-                paddingLeft: `calc(clamp(16px, ${(VERTICAL_LINE_LEFT / 1440) * 100}vw, ${VERTICAL_LINE_LEFT}px) - ${ICON_SIZE / 2}px)`,
+                gap: `${iconSpacing}px`,
+                paddingLeft: `calc(clamp(16px, ${(INTERSECTION_LEFT / 1440) * 100}vw, ${INTERSECTION_LEFT}px) - ${ICON_SIZE / 2}px)`,
               }}
             >
               {steps.map((step, index) => {
                 const Icon = step.icon ?? Users;
-                const isActive = index === activeStep;
                 return (
                   <button
                     key={step.id}
                     type="button"
                     onClick={() => handleIconClick(index)}
-                    className="relative flex shrink-0 items-center justify-center rounded-full transition-all duration-300"
+                    data-icon
+                    className="relative flex shrink-0 items-center justify-center rounded-full"
                     style={{
                       width: `${ICON_SIZE}px`,
                       height: `${ICON_SIZE}px`,
                       backgroundColor: '#F37135',
-                      opacity: isActive ? 1 : 0.7,
-                      transform: isActive ? 'scale(1.15)' : 'scale(1)',
-                      boxShadow: isActive ? '0 4px 12px rgba(243, 113, 53, 0.4)' : 'none',
+                      opacity: 1,
                     }}
                   >
-                    <Icon className="h-7 w-7 text-white" strokeWidth={2.5} />
+                    <Icon className="h-6 w-6 text-white" strokeWidth={2.5} />
                   </button>
                 );
               })}
-            </motion.div>
+            </div>
           </div>
 
           {/* CTA buttons */}
-          <div className="flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
+          <div className="flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
             <button
               type="button"
               onClick={onPrimaryCta}
-              className="rounded-full bg-secondary px-12 py-3 font-poppins text-base font-semibold text-white shadow-sm transition hover:opacity-90"
+              className="rounded-full bg-secondary px-8 py-2 font-poppins text-sm font-semibold text-white shadow-sm transition hover:opacity-90"
             >
               {primaryLabel}
             </button>
             <button
               type="button"
               onClick={onSecondaryCta}
-              className="rounded-full border-2 border-tertiary bg-transparent px-12 py-3 font-poppins text-base font-semibold text-tertiary transition hover:bg-tertiary/5"
+              className="rounded-full border-2 border-tertiary bg-transparent px-8 py-2 font-poppins text-sm font-semibold text-tertiary transition hover:bg-tertiary/5"
             >
               {secondaryLabel}
             </button>
