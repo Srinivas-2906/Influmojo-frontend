@@ -125,7 +125,7 @@ export const AvailableCampaignsSection = ({
             marginBottom: 'clamp(12px, 2.44vh, 18px)',
           }}
         >
-          Available Campaigns
+          Campaign Spotlight
         </button>
 
         {/* Flex Container - Heading and Controls */}
@@ -142,29 +142,28 @@ export const AvailableCampaignsSection = ({
             }}
           >
             <h2
-              className="font-poppins font-bold text-tertiary"
-              style={{
-                fontSize: 'clamp(20px, 4.06vh, 30px)',
-                lineHeight: '120%',
-                letterSpacing: '0%',
-                color: '#20536D',
-                marginBottom: '4px',
-              }}
-            >
-              Discover Our Latest High-Impact Campaigns,
-            </h2>
-            <h3
               className="font-alice text-tertiary"
               style={{
-                fontSize: 'clamp(16px, 2.9vh, 22px)', // Reduced
+                fontSize: 'clamp(24px, 4.4vh, 34px)',
+                lineHeight: '110%',
+                letterSpacing: '-0.5px',
+                color: '#20536D',
+                marginBottom: 'clamp(6px, 1vh, 10px)',
+              }}
+            >
+              Brands post campaign. Influencers collaborate.
+            </h2>
+            <p
+              className="font-poppins text-tertiary"
+              style={{
+                fontSize: 'clamp(14px, 2.3vh, 18px)',
                 fontWeight: 400,
-                lineHeight: '120%',
-                letterSpacing: '0%',
+                lineHeight: '150%',
                 color: '#20536D',
               }}
             >
-              Real Results, Authentic Stories: Our Work
-            </h3>
+              A simple, transparent, and fast way to scale influencer campaigns across India.
+            </p>
           </div>
 
           {/* Right - View All and Arrows */}

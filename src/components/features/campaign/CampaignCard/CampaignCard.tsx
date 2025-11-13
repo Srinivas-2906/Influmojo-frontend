@@ -61,7 +61,7 @@ export const CampaignCard = ({
       <div className="p-6 md:p-8 relative z-10">
         {/* Header Row: Image + Title/Location + Heart Icon */}
         <div className="relative">
-          <div className="flex items-start gap-3 mb-4">
+          <div className="flex items-start gap-3 mb-6">
             {/* Influencer Image */}
             <div
               className="rounded-xl overflow-hidden flex-shrink-0"
@@ -112,19 +112,6 @@ export const CampaignCard = ({
                 >
                   By {campaign.brand} | {campaign.location}
                 </p>
-                {/* Trending Badge */}
-                {campaign.isTrending && (
-                  <div
-                    className="rounded-full font-poppins font-semibold text-white"
-                    style={{
-                      padding: '2px 7px',
-                      background: '#F37135',
-                      fontSize: 'clamp(6px, 0.9vh, 8px)',
-                    }}
-                  >
-                    Trending
-                  </div>
-                )}
               </div>
             </div>
           </div>
@@ -132,7 +119,7 @@ export const CampaignCard = ({
           {/* Heart Icon - Absolutely positioned top right */}
           <button
             onClick={handleToggleLike}
-            className="absolute right-0 rounded-full flex items-center justify-center transition-all hover:opacity-80"
+            className="absolute right-0 -top-2 rounded-full flex items-center justify-center transition-all hover:opacity-80"
             style={{
               width: 'clamp(24px, 3.5vh, 30px)',
               height: 'clamp(24px, 3.5vh, 30px)',
@@ -157,6 +144,27 @@ export const CampaignCard = ({
             />
           </button>
         </div>
+
+        {/* Trending Badge */}
+        {campaign.isTrending && (
+          <div
+            className="absolute flex items-center justify-center text-white font-poppins font-semibold uppercase tracking-wide"
+            style={{
+              top: 'clamp(2px, 0.6vh, 4px)',
+              right: 'clamp(24px, 4vw, 40px)',
+              width: 'clamp(96px, 15vw, 124px)',
+              height: 'clamp(26px, 4.2vh, 32px)',
+              backgroundImage: "url('/assets/media/images/trending layout.png')",
+              backgroundSize: 'contain',
+              backgroundRepeat: 'no-repeat',
+              backgroundPosition: 'center',
+              paddingBottom: '10px',
+              fontSize: 'clamp(10px, 1.6vh, 12px)',
+            }}
+          >
+            Trending
+          </div>
+        )}
 
         <div className="mb-8"></div>
 
@@ -288,7 +296,7 @@ export const CampaignCard = ({
           {/* Apply Button */}
           <button
             onClick={handleApply}
-            className="flex-1 font-poppins font-semibold text-white transition-all hover:opacity-90"
+            className="w-full font-poppins font-semibold text-white transition-all hover:opacity-90"
             style={{
               padding: 'clamp(10px, 2vh, 14px)',
               background: '#F37135',
@@ -296,23 +304,7 @@ export const CampaignCard = ({
               borderRadius: '12px',
             }}
           >
-            Apply
-          </button>
-
-          {/* View Button */}
-          <button
-            onClick={handleView}
-            className="flex-1 font-poppins font-semibold text-secondary transition-all hover:opacity-90"
-            style={{
-              padding: 'clamp(10px, 2vh, 14px)',
-              background: '#F8F4E8',
-              border: '2px solid #F37135',
-              color: '#F37135',
-              fontSize: 'clamp(11px, 1.8vh, 13px)',
-              borderRadius: '12px',
-            }}
-          >
-            View
+            Collab
           </button>
         </div>
       </div>

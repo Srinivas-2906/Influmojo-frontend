@@ -12,8 +12,8 @@ export const AppDownloadSection = ({
   showBanner = false,
 }: AppDownloadSectionProps) => {
   return (
-    <section className={cn('w-full bg-white', className)}>
-      <div className="mx-auto w-full max-w-[1536px] px-2 md:px-[8px] pt-[clamp(50px, 7.81vh, 60px)] pb-[clamp(60px,9vh,80px)]">
+    <section className={cn('relative w-full bg-white px-0 overflow-hidden', className)}>
+      <div className="w-full pt-[clamp(50px, 7.81vh, 60px)] pb-[clamp(60px,9vh,80px)]">
         {showBanner && (
           <div className="w-full">
             <AppDownloadBanner />
@@ -21,7 +21,7 @@ export const AppDownloadSection = ({
         )}
 
         <div className={showBanner ? 'mt-[clamp(56px,8vh,72px)]' : ''}>
-          <div className="relative w-full bg-[#F8F4E8]">
+          <div className="relative w-full bg-[#F8F4E8] overflow-hidden">
             <div
               className="absolute inset-0 pointer-events-none"
               style={{
@@ -161,9 +161,9 @@ export const AppDownloadSection = ({
                     <div
                       className="flex w-full justify-end"
                       style={{
-                    marginTop: 'clamp(10px, 2vh, 16px)',
-                    paddingRight: 0,
-                    marginRight: 'clamp(-216px, -23vw, -140px)',
+                        marginTop: 'clamp(10px, 2vh, 16px)',
+                        paddingRight: 0,
+                        marginRight: 'clamp(-186px, -19vw, -110px)',
                       }}
                     >
                       <div

@@ -101,7 +101,7 @@ export default function LandingPage() {
 	};
 
 	return (
-		<div className="w-full min-h-screen bg-white relative">
+		<div className="relative w-full min-h-screen bg-white overflow-x-hidden">
 			{/* Fixed Navbar */}
 			<Navbar onLoginClick={handleLoginClick} />
 			
@@ -127,7 +127,15 @@ export default function LandingPage() {
 			<StatsSection />
 		</div>
 
-		{/* Search Connect Collaborate Section - Below Stats */}
+		{/* App Download Section - Below Stats */}
+		<div className="relative z-10">
+			<AppDownloadSection 
+				onGooglePlayClick={handleGooglePlayClick}
+				onAppStoreClick={handleAppStoreClick}
+			/>
+		</div>
+
+		{/* Search Connect Collaborate Section - Below App Download */}
 		<div className="relative z-10">
 			<SearchConnectSection 
 				onSearch={handleSearch}
@@ -185,14 +193,6 @@ export default function LandingPage() {
 		{/* Stories Section */}
 		<div className="relative z-10">
 			<StoriesSection onViewAll={handleViewAllStories} />
-		</div>
-
-		{/* App Download Section - Above Footer */}
-		<div className="relative z-10">
-			<AppDownloadSection 
-				onGooglePlayClick={handleGooglePlayClick}
-				onAppStoreClick={handleAppStoreClick}
-			/>
 		</div>
 
 		{/* White Space Gap */}

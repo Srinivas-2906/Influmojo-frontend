@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import { Navbar } from '@/components/ui/organisms/Navbar';
 import { OtpModal } from '@/components/features/auth/OtpModal';
@@ -40,10 +41,12 @@ export const HeroSection = ({
   };
 
   return (
-    <div className={cn('relative min-h-screen overflow-hidden', className)}>
+    <div
+      className={cn('relative flex h-screen w-full overflow-hidden', className)}
+    >
       {/* Background Container - with conditional blur */}
       <div
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat transition-all duration-300"
+        className="absolute inset-0 h-full w-full bg-cover bg-center bg-no-repeat transition-all duration-300"
         style={{
           backgroundImage: backgroundImage ? `url('${backgroundImage}')` : 'none',
           filter: showLogin ? 'blur(25px)' : 'none',
@@ -53,7 +56,7 @@ export const HeroSection = ({
 
       {/* Content - with conditional blur */}
       <div
-        className="absolute inset-0 flex flex-col items-center justify-center px-4 transition-all duration-300 pointer-events-none"
+        className="absolute inset-0 flex h-full w-full flex-col items-center justify-center px-4 transition-all duration-300 pointer-events-none"
         style={{
           filter: showLogin ? 'blur(25px)' : 'none',
         }}
@@ -79,11 +82,17 @@ export const HeroSection = ({
           className="absolute left-1/2 -translate-x-1/2 transition-all duration-300 pointer-events-auto"
           style={{
             zIndex: 30,
-            top: 'clamp(400px, 69.69vh, 515px)',      // 515/739 = 69.69vh
+            top: 'clamp(380px, 62vh, 490px)',
             filter: showLogin ? 'blur(25px)' : 'none',
           }}
         >
-          <SearchBar onSearch={handleSearch} onFilter={handleFilter} />
+          <motion.div
+            initial={{ opacity: 0, y: 40 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: 'easeOut', delay: 0.1 }}
+          >
+            <SearchBar onSearch={handleSearch} onFilter={handleFilter} />
+          </motion.div>
         </div>
       )}
 
@@ -93,7 +102,7 @@ export const HeroSection = ({
           className="absolute left-1/2 -translate-x-1/2 transition-all duration-300 pointer-events-none"
           style={{
             zIndex: 25,
-            top: 'clamp(500px, 81.60vh, 603px)',      // 603/739 = 81.60vh
+            top: 'clamp(460px, 70vh, 570px)',
             filter: showLogin ? 'blur(25px)' : 'none',
           }}
         >
@@ -112,7 +121,7 @@ export const HeroSection = ({
       )}
 
       {/* Main Content Container */}
-      <div className="relative w-full min-h-screen flex flex-col pointer-events-none" style={{ zIndex: 50 }}>
+      <div className="relative flex h-full w-full flex-col pointer-events-none" style={{ zIndex: 50 }}>
         {/* Navigation - Always on top */}
         {showNavbar && (
           <div className="pointer-events-auto">

@@ -72,32 +72,36 @@ export const SearchConnectSection = ({
         }}
       >
       {/* Headline and Tagline */}
-      <div className="text-center mb-8">
+      <div className="text-center mb-8 px-4">
         <h2
-          className="font-poppins font-bold"
+          className="font-roboto-serif font-semibold"
           style={{
-            fontSize: 'clamp(20px, 4.06vh, 30px)',
+            fontSize: 'clamp(20px, 3.6vh, 26px)',
             lineHeight: '120%',
             letterSpacing: '0%',
             color: '#20536D',
-            marginBottom: '4px',
+            marginBottom: 'clamp(8px, 1vh, 12px)',
+            maxWidth: '100%',
+            fontWeight: 700,
+            marginInline: 'auto',
+            whiteSpace: 'nowrap',
           }}
         >
-          Search. Connect. Collaborate
+          Find Your Perfect Influencers Instantly.
         </h2>
         <h3
-          className="font-alice text-center mx-auto"
+          className="font-roboto mx-auto text-center"
           style={{
-            fontSize: 'clamp(16px, 2.9vh, 22px)', // Reduced
-            lineHeight: '120%',
+            fontSize: 'clamp(16px, 2.4vh, 20px)',
+            lineHeight: '100%',
             fontWeight: 400,
             letterSpacing: '0%',
             color: '#20536D',
-            maxWidth: 'clamp(320px, 50vw, 720px)',
+            maxWidth: '100%',
+            whiteSpace: 'nowrap',
           }}
         >
-          Find influencers and brands that share your vibe, powered by smart <br />
-          filters, verified data, and a touch of Mojo.
+          Search verified influencers by niche, industry, gender, age, and budget in seconds.
         </h3>
       </div>
 

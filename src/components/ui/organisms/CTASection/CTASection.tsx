@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { motion } from 'framer-motion';
 import Image from 'next/image';
 import { cn } from '@/lib/utils';
 import { CTASectionProps } from './CTASection.types';
@@ -22,11 +23,15 @@ export const CTASection = ({
   };
 
   return (
-    <section
+    <motion.section
       className={cn(
         'relative w-full flex flex-col items-center justify-center overflow-hidden',
         className
       )}
+      initial={{ opacity: 0 }}
+      whileInView={{ opacity: 1 }}
+      viewport={{ once: true, amount: 0.3 }}
+      transition={{ duration: 0.8, ease: 'easeOut' }}
       style={{
         minHeight: 'clamp(240px, 36vh, 318px)',
         paddingTop: 'clamp(48px, 8vh, 80px)',
@@ -58,7 +63,7 @@ export const CTASection = ({
       </div>
 
       <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-col items-center px-2">
-        <h2
+        <motion.h2
           className="font-roboto-serif font-medium text-center text-white whitespace-normal sm:whitespace-nowrap"
           style={{
             fontSize: 'clamp(20px, 2.2vw, 24px)',
@@ -66,15 +71,23 @@ export const CTASection = ({
             letterSpacing: '0.02em',
             maxWidth: 'clamp(280px, 38.75vw, 558px)',
           }}
+          initial={{ opacity: 0, y: -60 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, ease: 'easeOut', delay: 0.1 }}
+          viewport={{ once: true, amount: 0.3 }}
         >
           {heading}
-        </h2>
+        </motion.h2>
 
-        <div
+        <motion.div
           className="relative mt-6 flex w-full max-w-[976px] flex-wrap items-center justify-center gap-4 px-[8px] md:flex-nowrap md:gap-16"
           style={{
             marginTop: 'clamp(40px, 6.2vh, 64px)',
           }}
+          initial={{ opacity: 0, y: -80 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, ease: 'easeOut', delay: 0.25 }}
+          viewport={{ once: true, amount: 0.3 }}
         >
           <div className="pointer-events-none absolute left-1/2 top-1/2 h-[324px] w-[324px] -translate-x-1/2 -translate-y-[75%] opacity-70 mix-blend-screen md:-translate-y-[60%]">
             <Image
@@ -142,9 +155,9 @@ export const CTASection = ({
               </span>
             </span>
           </button>
-        </div>
+        </motion.div>
       </div>
-    </section>
+    </motion.section>
   );
 };
 
