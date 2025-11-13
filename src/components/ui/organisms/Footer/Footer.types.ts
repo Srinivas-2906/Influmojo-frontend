@@ -15,7 +15,8 @@ export interface FooterColumnProps {
 export interface ContactFormData {
   fullName: string;
   email: string;
-  userType: 'creator' | 'brand';
+  isCreator: boolean;
+  isBrand: boolean;
   contactNo: string;
   message: string;
 }

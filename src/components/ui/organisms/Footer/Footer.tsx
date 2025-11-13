@@ -9,7 +9,8 @@ export const Footer = ({ className }: FooterProps) => {
   const [formData, setFormData] = useState<ContactFormData>({
     fullName: '',
     email: '',
-    userType: 'creator',
+    isCreator: true,
+    isBrand: false,
     contactNo: '',
     message: '',
   });
@@ -25,6 +26,11 @@ export const Footer = ({ className }: FooterProps) => {
   ) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleCheckboxChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const { name, checked } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: checked }));
   };
 
   return (
@@ -88,7 +94,7 @@ export const Footer = ({ className }: FooterProps) => {
           {/* Platform Column */}
           <div style={{ minWidth: 'clamp(80px, 6.5vw, 90px)', flexShrink: 0 }}>
             <h3
-              className="font-poppins font-semibold underline"
+              className="font-roboto font-semibold underline"
               style={{
                 fontSize: 'clamp(14px, 2.4vh, 18px)', // Reduced
                 lineHeight: '1.1',
@@ -99,11 +105,11 @@ export const Footer = ({ className }: FooterProps) => {
               Platform
             </h3>
             <ul className="flex flex-col" style={{ gap: 'clamp(6px, 1.3vh, 10px)' }}>
-              {['For Brands', 'For Influencers', 'How It Works?', 'Pricing'].map((item) => (
+              {['For Brands', 'For Influencers', 'Pricing'].map((item) => (
                 <li key={item}>
                   <a
                     href="#"
-                    className="font-poppins hover:opacity-80 transition-opacity"
+                    className="font-roboto hover:opacity-80 transition-opacity"
                     style={{
                       fontSize: 'clamp(12px, 1.9vh, 14px)', // Reduced
                       lineHeight: '1.1',
@@ -121,7 +127,7 @@ export const Footer = ({ className }: FooterProps) => {
           {/* Company Column */}
           <div style={{ minWidth: 'clamp(85px, 7vw, 100px)', flexShrink: 0 }}>
             <h3
-              className="font-poppins font-semibold underline"
+              className="font-roboto font-semibold underline"
               style={{
                 fontSize: 'clamp(14px, 2.4vh, 18px)', // Reduced
                 lineHeight: '1.1',
@@ -136,7 +142,7 @@ export const Footer = ({ className }: FooterProps) => {
                 <li key={item}>
                   <a
                     href="#"
-                    className="font-poppins hover:opacity-80 transition-opacity"
+                    className="font-roboto hover:opacity-80 transition-opacity"
                     style={{
                       fontSize: 'clamp(12px, 1.9vh, 14px)', // Reduced
                       lineHeight: '1.1',
@@ -154,7 +160,7 @@ export const Footer = ({ className }: FooterProps) => {
           {/* Information Column */}
           <div style={{ minWidth: 'clamp(100px, 8.5vw, 120px)', flexShrink: 0 }}>
             <h3
-              className="font-poppins font-semibold underline"
+              className="font-roboto font-semibold underline"
               style={{
                 fontSize: 'clamp(14px, 2.4vh, 18px)', // Reduced
                 lineHeight: '1.1',
@@ -169,7 +175,7 @@ export const Footer = ({ className }: FooterProps) => {
                 <li key={item}>
                   <a
                     href="#"
-                    className="font-poppins hover:opacity-80 transition-opacity"
+                    className="font-roboto hover:opacity-80 transition-opacity"
                     style={{
                       fontSize: 'clamp(12px, 1.9vh, 14px)', // Reduced
                       lineHeight: '1.1',
@@ -188,7 +194,7 @@ export const Footer = ({ className }: FooterProps) => {
           {/* Follow Us Section - Below the three columns on the left */}
           <div>
             <h3
-              className="font-poppins font-semibold underline"
+              className="font-roboto font-semibold underline"
               style={{
                 fontSize: 'clamp(14px, 2.4vh, 18px)', // Reduced
                 lineHeight: '1.1',
@@ -234,7 +240,7 @@ export const Footer = ({ className }: FooterProps) => {
           {/* Contacts Column */}
           <div style={{ minWidth: 'clamp(150px, 13vw, 180px)', flexShrink: 0 }}>
             <h3
-              className="font-poppins font-semibold underline"
+              className="font-roboto font-semibold underline"
               style={{
                 fontSize: 'clamp(14px, 2.4vh, 18px)', // Reduced
                 lineHeight: '1.1',
@@ -257,7 +263,7 @@ export const Footer = ({ className }: FooterProps) => {
                   }}
                 />
                 <span
-                  className="font-poppins"
+                  className="font-roboto"
                   style={{
                     fontSize: 'clamp(12px, 1.9vh, 14px)', // Reduced
                     lineHeight: '1.1',
@@ -281,7 +287,7 @@ export const Footer = ({ className }: FooterProps) => {
                   }}
                 />
                 <span
-                  className="font-poppins"
+                  className="font-roboto"
                   style={{
                     fontSize: 'clamp(12px, 1.9vh, 14px)', // Reduced
                     lineHeight: '1.1',
@@ -306,7 +312,7 @@ export const Footer = ({ className }: FooterProps) => {
                   }}
                 />
                 <span
-                  className="font-poppins"
+                  className="font-roboto"
                   style={{
                     fontSize: 'clamp(12px, 1.9vh, 14px)', // Reduced
                     lineHeight: '1.1',
@@ -329,10 +335,13 @@ export const Footer = ({ className }: FooterProps) => {
                   border: 'none',
                   cursor: 'pointer',
                   padding: 0,
+                  alignSelf: 'flex-start',
+                  marginLeft:
+                    'calc(clamp(10px, 1.6vh, 12px) + clamp(6px, 0.69vw, 10px))',
                 }}
               >
                 <span
-                  className="font-poppins font-semibold"
+                  className="font-roboto font-semibold"
                   style={{
                     fontSize: 'clamp(9px, 1.4vh, 11px)', // Reduced
                     lineHeight: '160%',
@@ -361,7 +370,7 @@ export const Footer = ({ className }: FooterProps) => {
             maxWidth: '460px',
           }}>
             <h3
-              className="font-poppins font-semibold underline"
+              className="font-roboto font-semibold underline"
               style={{
                 fontSize: 'clamp(14px, 2.4vh, 18px)', // Reduced
                 lineHeight: '1.1',
@@ -378,7 +387,7 @@ export const Footer = ({ className }: FooterProps) => {
                 {/* Full Name */}
                 <div className="flex flex-col flex-1" style={{ gap: 'clamp(4px, 0.81vh, 6px)' }}>
                   <label
-                    className="font-poppins font-semibold"
+                    className="font-roboto font-semibold"
                     style={{
                       fontSize: 'clamp(11px, 1.71vh, 12.67px)', // 12.67/739 = 1.71vh
                       lineHeight: '100%',
@@ -393,7 +402,7 @@ export const Footer = ({ className }: FooterProps) => {
                     value={formData.fullName}
                     onChange={handleInputChange}
                     placeholder="Enter your name..."
-                    className="font-poppins w-full"
+                    className="font-roboto w-full"
                     style={{
                       height: 'clamp(30px, 4.8vh, 36px)', // Reduced
                       padding: 'clamp(6px, 1.2vh, 9px)', // Reduced
@@ -411,7 +420,7 @@ export const Footer = ({ className }: FooterProps) => {
                 {/* Email */}
                 <div className="flex flex-col flex-1" style={{ gap: 'clamp(4px, 0.81vh, 6px)' }}>
                   <label
-                    className="font-poppins font-semibold"
+                    className="font-roboto font-semibold"
                     style={{
                       fontSize: 'clamp(10px, 1.5vh, 12px)', // Reduced
                       lineHeight: '100%',
@@ -426,7 +435,7 @@ export const Footer = ({ className }: FooterProps) => {
                     value={formData.email}
                     onChange={handleInputChange}
                     placeholder="Enter your E-mail..."
-                    className="font-poppins w-full"
+                    className="font-roboto w-full"
                     style={{
                       height: 'clamp(30px, 4.8vh, 36px)', // Reduced
                       padding: 'clamp(6px, 1.2vh, 9px)', // Reduced
@@ -447,37 +456,58 @@ export const Footer = ({ className }: FooterProps) => {
                 {/* Are you a? */}
                 <div className="flex flex-col flex-1" style={{ gap: 'clamp(8px, 1.6vh, 12px)' }}> {/* Reduced */}
                   <label
-                    className="font-poppins font-semibold"
+                    className="font-roboto font-semibold"
                     style={{
                       fontSize: 'clamp(10px, 1.5vh, 12px)', // Reduced
                       lineHeight: '100%',
                       color: '#20536D',
                     }}
                   >
-                    Are you a ?
+                  Are you a?
                   </label>
                   <div className="flex" style={{ gap: 'clamp(12px, 1.4vw, 20px)' }}> {/* Reduced */}
-                    {/* Creator Radio */}
+                    {/* Creator Checkbox */}
                     <label className="flex items-center cursor-pointer" style={{ gap: 'clamp(6px, 0.69vw, 10px)' }}>
                       <input
-                        type="radio"
-                        name="userType"
-                        value="creator"
-                        checked={formData.userType === 'creator'}
-                        onChange={handleInputChange}
-                        className="appearance-none rounded-full cursor-pointer"
-                        style={{
-                          width: 'clamp(12px, 1.87vh, 13.83px)', // 13.83/739 = 1.87vh
-                          height: 'clamp(12px, 1.87vh, 13.83px)',
-                          background: formData.userType === 'creator' ? '#F37135' : 'transparent',
-                          border: '0.9px solid ' + (formData.userType === 'creator' ? '#F37135' : 'rgba(32, 83, 109, 0.5)'),
-                        }}
+                        type="checkbox"
+                        name="isCreator"
+                        checked={formData.isCreator}
+                        onChange={handleCheckboxChange}
+                        className="sr-only"
                       />
                       <span
-                        className="font-poppins"
+                        aria-hidden="true"
                         style={{
-                          fontSize: 'clamp(7px, 1.1vh, 8px)', // Reduced
-                          lineHeight: '100%',
+                          width: 'clamp(14px, 2vh, 16px)',
+                          height: 'clamp(14px, 2vh, 16px)',
+                          border: '0.9px solid #F37135',
+                          borderRadius: '4px',
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          background: 'transparent',
+                        }}
+                      >
+                        {formData.isCreator ? (
+                          <svg
+                            width="10"
+                            height="8"
+                            viewBox="0 0 10 8"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <path
+                              d="M3.777 7.222a.6.6 0 0 1-.424-.176L.178 3.871A.6.6 0 0 1 1.013 3.04l2.71 2.707L8.988.482a.6.6 0 1 1 .848.85L4.2 7.043a.6.6 0 0 1-.423.179h0z"
+                              fill="#F37135"
+                            />
+                          </svg>
+                        ) : null}
+                      </span>
+                      <span
+                        className="font-roboto"
+                        style={{
+                          fontSize: 'clamp(9px, 1.4vh, 11px)',
+                          lineHeight: '120%',
                           fontWeight: 500,
                           color: '#20536D',
                         }}
@@ -486,27 +516,48 @@ export const Footer = ({ className }: FooterProps) => {
                       </span>
                     </label>
 
-                    {/* Brand Radio */}
-                    <label className="flex items-center cursor-pointer" style={{ gap: 'clamp(4px, 0.5vw, 8px)' }}> {/* Reduced */}
+                    {/* Brand Checkbox */}
+                    <label className="flex items-center cursor-pointer" style={{ gap: 'clamp(6px, 0.69vw, 10px)' }}>
                       <input
-                        type="radio"
-                        name="userType"
-                        value="brand"
-                        checked={formData.userType === 'brand'}
-                        onChange={handleInputChange}
-                        className="appearance-none rounded-full cursor-pointer"
-                        style={{
-                          width: 'clamp(10px, 1.5vh, 12px)', // Reduced
-                          height: 'clamp(10px, 1.5vh, 12px)', // Reduced
-                          background: formData.userType === 'brand' ? '#F37135' : 'transparent',
-                          border: '0.9px solid ' + (formData.userType === 'brand' ? '#F37135' : 'rgba(32, 83, 109, 0.5)'),
-                        }}
+                        type="checkbox"
+                        name="isBrand"
+                        checked={formData.isBrand}
+                        onChange={handleCheckboxChange}
+                        className="sr-only"
                       />
                       <span
-                        className="font-poppins"
+                        aria-hidden="true"
                         style={{
-                          fontSize: 'clamp(7px, 1.1vh, 8px)', // Reduced
-                          lineHeight: '100%',
+                          width: 'clamp(14px, 2vh, 16px)',
+                          height: 'clamp(14px, 2vh, 16px)',
+                          border: '0.9px solid #F37135',
+                          borderRadius: '4px',
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          background: 'transparent',
+                        }}
+                      >
+                        {formData.isBrand ? (
+                          <svg
+                            width="10"
+                            height="8"
+                            viewBox="0 0 10 8"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                          >
+                            <path
+                              d="M3.777 7.222a.6.6 0 0 1-.424-.176L.178 3.871A.6.6 0 0 1 1.013 3.04l2.71 2.707L8.988.482a.6.6 0 1 1 .848.85L4.2 7.043a.6.6 0 0 1-.423.179h0z"
+                              fill="#F37135"
+                            />
+                          </svg>
+                        ) : null}
+                      </span>
+                      <span
+                        className="font-roboto"
+                        style={{
+                          fontSize: 'clamp(9px, 1.4vh, 11px)',
+                          lineHeight: '120%',
                           fontWeight: 500,
                           color: '#20536D',
                         }}
@@ -520,7 +571,7 @@ export const Footer = ({ className }: FooterProps) => {
                 {/* Contact No */}
                 <div className="flex flex-col flex-1" style={{ gap: 'clamp(4px, 0.81vh, 6px)' }}>
                   <label
-                    className="font-poppins font-semibold"
+                    className="font-roboto font-semibold"
                     style={{
                       fontSize: 'clamp(10px, 1.5vh, 12px)', // Reduced
                       lineHeight: '100%',
@@ -535,7 +586,7 @@ export const Footer = ({ className }: FooterProps) => {
                     value={formData.contactNo}
                     onChange={handleInputChange}
                     placeholder="Enter your No..."
-                    className="font-poppins w-full"
+                    className="font-roboto w-full"
                     style={{
                       height: 'clamp(30px, 4.8vh, 36px)', // Reduced
                       padding: 'clamp(6px, 1.2vh, 9px)', // Reduced
@@ -554,7 +605,7 @@ export const Footer = ({ className }: FooterProps) => {
               {/* Message */}
               <div className="flex flex-col w-full" style={{ gap: 'clamp(4px, 0.81vh, 6px)' }}>
                 <label
-                  className="font-poppins font-semibold"
+                  className="font-roboto font-semibold"
                   style={{
                     fontSize: 'clamp(10px, 1.5vh, 12px)', // Reduced
                     lineHeight: '100%',
@@ -568,7 +619,7 @@ export const Footer = ({ className }: FooterProps) => {
                   value={formData.message}
                   onChange={handleInputChange}
                   placeholder="Type Here..."
-                  className="font-poppins resize-none w-full"
+                  className="font-roboto resize-none w-full"
                   style={{
                     height: 'clamp(48px, 7.8vh, 58px)', // Reduced
                     padding: 'clamp(6px, 1.2vh, 9px)', // Reduced
@@ -586,7 +637,7 @@ export const Footer = ({ className }: FooterProps) => {
               {/* Submit Button */}
               <button
                 type="submit"
-                className="font-poppins self-center hover:opacity-90 transition-opacity"
+                className="font-roboto self-center hover:opacity-90 transition-opacity"
                 style={{
                   width: 'clamp(120px, 11vw, 160px)', // Reduced
                   height: 'clamp(28px, 4.5vh, 32px)', // Reduced
@@ -617,7 +668,7 @@ export const Footer = ({ className }: FooterProps) => {
           }}
         >
           <p
-            className="font-poppins text-center"
+            className="font-roboto text-center"
             style={{
               fontSize: 'clamp(14px, 2.17vh, 16px)',
               lineHeight: '1.15', // Responsive - tighter spacing
@@ -629,7 +680,7 @@ export const Footer = ({ className }: FooterProps) => {
             © 2025 Influmojo. All rights reserved.
           </p>
           <p
-            className="font-poppins text-center"
+            className="font-roboto text-center"
             style={{
               fontSize: 'clamp(14px, 2.17vh, 16px)',
               lineHeight: '1.15', // Responsive - tighter spacing

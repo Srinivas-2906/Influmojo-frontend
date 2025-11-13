@@ -129,9 +129,9 @@ export const HeyFamSection = ({ className }: HeyFamSectionProps) => {
       }}
     >
       <div className="max-w-[1440px] mx-auto">
-        {/* Platform wise Influencers Button - Matching Category wise Influencers style */}
+        {/* Influencers by Platform Button */}
         <button
-          className="font-poppins font-semibold text-white transition-all duration-200 hover:opacity-90"
+          className="font-roboto font-semibold text-white transition-all duration-200 hover:opacity-90"
           style={{
             width: 'auto',
             height: 'clamp(34px, 5.28vh, 39px)', // 39/739 = 5.28vh
@@ -143,42 +143,49 @@ export const HeyFamSection = ({ className }: HeyFamSectionProps) => {
             marginBottom: 'clamp(12px, 2.44vh, 18px)', // Reduced spacing below button
           }}
         >
-          Platform wise Influencers
+          Influencers by Platform
         </button>
 
-        {/* Heading - Two different fonts */}
+        {/* Heading - Two different fonts on a single line */}
         <div
           style={{
             maxWidth: 'clamp(500px, 44.44vw, 640px)', // 640/1440 = 44.44vw
             marginBottom: 'clamp(16px, 3.25vh, 24px)', // Reduced spacing below heading
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'baseline',
+            gap: 'clamp(6px, 1vw, 12px)',
           }}
         >
-          {/* First part - Poppins Bold */}
+          {/* First part - Roboto Serif */}
           <h2
-            className="font-poppins font-bold"
+            className="font-roboto-serif font-bold"
             style={{
               fontSize: 'clamp(20px, 4.06vh, 30px)', // 30/739 = 4.06vh
               lineHeight: '120%', // Same as Featured Influencers
               letterSpacing: '0%',
               color: '#20536D', // Dark teal for white background
-              marginBottom: '4px', // Very small gap between lines
+              marginBottom: 0,
+              whiteSpace: 'nowrap',
             }}
           >
-            Hey FAM, Ready for Your Next Obsession?
+            Find Influencers From Any Platform Instantly.
           </h2>
           
-          {/* Second part - Alice Regular */}
+          {/* Second part - Roboto */}
           <h3
-            className="font-alice"
+            className="font-roboto"
             style={{
               fontSize: 'clamp(16px, 2.9vh, 22px)', // Reduced
               fontWeight: 400,
               lineHeight: '120%', // Same as Featured Influencers
               letterSpacing: '0%',
               color: '#20536D', // Dark teal for white background
+              marginBottom: 0,
+              whiteSpace: 'nowrap',
             }}
           >
-            Meet Our Top Influencers.
+            From Instagram to YouTube to LinkedIn, discover influencers who match your brand’s voice.
           </h3>
         </div>
 

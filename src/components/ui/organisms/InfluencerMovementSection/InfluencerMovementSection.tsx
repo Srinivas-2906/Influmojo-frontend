@@ -36,11 +36,10 @@ export const InfluencerMovementSection = ({
                 lineHeight: '150%',
                 letterSpacing: '0%',
                 color: '#20536D',
-                marginBottom: 'clamp(28px, 7.29vh, 56px)', // Gap to subheading
+                marginBottom: 'clamp(12px, 3.13vh, 24px)', // Further reduced gap to subheading
               }}
             >
-              You've got the content. We've got the collabs. Let's make magic happen.
-            </h2>
+                  Your Next Big Brand Collab Is Waiting.            </h2>
 
             {/* Subheading */}
             <p
@@ -55,8 +54,9 @@ export const InfluencerMovementSection = ({
                 marginBottom: 'clamp(28px, 5.47vh, 42px)', // Gap to button
               }}
             >
-              You've built your voice, now find brands that match your vibe. Fair, transparent, and on your terms. Get your Mojo on.
-            </p>
+Get verified, apply for campaigns, and grow your influence
+              <br />
+              with trusted brands.            </p>
 
             {/* CTA Button */}
             <button
@@ -73,8 +73,7 @@ export const InfluencerMovementSection = ({
                 letterSpacing: '0%',
               }}
             >
-              Join the Influrencer Movement
-            </button>
+Explore Live Campaigns            </button>
           </div>
 
           {/* Right - iPhone Image */}

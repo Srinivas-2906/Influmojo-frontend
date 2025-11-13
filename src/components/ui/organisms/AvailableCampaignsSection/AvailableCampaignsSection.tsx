@@ -113,7 +113,7 @@ export const AvailableCampaignsSection = ({
       <div className="max-w-[1440px] mx-auto">
         {/* Available Campaigns Button */}
         <button
-          className="font-poppins font-semibold text-white transition-all duration-200 hover:opacity-90"
+          className="font-Roboto font-semibold text-white transition-all duration-200 hover:opacity-90"
           style={{
             width: 'auto',
             height: 'clamp(34px, 5.28vh, 39px)',
@@ -142,24 +142,27 @@ export const AvailableCampaignsSection = ({
             }}
           >
             <h2
-              className="font-alice text-tertiary"
+              className="font-roboto-serif text-tertiary"
               style={{
                 fontSize: 'clamp(24px, 4.4vh, 34px)',
                 lineHeight: '110%',
                 letterSpacing: '-0.5px',
                 color: '#20536D',
                 marginBottom: 'clamp(6px, 1vh, 10px)',
+                fontWeight: 700,
+                whiteSpace: 'nowrap',
               }}
             >
               Brands post campaign. Influencers collaborate.
             </h2>
             <p
-              className="font-poppins text-tertiary"
+              className="font-roboto text-tertiary"
               style={{
-                fontSize: 'clamp(14px, 2.3vh, 18px)',
-                fontWeight: 400,
+                fontSize: 'clamp(19px, 2.5vh, 22px)',
+                fontWeight: 500,
                 lineHeight: '150%',
                 color: '#20536D',
+                whiteSpace: 'nowrap',
               }}
             >
               A simple, transparent, and fast way to scale influencer campaigns across India.

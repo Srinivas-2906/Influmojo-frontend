@@ -31,16 +31,29 @@ export const StatsSection = ({ stats, className }: StatsSectionProps) => {
             return (
               <div
                 key={index}
-                className="grid h-full w-full max-w-[164px] grid-rows-[auto_auto] overflow-hidden rounded-[16px] border border-secondary/70 text-center shadow-[0px_12px_24px_rgba(243,113,53,0.15)]"
+                className="relative h-full w-full max-w-[164px] text-center"
                 style={{
                   minHeight: 'clamp(72px, 11vh, 96px)',
                   margin: '0 auto',
                 }}
               >
-                <div className="flex flex-col items-center justify-center py-3">
+                <img
+                  src="/assets/media/images/stat up.png"
+                  alt=""
+                  className="pointer-events-none absolute inset-x-0 top-0 h-auto w-full select-none object-contain"
+                  style={{ transform: 'translateY(30%)', zIndex: 0 }}
+                />
+                <img
+                  src="/assets/media/images/stat down.png"
+                  alt=""
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-auto w-full select-none object-contain"
+                  style={{ transform: 'translateY(-40%)', zIndex: 0 }}
+                />
+                <div className="relative z-10 grid h-full w-full grid-rows-[auto_auto] overflow-hidden rounded-[16px] bg-transparent py-3 shadow-[0px_12px_24px_rgba(243,113,53,0.15)]">
                   <div
                     className="font-roboto-serif font-semibold text-secondary"
                     style={{
+                      marginTop: 'clamp(6px, 1.2vh, 10px)',
                       fontSize: 'clamp(24px, 4vw, 40px)',
                       lineHeight: '120%',
                       letterSpacing: '0%',
@@ -52,7 +65,7 @@ export const StatsSection = ({ stats, className }: StatsSectionProps) => {
                   <div
                     className="font-roboto font-medium"
                     style={{
-                      marginTop: 'clamp(0px, 0.2vh, 2px)',
+                      marginTop: 'clamp(-4px, -0.5vh, -1px)',
                       fontSize: 'clamp(20px, 2.8vw, 28px)',
                       lineHeight: '120%',
                       letterSpacing: '0%',

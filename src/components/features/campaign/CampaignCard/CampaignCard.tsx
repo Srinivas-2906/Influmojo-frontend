@@ -148,21 +148,25 @@ export const CampaignCard = ({
         {/* Trending Badge */}
         {campaign.isTrending && (
           <div
-            className="absolute flex items-center justify-center text-white font-poppins font-semibold uppercase tracking-wide"
+            className="absolute"
             style={{
-              top: 'clamp(2px, 0.6vh, 4px)',
+              top: '-1px',
               right: 'clamp(24px, 4vw, 40px)',
               width: 'clamp(96px, 15vw, 124px)',
               height: 'clamp(26px, 4.2vh, 32px)',
-              backgroundImage: "url('/assets/media/images/trending layout.png')",
-              backgroundSize: 'contain',
-              backgroundRepeat: 'no-repeat',
-              backgroundPosition: 'center',
-              paddingBottom: '10px',
-              fontSize: 'clamp(10px, 1.6vh, 12px)',
             }}
           >
-            Trending
+            <img
+              src="/assets/media/images/trending layout.png"
+              alt="Trending badge"
+              className="w-full h-full object-contain"
+            />
+            <span
+              className="absolute inset-0 flex items-center justify-center text-white font-Roboto font-semibold uppercase tracking-wide"
+              style={{ fontSize: 'clamp(12px, 1.8vh, 14px)' }}
+            >
+              Trending
+            </span>
           </div>
         )}
 

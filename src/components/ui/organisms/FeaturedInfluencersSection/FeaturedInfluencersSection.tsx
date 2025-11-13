@@ -115,7 +115,7 @@ export const FeaturedInfluencersSection = ({
       <div className="max-w-[1440px] mx-auto">
         {/* Featured Influencers Button - Same style as Platform wise Influencers */}
         <button
-          className="font-poppins font-semibold text-white transition-all duration-200 hover:opacity-90"
+          className="font-roboto font-semibold text-white transition-all duration-200 hover:opacity-90"
           style={{
             width: 'auto',
             height: 'clamp(34px, 5.28vh, 39px)',
@@ -137,39 +137,44 @@ export const FeaturedInfluencersSection = ({
             marginBottom: 'clamp(12px, 2.44vh, 18px)', // Spacing to cards
           }}
         >
-          {/* Left - Heading - Two different fonts */}
+          {/* Left - Heading - Two different fonts on a single line */}
           <div
             style={{
               maxWidth: 'clamp(500px, 44.44vw, 640px)',
+              display: 'flex',
+              flexWrap: 'wrap',
+              alignItems: 'baseline',
+              gap: 'clamp(6px, 1vw, 12px)',
             }}
           >
-            {/* First part - Poppins Bold */}
             <h2
-              className="font-poppins font-bold"
+              className="font-roboto-serif text-tertiary"
               style={{
-                fontSize: 'clamp(20px, 4.06vh, 30px)',
-                lineHeight: '120%',
-                letterSpacing: '0%',
+                fontSize: 'clamp(24px, 4.4vh, 34px)',
+                lineHeight: '110%',
+                letterSpacing: '-0.5px',
                 color: '#20536D',
-                marginBottom: '4px', // Very small gap between lines
+                marginBottom: 0,
+                fontWeight: 700,
+                whiteSpace: 'nowrap',
               }}
             >
-              Stop Scrolling, Start Stanning.
+              Find Top Influencers in India.
             </h2>
-            
-            {/* Second part - Alice Regular */}
-            <h3
-              className="font-alice"
+
+            <p
+              className="font-roboto text-tertiary"
               style={{
-                fontSize: 'clamp(18px, 3.25vh, 24px)',
-                fontWeight: 400,
-                lineHeight: '120%',
-                letterSpacing: '0%',
+                fontSize: 'clamp(19px, 2.5vh, 22px)',
+                fontWeight: 500,
+                lineHeight: '150%',
                 color: '#20536D',
+                marginBottom: 0,
+                whiteSpace: 'nowrap',
               }}
             >
-              Meet the Influencers That Are Lowkey Everything.
-            </h3>
+              Explore trending and verified influencers ready to collaborate and deliver real impact.
+            </p>
           </div>
 
           {/* Right - View All and Arrows */}

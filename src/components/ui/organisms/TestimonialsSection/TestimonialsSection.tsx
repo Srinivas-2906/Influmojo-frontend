@@ -10,27 +10,30 @@ export const TestimonialsSection = ({ onViewAll, className }: TestimonialsSectio
   const testimonials = [
     {
       id: 1,
-      name: 'Aanya Sharma',
-      role: 'Fashion & Lifestyle Creator',
-      location: 'Hyderabad',
+      name: 'Ananya Sharma',
+      role: undefined,
+      location: undefined,
+      company: 'Alcon',
       videoSrc: '/assets/gifs/729a27f8e4c5395070431b1552f2d4dbb0a558d0.gif',
-      headline: 'Finally, a platform that gets creators.',
-      testimonial: 'Before Influmojo, I used to spend weeks chasing brand managers. Now, I just log in, apply, and get collaborations that fit my vibe. It\'s influencer marketing made simple.',
+      headline: '',
+      testimonial:
+        'Brands were low-key stressed doing slow deals. We cut the chaos and got this campaign live in under 7 days. The content hit different—a 5.5% engagement rate is major. When the platform is platforming, you skip the manual grind and get that guaranteed It’s a lifestyle.',
       rating: '4.8',
       views: '2.4M+ Views',
       reach: '100k+ Reach',
     },
     {
       id: 2,
-      name: 'Paytm',
-      role: 'Brand Manager',
-      company: 'D2C Beauty Brand',
+      name: 'Ananya Sharma',
+      role: undefined,
+      company: 'Basics',
       videoSrc: '/assets/gifs/deacdfd2d77bbfcb77b66c069745243ff7f60317.gif',
-      headline: 'We discovered creators who actually drive sales.',
-      testimonial: 'Influmojo helped us identify micro-influencers with real engagement. Within two weeks, our campaign generated a 4.5x ROI — all tracked in one place.',
-      rating: '4.8',
-      views: '2.4M+ Views',
-      reach: '100k+ Reach',
+      headline: '',
+      testimonial:
+        "Brands were low-key stressed doing slow deals. We cut the chaos and got this campaign live in under 7 days. The content hit different—a 5.5% engagement rate is major. When the platform is platforming, you skip the manual grind and get that guaranteed It's a lifestyle.",
+      rating: undefined,
+      views: undefined,
+      reach: undefined,
     },
   ];
 
@@ -53,10 +56,32 @@ export const TestimonialsSection = ({ onViewAll, className }: TestimonialsSectio
         paddingBottom: 'clamp(30px, 4.06vh, 40px)',
       }}
     >
-      <div className="max-w-[1440px] mx-auto">
+      <div className="max-w-[1440px] mx-auto relative">
+        {/* Large Background Logo - mojo-2 */}
+        <div
+          className="absolute pointer-events-none"
+          style={{
+            width: 'clamp(220px, 20vw, 300px)',
+            height: 'clamp(220px, 38vh, 300px)',
+            right: 0,
+            bottom: 0,
+            opacity: 0.8,
+            zIndex: 1,
+          }}
+        >
+          <img
+            src="/assets/logo/mojo-2.png"
+            alt=""
+            className="w-full h-full object-contain"
+            style={{
+              objectPosition: 'bottom center',
+            }}
+          />
+        </div>
+
         {/* Badge */}
         <button
-          className="font-poppins font-semibold text-white transition-all duration-200 hover:opacity-90"
+          className="font-roboto font-semibold text-white transition-all duration-200 hover:opacity-90 relative z-10"
           style={{
             width: 'auto',
             height: 'clamp(34px, 5.28vh, 39px)',
@@ -85,30 +110,32 @@ export const TestimonialsSection = ({ onViewAll, className }: TestimonialsSectio
             }}
           >
             <h2 
-              className="font-poppins font-bold"
+              className="font-roboto-serif"
               style={{
-                fontSize: 'clamp(20px, 4.06vh, 30px)',
-                lineHeight: '120%',
-                letterSpacing: '0%',
+                fontSize: 'clamp(24px, 4.4vh, 34px)',
+                lineHeight: '110%',
+                letterSpacing: '-0.5px',
                 color: '#20536D',
-                marginBottom: '4px',
+                marginBottom: 'clamp(6px, 1vh, 10px)',
+                fontWeight: 700,
+                whiteSpace: 'nowrap',
               }}
             >
-              See What Our Community is Saying,
+              Trusted by Brands. Loved by Influencers.
             </h2>
             
-            <h3
-              className="font-alice"
+            <p
+              className="font-roboto"
               style={{
-                fontSize: 'clamp(16px, 2.9vh, 22px)', // Reduced
-                fontWeight: 400,
-                lineHeight: '120%',
-                letterSpacing: '0%',
+                fontSize: 'clamp(19px, 2.5vh, 22px)',
+                fontWeight: 500,
+                lineHeight: '150%',
                 color: '#20536D',
+                whiteSpace: 'nowrap',
               }}
             >
-              Hear It From Our Influencers & Partners.
-            </h3>
+              Hear how Influmojo made influencer marketing faster, safer, and transparent.
+            </p>
           </div>
 
           {/* Right - View All and Arrows */}
@@ -194,16 +221,24 @@ export const TestimonialsSection = ({ onViewAll, className }: TestimonialsSectio
           </div>
 
         {/* Testimonial Cards */}
-        <div className="flex gap-6">
-          {testimonials.map((testimonial) => (
+        <div className="flex gap-6 relative z-10">
+          {testimonials.map((testimonial) => {
+            return (
             <div
               key={testimonial.id}
-              className="flex-1 bg-[#F8F4E8] rounded-2xl overflow-hidden"
+              className="flex-1 bg-[#F8F4E8] rounded-2xl overflow-hidden relative"
               style={{
                 borderRadius: '12px',
               }}
             >
-              <div className="flex flex-col lg:flex-row" style={{ padding: 'clamp(8px, 1.5vh, 16px)' }}>
+              <div
+                className="flex flex-col lg:flex-row"
+                style={{
+                  padding: 'clamp(8px, 1.5vh, 16px)',
+                  position: 'relative',
+                  zIndex: 1,
+                }}
+              >
                 {/* Left Side - Video */}
                 <div
                   className="relative overflow-visible flex-shrink-0"
@@ -270,115 +305,132 @@ export const TestimonialsSection = ({ onViewAll, className }: TestimonialsSectio
                   </div>
 
                   {/* Profile Info */}
-                  <div className="absolute bottom-3 left-3 z-10 flex items-center gap-2">
+                  <div className="absolute bottom-3 left-3 right-3 z-10 flex items-center justify-between gap-2">
                     <div
-                      className="rounded-full bg-white"
+                      className="rounded-full bg-white overflow-hidden"
                       style={{
-                        width: 'clamp(32px, 5vh, 40px)',
-                        height: 'clamp(32px, 5vh, 40px)',
+                        width: 'clamp(26px, 3.8vh, 34px)',
+                        height: 'clamp(26px, 3.8vh, 34px)',
+                        borderRadius: '999px',
+                        border: '1px solid rgba(255, 255, 255, 0.4)',
                       }}
-                    />
-                    <span className="text-white font-poppins font-medium" style={{ fontSize: 'clamp(12px, 1.8vh, 14px)' }}>
+                    >
+                      <img
+                        src="/assets/media/images/pic testimonial.png"
+                        alt={testimonial.name}
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                    <span className="text-white font-poppins font-medium whitespace-nowrap" style={{ fontSize: 'clamp(11px, 1.6vh, 13px)' }}>
                       {testimonial.name}
                     </span>
-                  </div>
-                </div>
 
-                {/* Right Side - Content */}
-                <div className="flex-1 p-6 flex flex-col justify-between">
-                  <div>
-                    {/* Name and Rating on same line */}
-                    <div className="flex items-center justify-between mb-3">
-                      <h3 
-                        className="font-poppins font-bold text-tertiary"
-                        style={{
-                          fontSize: 'clamp(20px, 3vh, 28px)',
-                          lineHeight: '120%',
-                        }}
-                      >
-                        {testimonial.name}
-                      </h3>
-                      <div className="flex items-center gap-1">
-                        <span className="font-poppins font-bold text-textGray" style={{ fontSize: 'clamp(12px, 1.8vh, 14px)' }}>
-                          XYZ / {testimonial.rating}
-                        </span>
-                        <span className="text-[#F37135]" style={{ fontSize: 'clamp(14px, 2vh, 18px)' }}>★</span>
-                      </div>
-                    </div>
-
-                    {/* Headline */}
-                    <p 
-                      className="font-poppins font-semibold text-tertiary mb-3"
+                    <div
+                      className="flex items-center justify-center rounded-full"
                       style={{
-                        fontSize: 'clamp(16px, 2.5vh, 20px)',
-                        lineHeight: '120%',
+                        minHeight: 'clamp(15px, 2.2vh, 17px)',
+                        padding: '2px 5px',
+                        background: 'rgba(255, 255, 255, 0.25)',
+                        border: '0.5px solid rgba(255, 255, 255, 0.5)',
+                        backdropFilter: 'blur(50px)',
+                        WebkitBackdropFilter: 'blur(50px)',
+                        marginLeft: 'auto',
+                        marginRight: 'clamp(-4px, -0.8vh, -2px)',
                       }}
                     >
-                      {testimonial.headline}
-                    </p>
-
-                    {/* Testimonial */}
-                    <p 
-                      className="font-alice text-textGray mb-4"
-                      style={{
-                        fontSize: 'clamp(12px, 1.8vh, 16px)',
-                        lineHeight: '150%',
-                        fontWeight: 400,
-                      }}
-                    >
-                      {testimonial.testimonial}
-                    </p>
-
-                    {/* Attribution */}
-                    <p 
-                      className="font-poppins text-textGray"
-                      style={{
-                        fontSize: 'clamp(11px, 1.6vh, 14px)',
-                        lineHeight: '140%',
-                      }}
-                    >
-                      - {testimonial.role ? `${testimonial.name}, ${testimonial.role} (${testimonial.location}).` : `${testimonial.name}, ${testimonial.company}`}
-                    </p>
-
-                    {/* Border */}
-                    <div 
-                      style={{
-                        borderTop: '1px solid #20536D33',
-                        marginTop: 'clamp(12px, 2vh, 16px)',
-                        marginBottom: 'clamp(8px, 1vh, 12px)',
-                      }}
-                    />
-                  </div>
-
-                  {/* Metrics */}
-                  <div className="flex flex-col gap-2">
-                    <div>
-                      <span 
-                        className="font-poppins font-bold text-[#F37135]"
+                      <span
+                        className="font-poppins text-white text-center whitespace-nowrap"
                         style={{
-                          fontSize: 'clamp(40px, 5.5vh, 52px)',
-                          lineHeight: '120%',
+                          fontWeight: 500,
+                          fontSize: 'clamp(8px, 1.2vh, 9px)',
+                          lineHeight: '100%',
+                          letterSpacing: '0%',
                         }}
                       >
-                        {testimonial.views}
-                      </span>
-                    </div>
-                    <div>
-                      <span 
-                        className="font-poppins font-bold text-[#F37135]"
-                        style={{
-                          fontSize: 'clamp(40px, 5.5vh, 52px)',
-                          lineHeight: '120%',
-                        }}
-                      >
-                        {testimonial.reach}
+                        Lifestyle
                       </span>
                     </div>
                   </div>
                 </div>
+
+                 {/* Right Side - Content */}
+                 <div
+                   className="flex-1 flex items-start relative"
+                   style={{
+                     padding: 'clamp(20px, 3.5vh, 28px)',
+                     paddingTop: 'clamp(20px, 3vh, 24px)',
+                   }}
+                 >
+                   <div
+                     style={{
+                       display: 'flex',
+                       flexDirection: 'column',
+                       gap: 'clamp(12px, 2vh, 18px)',
+                       maxWidth: 'clamp(360px, 32vw, 420px)',
+                       textAlign: 'left',
+                       margin: 0,
+                       alignItems: 'flex-start',
+                     }}
+                   >
+                     <h3
+                       className="font-roboto-serif"
+                       style={{
+                         fontSize: 'clamp(24px, 4vh, 30px)',
+                         fontWeight: 700,
+                         color: '#F37135',
+                         lineHeight: '110%',
+                         alignSelf: 'center',
+                         textAlign: 'center',
+                         width: '90px',
+                         minHeight: '50px',
+                         marginTop: '0px',
+                       }}
+                     >
+                       {testimonial.company ?? testimonial.name}
+                     </h3>
+
+                     <p
+                       className="font-roboto"
+                       style={{
+                         fontSize: '14px',
+                         lineHeight: '150%',
+                         color: '#20536D',
+                         letterSpacing: '0%',
+                         textAlign: 'left',
+                         marginTop: 'clamp(6px, 1vh, 10px)',
+                       }}
+                     >
+                       {testimonial.testimonial}
+                     </p>
+                   </div>
+                 </div>
+              </div>
+
+              {/* Card Background Logo */}
+              <div
+                className="absolute pointer-events-none"
+                style={{
+                  width: 'clamp(140px, 18vw, 200px)',
+                  height: 'clamp(100px, 18vw, 160px)',
+                  right: 'clamp(-16px, -1.8vw, -8px)',
+                  bottom: 0,
+                }}
+              >
+                <svg
+                  viewBox="0 0 207 203"
+                  xmlns="http://www.w3.org/2000/svg"
+                  className="w-full h-full"
+                  style={{ opacity: 0.08 }}
+                >
+                  <g fill="#20536D">
+                    <path d="M24.5536 12.6475C29.5035 12.6475 33.5582 14.2448 36.7528 17.4218C39.9299 20.5989 41.5272 24.6711 41.5272 29.621C41.5272 34.5709 39.9299 38.6256 36.7528 41.8202C33.5758 44.9973 29.5035 46.5946 24.5536 46.5946C19.6037 46.5946 15.549 45.0148 12.3544 41.8202C9.17738 38.6256 7.58008 34.5533 7.58008 29.6035C7.58008 24.6536 9.17738 20.5989 12.3544 17.4218C15.5315 14.2448 19.6037 12.6475 24.5536 12.6475Z" />
+                    <path d="M207.594 133.27V203.077H173.735V133.55C173.735 126.266 171.506 120.421 167.065 115.963C162.659 111.522 156.691 109.345 149.231 109.345C141.771 109.345 135.803 111.522 131.275 115.963C126.746 120.421 124.482 126.266 124.482 133.55V144.609C124.482 148.067 126.325 151.244 129.291 152.964L144.088 161.512L129.309 170.025C126.307 171.745 124.482 174.922 124.482 178.38V203.095H90.675V178.661C90.675 175.203 88.832 172.009 85.848 170.288L70.6122 161.512L85.8655 152.683C88.8495 150.963 90.675 147.786 90.675 144.328V133.55C90.675 126.266 88.4458 120.421 84.0049 115.963C79.5641 111.522 73.6312 109.345 66.1713 109.345C58.7114 109.345 52.7259 111.522 48.2148 115.963C43.6862 120.421 41.4219 126.266 41.4219 133.55V203.077H7.58008V54.8262H41.4394V85.0872C45.5994 82.1383 50.2509 79.8214 55.3763 78.0836C60.5018 76.3283 66.0133 75.4858 71.9111 75.4858C79.1955 75.4858 85.9709 76.8023 92.2197 79.4001C98.486 81.9979 103.945 85.7015 108.649 90.5812C113.669 85.7191 119.637 82.0154 126.606 79.4001C133.539 76.8023 141.069 75.4858 149.231 75.4858C157.393 75.4858 165.573 76.9076 172.664 79.7687C179.791 82.6474 185.952 86.6143 191.165 91.7573C196.36 96.8651 200.433 102.973 203.259 110.1C206.137 117.226 207.594 124.967 207.594 133.27Z" />
+                  </g>
+                </svg>
               </div>
             </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>
