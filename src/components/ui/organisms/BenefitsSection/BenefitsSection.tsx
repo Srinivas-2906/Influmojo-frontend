@@ -7,7 +7,7 @@ import { BenefitsSectionProps } from './BenefitsSection.types';
 export const BenefitsSection = ({ className }: BenefitsSectionProps) => {
   return (
     <section
-      className={cn('relative w-full px-4 md:px-[40px] bg-white', className)}
+      className={cn('relative w-full px-4 md:px-[60px] 2xl:px-[80px] bg-white', className)}
       style={{
         paddingTop: 'clamp(60px, 9.77vh, 75px)', // Further increased top padding
         paddingBottom: 'clamp(12px, 2.08vh, 16px)', // 16px bottom padding
@@ -15,9 +15,9 @@ export const BenefitsSection = ({ className }: BenefitsSectionProps) => {
       }}
     >
       <div
-        className="max-w-[1440px] mx-auto"
+        className="mx-auto"
         style={{
-          maxWidth: 'clamp(1100px, 94.58vw, 1292px)', // 1292/1366 = 94.58vw
+          maxWidth: 'min(1440px, 95vw)', // Standard max-width
         }}
       >
         {/* Why Join Influmojo Chip */}

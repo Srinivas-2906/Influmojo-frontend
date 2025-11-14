@@ -43,14 +43,15 @@ export const SignupForm = ({
     <div
       className={cn('relative w-full', className)}
       style={{
-        width: 'clamp(300px, 26.65vw, 364px)', // 364/1366 = 26.65vw
+        width: 'clamp(280px, 85vw, 364px)', // Responsive width from mobile to desktop
+        maxWidth: '364px', // Max width at 1440px baseline
         height: 'auto', // Auto height based on content
         borderRadius: '14px', // Exact Figma spec
-        background: '#4444444D', // Exact Figma background
+        background: 'rgba(68, 68, 68, 0.5)', // Fallback for Safari - backdrop-filter might not work
         backdropFilter: 'blur(50px)',
         WebkitBackdropFilter: 'blur(50px)',
         border: '2px solid #FFFFFF',
-        padding: 'clamp(18px, 3.13vh, 24px)', // 24px top padding from Figma
+        padding: 'clamp(16px, 2.5vh, 24px)', // Responsive padding
       }}
     >
       {/* Title */}

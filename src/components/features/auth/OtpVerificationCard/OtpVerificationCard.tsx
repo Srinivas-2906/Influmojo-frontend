@@ -83,63 +83,65 @@ export const OtpVerificationCard = ({
     <div
       className={cn('relative w-full text-white', className)}
       style={{
-        width: 'clamp(300px, 26.65vw, 364px)',
-        minHeight: 'clamp(420px, 60vh, 534px)',
+        width: 'clamp(280px, 85vw, 364px)', // Responsive width from mobile to desktop
+        maxWidth: '364px', // Max width at 1440px baseline
+        minHeight: 'clamp(400px, 58vh, 534px)', // Responsive height
         borderRadius: '14px',
         border: '2px solid #FFFFFF',
-        background: '#4444444D',
+        background: 'rgba(68, 68, 68, 0.5)', // Fallback for Safari
         backdropFilter: 'blur(50px)',
         WebkitBackdropFilter: 'blur(50px)',
-        padding: 'clamp(20px, 3vh, 28px)',
+        padding: 'clamp(18px, 2.5vh, 28px)', // Responsive padding
       }}
     >
       <h2
-        className="font-roboto text-center"
+        className="font-roboto text-left"
         style={{
-          fontSize: '24px',
+          fontSize: 'clamp(18px, 2.5vh, 24px)', // Responsive heading
           fontWeight: 700,
           lineHeight: '100%',
-          marginBottom: '16px',
+          marginBottom: 'clamp(12px, 2vh, 16px)',
+          marginTop: 'clamp(12px, 2vh, 16px)',
         }}
       >
-        Verify Your Email ID & Phone Number
+        Verify your phoneNumber
       </h2>
 
       <p
-        className="font-roboto text-center"
+        className="font-roboto text-left"
         style={{
-          fontSize: '15px',
+          fontSize: 'clamp(13px, 2vh, 15px)', // Responsive text
           fontWeight: 500,
           lineHeight: '100%',
-          marginBottom: '12px',
+          marginBottom: 'clamp(10px, 1.5vh, 12px)',
         }}
       >
-        We’ve sent a verification code to:
+        We've sent a verification code to:
       </p>
 
-      <div className="flex items-center justify-between gap-3">
-        <div>
-          <p className="font-roboto text-xs uppercase text-white/70">Email ID</p>
+      <div className="flex items-center justify-between" style={{ gap: 'clamp(8px, 1.2vw, 12px)' }}>
+        <div className="min-w-0 flex-1">
+          <p className="font-roboto uppercase text-white/70" style={{ fontSize: 'clamp(10px, 1.5vh, 12px)' }}>Name</p>
           <p
-            className="font-roboto"
+            className="font-roboto truncate"
             style={{
-              fontSize: '16px',
+              fontSize: 'clamp(14px, 2.2vh, 16px)', // Responsive text
               fontWeight: 600,
               lineHeight: '120%',
             }}
           >
-            {email ?? 'Not provided'}
+            {userName ?? 'Not provided'}
           </p>
         </div>
         {onEditInfo && (
           <button
             type="button"
             onClick={onEditInfo}
-            className="transition-opacity hover:opacity-80"
+            className="transition-opacity hover:opacity-80 flex-shrink-0"
             aria-label="Edit signup info"
             style={{
-              width: '28px',
-              height: '21px',
+              width: 'clamp(24px, 3vw, 28px)', // Responsive icon size
+              height: 'clamp(18px, 2.5vh, 21px)',
             }}
           >
             <img
@@ -151,12 +153,12 @@ export const OtpVerificationCard = ({
         )}
       </div>
 
-      <div className="mt-4">
-        <p className="font-roboto text-xs uppercase text-white/70">Phone Number</p>
+      <div style={{ marginTop: 'clamp(16px, 2.5vh, 16px)' }}>
+        <p className="font-roboto uppercase text-white/70" style={{ fontSize: 'clamp(10px, 1.5vh, 12px)' }}>Phone Number</p>
         <p
           className="font-roboto"
           style={{
-            fontSize: '16px',
+            fontSize: 'clamp(14px, 2.2vh, 16px)', // Responsive text
             fontWeight: 600,
             lineHeight: '120%',
           }}
@@ -168,15 +170,16 @@ export const OtpVerificationCard = ({
       <p
         className="font-roboto mt-6"
         style={{
-          fontSize: '14px',
+          fontSize: 'clamp(13px, 2vh, 14px)', // Responsive text
           fontWeight: 600,
           lineHeight: '100%',
+          marginTop: 'clamp(20px, 3vh, 24px)',
         }}
       >
         Enter OTP
       </p>
 
-      <div className="mt-4 flex justify-between gap-3">
+      <div className="flex justify-between" style={{ marginTop: 'clamp(16px, 2.5vh, 16px)', gap: 'clamp(8px, 1.2vw, 12px)' }}>
         {otp.map((digit, index) => (
           <input
             key={index}
@@ -191,35 +194,37 @@ export const OtpVerificationCard = ({
             maxLength={1}
             className="text-center font-roboto font-semibold text-white outline-none focus:ring-2 focus:ring-white/60 transition-all"
             style={{
-              width: '64px',
-              height: '64px',
+              width: 'clamp(56px, 8vw, 64px)', // Responsive OTP box
+              height: 'clamp(56px, 8vw, 64px)',
               borderRadius: '10px',
               border: '1px solid rgba(255, 255, 255, 0.5)',
               background: 'rgba(255, 255, 255, 0.1)',
-              fontSize: '22px',
+              fontSize: 'clamp(20px, 3vw, 22px)', // Responsive font size
             }}
           />
         ))}
       </div>
 
       <div
-        className="mt-6 flex items-center justify-between rounded-[14px] bg-white px-4 py-3"
+        className="mt-6 flex items-center justify-between rounded-[14px] bg-white"
         style={{
-          minHeight: '50px',
+          minHeight: 'clamp(44px, 6.5vh, 50px)', // Responsive height
+          padding: 'clamp(12px, 2vh, 16px) clamp(12px, 2vw, 16px)',
+          marginTop: 'clamp(20px, 3vh, 24px)',
         }}
       >
         <button
           type="button"
           onClick={() => setIsHuman((prev) => !prev)}
-          className="flex items-center justify-center rounded-md border border-[#20536D]"
+          className="flex items-center justify-center rounded-md border border-[#20536D] flex-shrink-0"
           style={{
-            width: '24px',
-            height: '24px',
+            width: 'clamp(20px, 3vw, 24px)', // Responsive checkbox
+            height: 'clamp(20px, 3vw, 24px)',
             background: isHuman ? '#20536D' : 'transparent',
           }}
         >
           {isHuman && (
-            <svg width="14" height="10" viewBox="0 0 14 10" fill="none">
+            <svg width="14" height="10" viewBox="0 0 14 10" fill="none" style={{ width: 'clamp(12px, 2vw, 14px)', height: 'auto' }}>
               <path d="M1 5L5 9L13 1" stroke="white" strokeWidth="2" />
             </svg>
           )}
@@ -227,18 +232,19 @@ export const OtpVerificationCard = ({
         <span
           className="font-roboto text-[#20536D]"
           style={{
-            fontSize: '14px',
+            fontSize: 'clamp(12px, 1.9vh, 14px)', // Responsive text
             fontWeight: 600,
           }}
         >
-          I’m not a robot
+          I'm not a robot
         </span>
         <img
           src="/assets/media/images/captcha.png"
           alt="Captcha"
+          className="flex-shrink-0"
           style={{
-            width: '24px',
-            height: '24px',
+            width: 'clamp(20px, 3vw, 24px)', // Responsive icon
+            height: 'clamp(20px, 3vw, 24px)',
             objectFit: 'contain',
           }}
         />
@@ -253,10 +259,11 @@ export const OtpVerificationCard = ({
           canVerify ? 'hover:opacity-90' : 'opacity-50 cursor-not-allowed'
         )}
         style={{
-          height: '50px',
+          height: 'clamp(44px, 6.5vh, 50px)', // Responsive height
           background: '#F37135',
-          fontSize: '14px',
+          fontSize: 'clamp(13px, 2vh, 14px)', // Responsive text
           fontWeight: 600,
+          marginTop: 'clamp(20px, 3vh, 24px)',
         }}
       >
         {isLoading ? 'Verifying...' : 'Verify OTP'}
@@ -265,12 +272,13 @@ export const OtpVerificationCard = ({
       <p
         className="font-roboto text-center mt-4"
         style={{
-          fontSize: '12px',
+          fontSize: 'clamp(11px, 1.8vh, 12px)', // Responsive text
           fontWeight: 500,
           lineHeight: '100%',
+          marginTop: 'clamp(16px, 2.5vh, 16px)',
         }}
       >
-        Didn’t receive the code?{' '}
+        Didn't receive the code?{' '}
         <button
           type="button"
           onClick={handleResend}
@@ -279,7 +287,7 @@ export const OtpVerificationCard = ({
             'font-semibold underline-offset-2',
             resendTimer > 0 ? 'opacity-60 cursor-not-allowed' : 'underline'
           )}
-          style={{ fontSize: '12px' }}
+          style={{ fontSize: 'clamp(11px, 1.8vh, 12px)' }}
         >
           {resendTimer > 0 ? `Resend in ${resendTimer}s` : 'Resend now'}
         </button>

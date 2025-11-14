@@ -46,13 +46,13 @@ export const HowItWorksStep3Section = ({ className }: HowItWorksStep3SectionProp
           />
         </div>
         {/* Content Container */}
-        <div className="relative w-full h-full max-w-[1440px] mx-auto px-4 md:px-[40px]">
+        <div className="relative w-full h-full mx-auto px-4 md:px-[60px] 2xl:px-[80px]" style={{ maxWidth: 'min(1440px, 95vw)' }}>
           {/* How it Works Chip */}
           <button
             className="absolute font-roboto font-semibold text-white transition-all hover:opacity-90"
             style={{
               top: 'clamp(36px, 5.73vh, 44px)', // 44/768 = 5.73vh
-              left: '40px', // Aligned with container padding (40px) - matches Step 1 & 2
+              left: 'clamp(16px, 4vw, 60px)', // Responsive padding alignment
               height: 'clamp(34px, 5.08vh, 39px)', // 39/768 = 5.08vh
               background: '#F37135',
               borderRadius: '100px',

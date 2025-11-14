@@ -96,15 +96,21 @@ export const InfluMojoAdvantageSection = ({
 }: InfluMojoAdvantageSectionProps) => {
   const steps = useMemo(() => {
     const src = stepsProp && stepsProp.length > 0 ? stepsProp : DEFAULT_STEPS;
-    return [
-      {
-        ...src[0],
-        title: 'Instant Collaborations',
-        description:
-          'Discover → Add to Cart → Pay → Done.\n\nLaunch verified influencer campaigns in minutes.',
-      },
-      ...src.slice(1),
-    ];
+    // If using DEFAULT_STEPS (Brand section), override first step title
+    // Otherwise use the title from props (for Influencer section)
+    if (!stepsProp || stepsProp.length === 0) {
+      return [
+        {
+          ...src[0],
+          title: 'Instant Collaborations',
+          description:
+            'Discover → Add to Cart → Pay → Done.\n\nLaunch verified influencer campaigns in minutes.',
+        },
+        ...src.slice(1),
+      ];
+    }
+    // For custom steps (like Influencer section), use them as-is
+    return src;
   }, [stepsProp]);
 
   const stepCount = steps.length;
@@ -266,7 +272,7 @@ export const InfluMojoAdvantageSection = ({
   return (
     <section
       ref={containerRef}
-      className={cn('relative w-full bg-[#F8F4E8]', className)}
+      className={cn('relative w-full bg-[#F8F4E8] overflow-visible', className)}
     >
       <div className="relative w-full px-4 md:px-[60px] 2xl:px-[80px] py-10" style={{ paddingTop: 'clamp(40px, 5.5vh, 80px)', paddingBottom: 'clamp(32px, 4vh, 60px)' }}>
         <div className="relative mx-auto flex w-full flex-col py-6" style={{ maxWidth: 'min(1600px, 95vw)' }}>
@@ -463,8 +469,16 @@ export const InfluMojoAdvantageSection = ({
 
           {/* Timeline - GSAP controlled with SNAP */}
           <div className="relative mb-5" style={{ height: 'clamp(56px, 9.2vh, 68px)', overflow: 'visible' }}>
-            {/* Horizontal line - Fixed */}
-            <div className="pointer-events-none absolute left-0 right-0 top-1/2 -translate-y-1/2" style={{ height: '2px', backgroundColor: '#20536D' }} />
+            {/* Horizontal line - Fixed, extends to page edges - positioned relative to section */}
+            <div 
+              className="pointer-events-none absolute top-1/2 -translate-y-1/2" 
+              style={{ 
+                height: '2px', 
+                backgroundColor: '#20536D',
+                left: 'clamp(-32px, -8.34vw, -120px)', // Negative left to extend to left page edge, accounting for inner + section padding
+                right: 'clamp(-32px, -8.34vw, -160px)', // Negative right to extend to right page edge, accounting for inner + section padding
+              }} 
+            />
 
             {/* Icons container - GSAP moves this with SNAP */}
             <div

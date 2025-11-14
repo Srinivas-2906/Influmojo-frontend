@@ -15,6 +15,26 @@
   body {
     @apply bg-backgroundLight text-textDark;
     font-feature-settings: 'rlig' 1, 'calt' 1;
+    /* Safari fixes */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    /* Prevent horizontal scroll */
+    overflow-x: hidden;
+    /* Prevent iOS Safari address bar issues */
+    -webkit-overflow-scrolling: touch;
+    /* Ensure proper rendering in Safari */
+    position: relative;
+  }
+
+  html {
+    /* Safari fixes */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    /* Prevent horizontal scroll */
+    overflow-x: hidden;
+    height: 100%;
+    /* Prevent iOS Safari address bar issues */
+    -webkit-overflow-scrolling: touch;
   }
 }
 
