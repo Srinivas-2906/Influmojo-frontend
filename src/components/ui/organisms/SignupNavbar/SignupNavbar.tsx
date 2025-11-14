@@ -1,16 +1,17 @@
 "use client";
 import React, { useState } from "react";
+import Link from "next/link";
 import { SignupNavbarProps } from "./SignupNavbar.types";
 
 export const SignupNavbar = ({ onClose, onLoginClick, className = "" }: SignupNavbarProps) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const navItems = [
-    { label: "Home", href: "/" },
-    { label: "Influencer", href: "/influencer", isActive: true },
-    { label: "Brand", href: "/brand", isActive: true },
-    { label: "About Us", href: "/about" },
-    { label: "Support", href: "/support", hasDropdown: true },
+    { label: "Home", href: "/", isClickable: true },
+    { label: "Influencer", href: "/signup-influencer", isActive: true, isClickable: true },
+    { label: "Brand", href: "/brand", isActive: true, isClickable: false },
+    { label: "About Us", href: "/about", isClickable: false },
+    { label: "Support", href: "/support", hasDropdown: true, isClickable: false },
   ];
 
   return (
@@ -107,45 +108,79 @@ export const SignupNavbar = ({ onClose, onLoginClick, className = "" }: SignupNa
                   const active =
                     "bg-[linear-gradient(98.37deg,#E23F14_24.73%,#F37135_100%)] rounded-[109.94px] text-white";
                   const normal = "text-white/90 hover:text-white";
-                  return (
-                    <a
-                      key={item.label}
-                      href={item.href}
-                      className={`${base} ${item.isActive ? active : normal}`}
-                      style={{
-                        height: item.isActive ? 'clamp(20px, 2.99vh, 23px)' : 'auto', // 23px for active items from Figma
-                        fontSize: 'clamp(13px, 2.08vh, 16px)', // 16px from Figma
-                        fontWeight: 700, // Bold from Figma
-                        lineHeight: '100%',
-                        letterSpacing: '0%',
-                        padding: item.isActive ? 'clamp(2px, 0.27vh, 2px) clamp(10px, 0.83vw, 12px)' : 'clamp(3px, 0.54vh, 4px) clamp(6px, 0.56vw, 8px)', // Active: exact Figma padding (2px 12px)
-                        gap: item.isActive ? 'clamp(9px, 1.49vh, 10.99px)' : 'clamp(6px, 1.08vh, 8px)', // Exact Figma gap for active
-                        minWidth: 'auto', // Hugs text
-                      }}
-                    >
-                      {item.label}
-                      {item.hasDropdown && (
-                        <svg
-                          className="ml-1"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          aria-hidden="true"
-                          style={{
-                            width: 'clamp(10px, 1.56vh, 12px)',
-                            height: 'clamp(10px, 1.56vh, 12px)',
-                          }}
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={2}
-                            d="M19 9l-7 7-7-7"
-                          />
-                        </svg>
-                      )}
-                    </a>
-                  );
+                  const commonStyle = {
+                    height: item.isActive ? 'clamp(20px, 2.99vh, 23px)' : 'auto', // 23px for active items from Figma
+                    fontSize: 'clamp(13px, 2.08vh, 16px)', // 16px from Figma
+                    fontWeight: 700, // Bold from Figma
+                    lineHeight: '100%',
+                    letterSpacing: '0%',
+                    padding: item.isActive ? 'clamp(2px, 0.27vh, 2px) clamp(10px, 0.83vw, 12px)' : 'clamp(3px, 0.54vh, 4px) clamp(6px, 0.56vw, 8px)', // Active: exact Figma padding (2px 12px)
+                    gap: item.isActive ? 'clamp(9px, 1.49vh, 10.99px)' : 'clamp(6px, 1.08vh, 8px)', // Exact Figma gap for active
+                    minWidth: 'auto', // Hugs text
+                  };
+
+                  if (item.isClickable) {
+                    return (
+                      <Link
+                        key={item.label}
+                        href={item.href}
+                        className={`${base} ${item.isActive ? active : normal}`}
+                        style={commonStyle}
+                      >
+                        {item.label}
+                        {item.hasDropdown && (
+                          <svg
+                            className="ml-1"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            aria-hidden="true"
+                            style={{
+                              width: 'clamp(10px, 1.56vh, 12px)',
+                              height: 'clamp(10px, 1.56vh, 12px)',
+                            }}
+                          >
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth={2}
+                              d="M19 9l-7 7-7-7"
+                            />
+                          </svg>
+                        )}
+                      </Link>
+                    );
+                  } else {
+                    return (
+                      <span
+                        key={item.label}
+                        className={`${base} ${item.isActive ? active : normal} cursor-default`}
+                        style={commonStyle}
+                      >
+                        {item.label}
+                        {item.hasDropdown && (
+                          <svg
+                            className="ml-1"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            aria-hidden="true"
+                            style={{
+                              width: 'clamp(10px, 1.56vh, 12px)',
+                              height: 'clamp(10px, 1.56vh, 12px)',
+                            }}
+                          >
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth={2}
+                              d="M19 9l-7 7-7-7"
+                            />
+                          </svg>
+                        )}
+                      </span>
+                    );
+                  }
                 })}
               </nav>
 
@@ -242,16 +277,28 @@ export const SignupNavbar = ({ onClose, onLoginClick, className = "" }: SignupNa
                 const active =
                   "bg-[linear-gradient(98.76deg,#E23F14_24.73%,#F37135_100%)] rounded-[110px] text-white";
                 const normal = "text-white hover:text-secondary";
-                return (
-                  <a
-                    key={item.label}
-                    href={item.href}
-                    className={`block rounded-lg px-3 py-2 font-poppins font-semibold ${item.isActive ? active : normal}`}
-                    onClick={() => setIsMenuOpen(false)}
-                  >
-                    {item.label}
-                  </a>
-                );
+                
+                if (item.isClickable) {
+                  return (
+                    <Link
+                      key={item.label}
+                      href={item.href}
+                      className={`block rounded-lg px-3 py-2 font-poppins font-semibold ${item.isActive ? active : normal}`}
+                      onClick={() => setIsMenuOpen(false)}
+                    >
+                      {item.label}
+                    </Link>
+                  );
+                } else {
+                  return (
+                    <span
+                      key={item.label}
+                      className={`block rounded-lg px-3 py-2 font-poppins font-semibold ${item.isActive ? active : normal} cursor-default`}
+                    >
+                      {item.label}
+                    </span>
+                  );
+                }
               })}
               <div className="pt-3 space-y-2">
                 <img src="/assets/icons/gplay.png" alt="Google Play" style={{ height: 'clamp(24px, 3.92vh, 29px)', width: 'auto' }} className="object-contain" />
