@@ -18,7 +18,7 @@ export const HeroText = ({
         className,
       )}
       style={{
-        maxWidth: 'min(920px, 100vw)',
+        maxWidth: 'min(1200px, 95vw)',
         paddingInline: 'clamp(16px, 4vw, 24px)',
       }}
       initial={{ opacity: 0, y: 40 }}

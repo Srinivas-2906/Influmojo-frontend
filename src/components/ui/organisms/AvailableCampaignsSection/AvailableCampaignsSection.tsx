@@ -104,13 +104,13 @@ export const AvailableCampaignsSection = ({
 
   return (
     <section
-      className={cn('w-full px-4 md:px-[60px] bg-white', className)}
+      className={cn('w-full px-4 md:px-[60px] 2xl:px-[80px] bg-white', className)}
       style={{
         paddingTop: 'clamp(30px, 4.06vh, 40px)',
         paddingBottom: 'clamp(30px, 4.06vh, 40px)',
       }}
     >
-      <div className="max-w-[1440px] mx-auto">
+      <div className="mx-auto" style={{ maxWidth: 'min(1920px, 100vw)' }}>
         {/* Available Campaigns Button */}
         <button
           className="font-Roboto font-semibold text-white transition-all duration-200 hover:opacity-90"

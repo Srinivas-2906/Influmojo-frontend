@@ -26,8 +26,8 @@ export const PillButton = ({
         className
       )}
       style={{
-        fontSize: '14px',
-        lineHeight: '21px',
+        fontSize: 'clamp(12px, 1.9vw, 14px)',
+        lineHeight: 'clamp(18px, 2.84vh, 21px)',
       }}
       {...props}
     >

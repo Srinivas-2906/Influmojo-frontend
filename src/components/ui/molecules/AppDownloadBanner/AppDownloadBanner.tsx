@@ -14,7 +14,8 @@ export const AppDownloadBanner: React.FC<AppDownloadBannerProps> = ({
   return (
     <div className={cn('flex w-full justify-center', className)}>
       <div
-        className={cn('relative w-full max-w-[1536px] px-4 md:px-[40px]', containerClassName)}
+        className={cn('relative w-full px-4 md:px-[40px] 2xl:px-[60px]', containerClassName)}
+        style={{ maxWidth: 'min(1920px, 100vw)' }}
       >
         <div
           className={cn('font-roboto-serif font-semibold text-white text-center', bannerClassName)}

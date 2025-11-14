@@ -71,7 +71,7 @@ export const CTASection = ({
         />
       </div>
 
-      <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-col items-center px-2">
+      <div className="relative z-10 mx-auto flex w-full flex-col items-center px-2" style={{ maxWidth: 'min(1920px, 100vw)' }}>
         <motion.h2
           className="font-roboto-serif font-medium text-center text-white whitespace-normal sm:whitespace-nowrap"
           style={{
@@ -89,8 +89,9 @@ export const CTASection = ({
         </motion.h2>
 
         <motion.div
-          className="relative mt-6 flex w-full max-w-[976px] flex-wrap items-center justify-center gap-4 px-[8px] md:flex-nowrap md:gap-16"
+          className="relative mt-6 flex w-full flex-wrap items-center justify-center gap-4 px-[8px] md:flex-nowrap md:gap-16"
           style={{
+            maxWidth: 'min(1200px, 90vw)',
             marginTop: 'clamp(40px, 6.2vh, 64px)',
           }}
           initial={{ opacity: 0, y: -80 }}

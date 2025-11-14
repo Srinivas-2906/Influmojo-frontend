@@ -76,7 +76,7 @@ export const SearchBar = ({
           autoComplete="off"
           className="w-full h-full bg-transparent outline-none border-none font-poppins"
           style={{
-            fontSize: '14px',
+            fontSize: 'clamp(12px, 1.9vw, 14px)',
             lineHeight: '100%',
             fontWeight: 500,
             color: 'rgba(255, 255, 255, 0.8)',

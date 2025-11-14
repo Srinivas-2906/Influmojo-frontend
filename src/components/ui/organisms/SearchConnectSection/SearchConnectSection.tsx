@@ -59,15 +59,16 @@ export const SearchConnectSection = ({
 
   return (
     <section
-      className={`relative w-full px-4 md:px-[60px] ${className}`}
+      className={`relative w-full px-4 md:px-[60px] 2xl:px-[80px] ${className}`}
       style={{
         paddingTop: 'clamp(30px, 4.06vh, 40px)',
         paddingBottom: 'clamp(30px, 4.06vh, 40px)',
       }}
     >
       <div
-        className="max-w-[1440px] mx-auto"
+        className="mx-auto"
         style={{
+          maxWidth: 'min(1920px, 100vw)',
           minHeight: 'clamp(350px, 62.25vh, 460px)', // 460/739 = 62.25vh
         }}
       >

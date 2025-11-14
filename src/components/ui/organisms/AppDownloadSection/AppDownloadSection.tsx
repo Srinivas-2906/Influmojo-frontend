@@ -34,8 +34,9 @@ export const AppDownloadSection = ({
             />
 
             <div
-              className="relative z-10 mx-auto w-full max-w-[1440px] px-4 md:px-[60px]"
+              className="relative z-10 mx-auto w-full px-4 md:px-[60px] 2xl:px-[80px]"
               style={{
+                maxWidth: 'min(1920px, 100vw)',
                 paddingTop: 'clamp(16px,3vh,24px)',
                 paddingBottom: 'clamp(4px,1vh,12px)',
               }}

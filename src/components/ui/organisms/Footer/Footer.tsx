@@ -59,8 +59,8 @@ export const Footer = ({ className }: FooterProps) => {
           borderTopRightRadius: 'clamp(30px, 3.06vw, 44px)',
         }}
       />
-      {/* Content Container with 74px padding on sides, max content width 1440px */}
-      <div className="relative z-10 max-w-[1440px] mx-auto w-full px-4 md:px-[74px]">
+      {/* Content Container with 60px padding on sides, max content width 1440px */}
+      <div className="relative z-10 mx-auto w-full px-4 md:px-[60px] 2xl:px-[80px]" style={{ maxWidth: 'min(1920px, 100vw)' }}>
         {/* Main Logo - Footer Version */}
         <div
           style={{
@@ -318,7 +318,7 @@ export const Footer = ({ className }: FooterProps) => {
                     lineHeight: '1.1',
                     color: '#20536D',
                     fontWeight: 400,
-                    maxWidth: '180px',
+                    maxWidth: 'clamp(160px, 12.5vw, 180px)',
                   }}
                 >
                   Flat No. B-303, Sy No 18, Aditya Athena, OU Colony, Golconda, Hyderabad-500008, Telangana.
@@ -367,7 +367,7 @@ export const Footer = ({ className }: FooterProps) => {
           <div style={{ 
             flex: '1 1 auto',
             minWidth: 'clamp(260px, 32vw, 460px)', // Reduced
-            maxWidth: '460px',
+            maxWidth: 'clamp(300px, 31.94vw, 460px)',
           }}>
             <h3
               className="font-roboto font-semibold underline"

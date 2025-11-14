@@ -106,13 +106,13 @@ export const FeaturedInfluencersSection = ({
 
   return (
     <section 
-      className={cn('w-full px-4 md:px-[60px]', className)}
+      className={cn('w-full px-4 md:px-[60px] 2xl:px-[80px]', className)}
       style={{
         paddingTop: 'clamp(20px, 4.06vh, 30px)',
         paddingBottom: 'clamp(40px, 8.66vh, 64px)',
       }}
     >
-      <div className="max-w-[1440px] mx-auto">
+      <div className="mx-auto" style={{ maxWidth: 'min(1920px, 100vw)' }}>
         {/* Featured Influencers Button - Same style as Platform wise Influencers */}
         <button
           className="font-roboto font-semibold text-white transition-all duration-200 hover:opacity-90"

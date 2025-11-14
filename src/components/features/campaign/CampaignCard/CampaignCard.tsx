@@ -38,15 +38,15 @@ export const CampaignCard = ({
       style={{
         borderRadius: '24px',
         width: 'calc((100% - 48px) / 3)', // 3 cards with gaps
-        minHeight: '420px',
+        minHeight: 'clamp(380px, 56.83vh, 420px)', // 420/739 = 56.83vh
       }}
     >
       {/* SVG Background Decoration - Bottom Right */}
       <svg
         className="absolute bottom-0 right-0 pointer-events-none"
         style={{
-          width: '180px',
-          height: '180px',
+          width: 'clamp(120px, 12.5vw, 180px)',
+          height: 'clamp(120px, 24.36vh, 180px)',
         }}
         viewBox="0 0 207 203"
         xmlns="http://www.w3.org/2000/svg"
@@ -136,8 +136,8 @@ export const CampaignCard = ({
               src="/assets/icons/like-camp.svg"
               alt="Like"
               style={{
-                width: '18px',
-                height: '17px',
+                width: 'clamp(16px, 2.43vh, 18px)',
+                height: 'clamp(15px, 2.3vh, 17px)',
                 display: 'block',
                 margin: '0 auto',
               }}
@@ -193,7 +193,7 @@ export const CampaignCard = ({
         {/* Metrics: Budget, Duration, Applied */}
         <div className="flex items-center justify-center mb-8">
           {/* Budget */}
-          <div className="flex-1 flex flex-col items-center py-4" style={{ borderRight: '1px solid #20536D33', height: '60px', justifyContent: 'center' }}>
+          <div className="flex-1 flex flex-col items-center py-4" style={{ borderRight: '1px solid #20536D33', height: 'clamp(50px, 8.12vh, 60px)', justifyContent: 'center' }}>
             <div className="flex items-center mb-2" style={{ gap: '4px' }}>
               <img
                 src="/assets/icons/budget-camp-ic.png"
@@ -227,7 +227,7 @@ export const CampaignCard = ({
           </div>
 
           {/* Duration */}
-          <div className="flex-1 flex flex-col items-center py-4" style={{ borderRight: '1px solid #20536D33', height: '60px', justifyContent: 'center' }}>
+          <div className="flex-1 flex flex-col items-center py-4" style={{ borderRight: '1px solid #20536D33', height: 'clamp(50px, 8.12vh, 60px)', justifyContent: 'center' }}>
             <div className="flex items-center mb-2" style={{ gap: '4px' }}>
               <img
                 src="/assets/icons/duration-camp-ic.png"
@@ -261,7 +261,7 @@ export const CampaignCard = ({
           </div>
 
           {/* Applied */}
-          <div className="flex-1 flex flex-col items-center py-4" style={{ height: '60px', justifyContent: 'center' }}>
+          <div className="flex-1 flex flex-col items-center py-4" style={{ height: 'clamp(50px, 8.12vh, 60px)', justifyContent: 'center' }}>
             <div className="flex items-center mb-2" style={{ gap: '4px' }}>
               <img
                 src="/assets/icons/applied-camp-ic.png"

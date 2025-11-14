@@ -229,7 +229,7 @@ export const InfluMojoAdvantageSection = ({
     }, containerRef);
 
     return () => ctx.revert();
-  }, [layoutReady, stepCount, iconSpacing, slideHeight]);
+  }, [layoutReady, stepCount, slideHeight]);
 
   const handleIconClick = useCallback(
     (index: number) => {
@@ -268,8 +268,8 @@ export const InfluMojoAdvantageSection = ({
       ref={containerRef}
       className={cn('relative w-full bg-[#F8F4E8]', className)}
     >
-      <div className="relative w-full px-4 md:px-[60px] py-10" style={{ paddingTop: 'clamp(60px, 8vh, 80px)' }}>
-        <div className="relative mx-auto flex w-full max-w-[1200px] flex-col py-6">
+      <div className="relative w-full px-4 md:px-[60px] 2xl:px-[80px] py-10" style={{ paddingTop: 'clamp(40px, 5.5vh, 80px)', paddingBottom: 'clamp(32px, 4vh, 60px)' }}>
+        <div className="relative mx-auto flex w-full flex-col py-6" style={{ maxWidth: 'min(1600px, 95vw)' }}>
           {/* Header */}
           <div>
             <button
@@ -277,13 +277,13 @@ export const InfluMojoAdvantageSection = ({
               className="font-roboto font-semibold text-white transition-all duration-200 hover:opacity-90"
               style={{
                 width: 'auto',
-                height: 'clamp(34px, 5.28vh, 39px)',
+                height: 'clamp(28px, 4vh, 39px)',
                 background: '#F37135',
                 borderRadius: '100px',
-                padding: 'clamp(8px, 1.35vh, 10px) clamp(12px, 1.3vw, 16px)',
-                fontSize: 'clamp(12px, 2.17vh, 16px)',
+                padding: 'clamp(6px, 1vh, 10px) clamp(10px, 1.1vw, 16px)',
+                fontSize: 'clamp(11px, 1.8vh, 16px)',
                 lineHeight: '120%',
-                marginBottom: 'clamp(12px, 2.44vh, 18px)',
+                marginBottom: 'clamp(10px, 1.8vh, 18px)',
               }}
             >
               {identityLabel}
@@ -293,11 +293,11 @@ export const InfluMojoAdvantageSection = ({
             <h2
               className="font-roboto-serif text-tertiary"
               style={{
-                fontSize: 'clamp(24px, 4.4vh, 34px)',
+                fontSize: 'clamp(20px, 3.5vh, 34px)',
                 lineHeight: '110%',
                 letterSpacing: '-0.5px',
                 color: '#20536D',
-                marginBottom: 'clamp(12px, 2.44vh, 18px)',
+                marginBottom: 'clamp(10px, 1.8vh, 18px)',
                 fontWeight: 700,
               }}
             >
@@ -305,11 +305,11 @@ export const InfluMojoAdvantageSection = ({
             </h2>
 
             {/* Centered subheading */}
-            <div className="mb-5 text-center">
+            <div className="mb-5 text-center" style={{ marginBottom: 'clamp(20px, 3vh, 32px)' }}>
               <h3
                 className="font-roboto-serif text-tertiary"
                 style={{
-                  fontSize: 'clamp(24px, 4.4vh, 34px)',
+                  fontSize: 'clamp(18px, 3.2vh, 34px)',
                   lineHeight: '110%',
                   letterSpacing: '-0.5px',
                   color: '#20536D',
@@ -328,8 +328,8 @@ export const InfluMojoAdvantageSection = ({
             className="absolute z-0"
             style={{
               left: INTERSECTION_LEFT_CSS,
-              top: '160px',
-              bottom: '125px',
+              top: 'clamp(140px, 21.65vh, 160px)',
+              bottom: 'clamp(105px, 16.91vh, 125px)',
               width: '2px',
               backgroundColor: '#20536D',
             }}
@@ -339,9 +339,9 @@ export const InfluMojoAdvantageSection = ({
             className="absolute z-0 rounded-full"
             style={{
               left: `calc(${INTERSECTION_LEFT_CSS} - 6px)`,
-              top: '154px',
-              width: '12px',
-              height: '12px',
+              top: 'clamp(135px, 20.84vh, 154px)',
+              width: 'clamp(10px, 1.62vh, 12px)',
+              height: 'clamp(10px, 1.62vh, 12px)',
               backgroundColor: '#20536D',
             }}
           />
@@ -350,9 +350,9 @@ export const InfluMojoAdvantageSection = ({
             className="absolute z-0 rounded-full"
             style={{
               left: `calc(${INTERSECTION_LEFT_CSS} - 6px)`,
-              bottom: '119px',
-              width: '12px',
-              height: '12px',
+              bottom: 'clamp(100px, 16.1vh, 119px)',
+              width: 'clamp(10px, 1.62vh, 12px)',
+              height: 'clamp(10px, 1.62vh, 12px)',
               backgroundColor: '#20536D',
             }}
           />
@@ -374,13 +374,16 @@ export const InfluMojoAdvantageSection = ({
                 >
                   {/* Left: Text Content */}
                   <div
-                    className="flex w-full max-w-[420px] flex-col items-start justify-center gap-1.5 pr-3 text-left"
-                    style={{ marginLeft: TEXT_MARGIN_LEFT_CSS }}
+                    className="flex w-full flex-col items-start justify-center gap-1.5 pr-3 text-left"
+                    style={{
+                      marginLeft: TEXT_MARGIN_LEFT_CSS,
+                      maxWidth: 'clamp(280px, 29vw, 600px)',
+                    }}
                   >
                     <h4
                       className="text-secondary font-roboto font-medium"
                       style={{
-                        fontSize: '30px',
+                        fontSize: 'clamp(18px, 4.06vh, 30px)',
                         lineHeight: '150%',
                       }}
                     >
@@ -389,7 +392,7 @@ export const InfluMojoAdvantageSection = ({
                     <div
                       className="font-roboto text-tertiary"
                       style={{
-                        fontSize: '20px',
+                        fontSize: 'clamp(14px, 2.71vh, 20px)',
                         lineHeight: '150%',
                       }}
                     >
@@ -404,10 +407,10 @@ export const InfluMojoAdvantageSection = ({
                     <div
                       className="relative overflow-hidden rounded-xl border border-white/70 shadow-md"
                       style={{
-                        width: 'min(300px, 32vw)',
-                        height: 'min(200px, 22vw)',
+                        width: 'clamp(240px, 32vw, 600px)',
+                        height: 'clamp(160px, 22vw, 400px)',
                         backgroundColor: step.media?.accentColor ?? '#B8B8B8',
-                        marginLeft: '32px',
+                        marginLeft: 'clamp(16px, 2.22vw, 48px)',
                       }}
                     >
                       {step.media?.type === 'image' && step.media.src && (
@@ -459,7 +462,7 @@ export const InfluMojoAdvantageSection = ({
           </div>
 
           {/* Timeline - GSAP controlled with SNAP */}
-          <div className="relative mb-5" style={{ height: '68px', overflow: 'visible' }}>
+          <div className="relative mb-5" style={{ height: 'clamp(56px, 9.2vh, 68px)', overflow: 'visible' }}>
             {/* Horizontal line - Fixed */}
             <div className="pointer-events-none absolute left-0 right-0 top-1/2 -translate-y-1/2" style={{ height: '2px', backgroundColor: '#20536D' }} />
 

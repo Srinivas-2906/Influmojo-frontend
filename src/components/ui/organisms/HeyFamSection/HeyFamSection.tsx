@@ -122,13 +122,13 @@ export const HeyFamSection = ({ className }: HeyFamSectionProps) => {
 
   return (
     <section 
-      className={cn('w-full px-4 md:px-[60px]', className)}
+      className={cn('w-full px-4 md:px-[60px] 2xl:px-[80px]', className)}
       style={{
         paddingTop: 'clamp(30px, 4.06vh, 40px)',      // Reduced top spacing
         paddingBottom: 'clamp(30px, 4.06vh, 40px)',   // Bottom spacing
       }}
     >
-      <div className="max-w-[1440px] mx-auto">
+      <div className="mx-auto" style={{ maxWidth: 'min(1920px, 100vw)' }}>
         {/* Influencers by Platform Button */}
         <button
           className="font-roboto font-semibold text-white transition-all duration-200 hover:opacity-90"

@@ -27,7 +27,7 @@ export const SignupNavbar = ({ onClose, onLoginClick, className = "" }: SignupNa
       }}
     >
       {/* Outer pill bar (responsive width + cap) */}
-      <div className="max-w-[1440px] mx-auto px-4 md:px-[60px]">
+      <div className="mx-auto px-4 md:px-[60px] 2xl:px-[80px]" style={{ maxWidth: 'min(1920px, 100vw)' }}>
         <div
           className="
             mx-auto rounded-[100px]
@@ -70,8 +70,8 @@ export const SignupNavbar = ({ onClose, onLoginClick, className = "" }: SignupNa
               style={{
                 height: 'clamp(48px, 7.5vh, 56px)', // Increased height
                 minWidth: 'auto', // Auto width
-                padding: '6px 18px', // Slightly increased padding
-                gap: '10px', // Slightly increased gap
+                padding: 'clamp(4px, 0.81vh, 6px) clamp(14px, 1.25vw, 18px)', // Slightly increased padding
+                gap: 'clamp(8px, 1.35vh, 10px)', // Slightly increased gap
               }}
             >
               <img
@@ -118,8 +118,8 @@ export const SignupNavbar = ({ onClose, onLoginClick, className = "" }: SignupNa
                         fontWeight: 700, // Bold from Figma
                         lineHeight: '100%',
                         letterSpacing: '0%',
-                        padding: item.isActive ? '2px 12px' : '4px 8px', // Active: exact Figma padding (2px 12px)
-                        gap: item.isActive ? '10.99px' : '8px', // Exact Figma gap for active
+                        padding: item.isActive ? 'clamp(2px, 0.27vh, 2px) clamp(10px, 0.83vw, 12px)' : 'clamp(3px, 0.54vh, 4px) clamp(6px, 0.56vw, 8px)', // Active: exact Figma padding (2px 12px)
+                        gap: item.isActive ? 'clamp(9px, 1.49vh, 10.99px)' : 'clamp(6px, 1.08vh, 8px)', // Exact Figma gap for active
                         minWidth: 'auto', // Hugs text
                       }}
                     >
@@ -196,7 +196,7 @@ export const SignupNavbar = ({ onClose, onLoginClick, className = "" }: SignupNa
                 style={{
                   height: 'clamp(48px, 7.5vh, 56px)', // Increased height - same as logo
                   minWidth: 'auto', // Auto width - hugs content
-                  padding: '6px 24px', // Increased padding
+                  padding: 'clamp(4px, 0.81vh, 6px) clamp(20px, 1.67vw, 24px)', // Increased padding
                   fontSize: 'clamp(16px, 2.6vh, 20px)', // Increased font size
                 }}
               >
@@ -235,7 +235,7 @@ export const SignupNavbar = ({ onClose, onLoginClick, className = "" }: SignupNa
 
       {/* Mobile dropdown */}
       {isMenuOpen && (
-        <div className="lg:hidden px-4 md:px-[74px] mt-2">
+        <div className="lg:hidden px-4 md:px-[60px] mt-2">
           <div className="rounded-2xl border border-white/30 bg-white/10 backdrop-blur-[10px] shadow-[0_8px_32px_rgba(0,0,0,0.1)]">
             <nav className="space-y-2 p-4">
               {navItems.map((item) => {
@@ -254,8 +254,8 @@ export const SignupNavbar = ({ onClose, onLoginClick, className = "" }: SignupNa
                 );
               })}
               <div className="pt-3 space-y-2">
-                <img src="/assets/icons/gplay.png" alt="Google Play" className="h-[29px] w-auto object-contain" />
-                <img src="/assets/icons/appstore.png" alt="App Store" className="h-[29px] w-auto object-contain" />
+                <img src="/assets/icons/gplay.png" alt="Google Play" style={{ height: 'clamp(24px, 3.92vh, 29px)', width: 'auto' }} className="object-contain" />
+                <img src="/assets/icons/appstore.png" alt="App Store" style={{ height: 'clamp(24px, 3.92vh, 29px)', width: 'auto' }} className="object-contain" />
               </div>
             </nav>
           </div>

@@ -48,7 +48,7 @@ export const TestimonialsSection = ({ onViewAll, className }: TestimonialsSectio
   return (
     <section
       className={cn(
-        'relative w-full px-4 md:px-[60px]',
+        'relative w-full px-4 md:px-[60px] 2xl:px-[80px]',
         className
       )}
       style={{
@@ -56,7 +56,7 @@ export const TestimonialsSection = ({ onViewAll, className }: TestimonialsSectio
         paddingBottom: 'clamp(30px, 4.06vh, 40px)',
       }}
     >
-      <div className="max-w-[1440px] mx-auto relative">
+      <div className="mx-auto relative" style={{ maxWidth: 'min(1920px, 100vw)' }}>
         {/* Large Background Logo - mojo-2 */}
         <div
           className="absolute pointer-events-none"

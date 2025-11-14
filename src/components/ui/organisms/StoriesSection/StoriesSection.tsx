@@ -53,7 +53,7 @@ export const StoriesSection = ({ onViewAll, className }: StoriesSectionProps) =>
   return (
     <section
       className={cn(
-        'relative w-full px-4 md:px-[60px]',
+        'relative w-full px-4 md:px-[60px] 2xl:px-[80px]',
         className
       )}
       style={{
@@ -61,7 +61,7 @@ export const StoriesSection = ({ onViewAll, className }: StoriesSectionProps) =>
         paddingBottom: 'clamp(30px, 4.06vh, 40px)',
       }}
     >
-      <div className="max-w-[1440px] mx-auto">
+      <div className="mx-auto" style={{ maxWidth: 'min(1920px, 100vw)' }}>
         {/* Badge */}
         <button
           className="font-poppins font-semibold text-white transition-all duration-200 hover:opacity-90"
@@ -216,14 +216,15 @@ export const StoriesSection = ({ onViewAll, className }: StoriesSectionProps) =>
               className="flex-1 bg-[#F8F4E8] rounded-2xl overflow-hidden relative"
               style={{
                 borderRadius: '12px',
+                minWidth: 0, // Prevents flex items from overflowing
               }}
             >
               {/* SVG Background Decoration - Bottom Right */}
               <svg
                 className="absolute bottom-0 right-0 pointer-events-none"
                 style={{
-                  width: '120px',
-                  height: '120px',
+                  width: 'clamp(100px, 16.24vh, 120px)',
+                  height: 'clamp(100px, 16.24vh, 120px)',
                 }}
                 viewBox="0 0 207 203"
                 xmlns="http://www.w3.org/2000/svg"
@@ -237,12 +238,12 @@ export const StoriesSection = ({ onViewAll, className }: StoriesSectionProps) =>
               <div className="flex flex-col lg:flex-row relative z-10" style={{ padding: 'clamp(8px, 1.5vh, 16px)' }}>
                 {/* Left Side - Video */}
                 <div
-                  className="relative overflow-visible flex-shrink-0"
+                  className="relative overflow-hidden flex-shrink-0"
                   style={{
                     width: '100%',
                     height: 'clamp(340px, 34vh, 480px)',
-                    minWidth: 'clamp(130px, 16vw, 190px)',
-                    maxWidth: '190px',
+                    minWidth: 'clamp(130px, 13.89vw, 200px)',
+                    maxWidth: 'clamp(130px, 13.89vw, 200px)',
                   }}
                 >
                   {/* Glass border effect */}
@@ -302,10 +303,16 @@ export const StoriesSection = ({ onViewAll, className }: StoriesSectionProps) =>
 
                   {/* Profile Info */}
                   <div
-                    className="absolute left-3 right-3 z-10 flex flex-col"
-                    style={{ bottom: 'clamp(16px, 2.8vh, 24px)', gap: 'clamp(4px, 0.8vh, 6px)' }}
+                    className="absolute z-10 flex flex-col"
+                    style={{ 
+                      bottom: 'clamp(16px, 2.8vh, 24px)', 
+                      left: 'clamp(12px, 1.25vw, 16px)',
+                      right: 'clamp(12px, 1.25vw, 16px)',
+                      gap: 'clamp(4px, 0.8vh, 6px)',
+                      width: 'calc(100% - clamp(24px, 2.5vw, 32px))',
+                    }}
                   >
-                    <div className="flex items-center" style={{ gap: 'clamp(8px, 1.4vh, 12px)' }}>
+                    <div className="flex items-center w-full min-w-0" style={{ gap: 'clamp(6px, 0.8vw, 8px)' }}>
                       <div
                         className="rounded-full bg-white overflow-hidden flex-shrink-0"
                         style={{
@@ -322,22 +329,24 @@ export const StoriesSection = ({ onViewAll, className }: StoriesSectionProps) =>
                         />
                       </div>
                       <span
-                        className="text-white font-poppins font-semibold whitespace-nowrap"
-                        style={{ fontSize: 'clamp(11px, 1.8vh, 13px)', lineHeight: '100%' }}
+                        className="text-white font-poppins font-semibold truncate flex-1 min-w-0"
+                        style={{ 
+                          fontSize: 'clamp(11px, 1.8vh, 13px)', 
+                          lineHeight: '100%',
+                        }}
                       >
                         {story.overlayName ?? story.name}
                       </span>
                       <div
-                        className="flex items-center justify-center rounded-full"
+                        className="flex items-center justify-center rounded-full flex-shrink-0"
                         style={{
                           minHeight: 'clamp(17px, 2.57vh, 19px)',
-                          padding: '2px 6px',
+                          padding: '2px clamp(4px, 0.5vw, 6px)',
                           background: 'rgba(255, 255, 255, 0.25)',
                           border: '0.5px solid rgba(255, 255, 255, 0.5)',
                           backdropFilter: 'blur(50px)',
                           WebkitBackdropFilter: 'blur(50px)',
-                          marginLeft: 'auto',
-                          marginRight: 'clamp(-4px, -0.8vh, -2px)',
+                          marginLeft: 'clamp(4px, 0.8vw, 8px)',
                         }}
                       >
                         <span

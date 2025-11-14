@@ -248,7 +248,7 @@ export default function LandingPage() {
 		<div 
 			className="relative z-10 bg-white" 
 			style={{ 
-				height: 'clamp(40px, 7.31vh, 54px)', // ~54px white gap
+				height: 'clamp(40px, 7.31vh, 54px)', // Responsive white gap
 			}} 
 		/>
 

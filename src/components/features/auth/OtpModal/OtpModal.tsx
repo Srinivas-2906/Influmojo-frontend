@@ -137,17 +137,17 @@ export const OtpModal = ({ onClose }: OtpModalProps) => {
             aria-label="Close"
             className="absolute grid place-items-center rounded-full border border-white  text-white/90 hover:text-white hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary z-30"
             style={{
-              width: "24px",
-              height: "24px",
-              top: "-22px",
-              right: "-36px",
+              width: "clamp(20px, 3vw, 24px)",
+              height: "clamp(20px, 3vw, 24px)",
+              top: "clamp(-20px, -3.5vw, -22px)",
+              right: "clamp(-32px, -5vw, -36px)",
               opacity: 1,
             }}
           >
             <span
               style={{
-                fontSize: "12px",
-                lineHeight: "12px",
+                fontSize: "clamp(10px, 1.8vw, 12px)",
+                lineHeight: "clamp(10px, 1.8vw, 12px)",
                 opacity: 1,
               }}
             >
@@ -191,7 +191,7 @@ export const OtpModal = ({ onClose }: OtpModalProps) => {
               <label 
                 className="block font-poppins text-white mb-3"
                 style={{
-                  fontSize: "14px",
+                  fontSize: "clamp(12px, 2vw, 14px)",
                   fontWeight: "500",
                   lineHeight: "100%",
                   letterSpacing: "0%",
@@ -236,7 +236,7 @@ export const OtpModal = ({ onClose }: OtpModalProps) => {
               <p 
                 className="font-poppins text-white/80"
                 style={{
-                  fontSize: "10px",
+                  fontSize: "clamp(9px, 1.5vw, 10px)",
                   fontWeight: "500",
                   lineHeight: "100%",
                   letterSpacing: "0%",
@@ -266,7 +266,10 @@ export const OtpModal = ({ onClose }: OtpModalProps) => {
                   <img 
                     src="/assets/icons/Vector.png" 
                     alt="OTP" 
-                    className="w-5 h-5"
+                    style={{
+                      width: 'clamp(18px, 3vw, 20px)',
+                      height: 'clamp(18px, 3vw, 20px)',
+                    }}
                   />
                   {isLoading ? "Sending..." : "Send OTP"}
                 </button>
@@ -292,7 +295,10 @@ export const OtpModal = ({ onClose }: OtpModalProps) => {
                   <img 
                     src="/assets/icons/login-modal/Frame.png" 
                     alt="Google" 
-                    className="w-5 h-5"
+                    style={{
+                      width: 'clamp(18px, 3vw, 20px)',
+                      height: 'clamp(18px, 3vw, 20px)',
+                    }}
                   />
                   Sign in with Gmail
                 </button>
@@ -311,7 +317,7 @@ export const OtpModal = ({ onClose }: OtpModalProps) => {
                   <label 
                     className="block font-poppins text-white mb-3"
                     style={{
-                      fontSize: "14px",
+                      fontSize: "clamp(12px, 2vw, 14px)",
                       fontWeight: "500",
                       lineHeight: "100%",
                       letterSpacing: "0%",
@@ -334,8 +340,9 @@ export const OtpModal = ({ onClose }: OtpModalProps) => {
                         onPaste={onPaste}
                         inputMode="numeric"
                         aria-label={`OTP digit ${index + 1}`}
-                        className="flex-1 max-w-[60px] text-center rounded-[10px] border border-white text-white outline-none focus:ring-2 focus:ring-secondary"
+                        className="flex-1 text-center rounded-[10px] border border-white text-white outline-none focus:ring-2 focus:ring-secondary"
                         style={{
+                          maxWidth: 'clamp(50px, 12vw, 60px)',
                           height: "clamp(48px, 8vh, 56px)",
                           fontSize: "clamp(18px, 3vw, 20px)",
                           background: "transparent",
@@ -349,7 +356,7 @@ export const OtpModal = ({ onClose }: OtpModalProps) => {
                     <button 
                       className="text-white underline underline-offset-2  hover:text-white/80 font-poppins"
                       style={{
-                        fontSize: "13px",
+                        fontSize: "clamp(11px, 1.8vw, 13px)",
                         fontWeight: "400",
                       }}
                       onClick={() => handleResendOtp()}
