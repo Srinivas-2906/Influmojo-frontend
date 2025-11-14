@@ -3,7 +3,6 @@
 import React from "react";
 import { HeroSection } from "@/components/ui/organisms/HeroSection";
 import { CTASection } from "@/components/ui/organisms/CTASection";
-import { InfluencerSection } from "@/components/ui/organisms/InfluencerSection";
 import { StatsSection } from "@/components/ui/organisms/StatsSection";
 import { SearchConnectSection } from "@/components/ui/organisms/SearchConnectSection";
 import { HeyFamSection } from "@/components/ui/organisms/HeyFamSection";
@@ -15,6 +14,7 @@ import { StoriesSection } from "@/components/ui/organisms/StoriesSection";
 import { AppDownloadSection } from "@/components/ui/organisms/AppDownloadSection";
 import { Footer } from "@/components/ui/organisms/Footer";
 import { InfluMojoAdvantageSection } from "@/components/ui/organisms/InfluMojoAdvantageSection";
+import { AdvantageStep } from "@/components/ui/organisms/InfluMojoAdvantageSection/InfluMojoAdvantageSection.types";
 
 /**
  * Landing Page - Complete landing page with all sections
@@ -88,6 +88,55 @@ export default function LandingPage() {
 		console.log('View All Stories clicked');
 		// Navigate to /stories or /success-stories
 	};
+
+	// Influencer section steps
+	const influencerSteps: AdvantageStep[] = [
+		{
+			id: 'list-orders-deliver-paid',
+			title: 'Get Discovered Nationwide',
+			description: 'Showcase your profile and reach top brands instantly.\n\nStand out to the right campaigns, not random ones.',
+			icon: '/assets/icons/influencer-icons/Get Discovered Nationwide.png',
+			media: {
+				type: 'placeholder',
+				accentColor: '#B8B8B8',
+				alt: 'Influencer workflow preview',
+			},
+		},
+		{
+			id: 'placeholder-2',
+			title: 'Set Your Own Pricing',
+			description: 'You decide your worth - set custom rates for every collab.\n\nTotal control, complete transparency.',
+			icon: '/assets/icons/influencer-icons/Set Your Own Fair Pricing.png',
+			media: {
+				type: 'image',
+				src: '/assets/media/images/Dashboard.png',
+				alt: 'Dashboard preview',
+			},
+		},
+		{
+			id: 'placeholder-3',
+			title: 'Your Personal Manager',
+			description: 'Influmojo handles brand talks, negotiations, and timelines.You just focus on creating.',
+			icon: '/assets/icons/influencer-icons/Your Personal Manager.png',
+			media: {
+				type: 'video',
+				src: '/assets/media/videos/work-1.mp4',
+				poster: '/assets/media/images/work-1.jpg',
+				alt: 'Workflow video',
+			},
+		},
+		{
+			id: 'placeholder-4',
+			title: 'Apply for Campaigns You Love',
+			description: 'Choose verified, prepaid collaborations that fit your niche.\n\nCreate more, earn faster, stress less.',
+			icon: '/assets/icons/influencer-icons/Apply for Campaigns You Love.png',
+			media: {
+				type: 'placeholder',
+				accentColor: '#B8B8B8',
+				alt: 'Campaign preview',
+			},
+		},
+	];
 
 	const handleGooglePlayClick = () => {
 		console.log('Navigate to Google Play Store');
@@ -173,11 +222,15 @@ export default function LandingPage() {
 		/>
 	</div>
 
-		{/* Influencer Section - "Get Discovered. Get Paid !" */}
+		{/* Influencer Section - Using InfluMojo Advantage Section */}
 		<div className="relative z-10">
-			<InfluencerSection 
-				onRegisterInfluencer={handleInfluencerSignup}
-				onHowItWorks={handleInfluencerHowItWorks}
+			<InfluMojoAdvantageSection
+				identityLabel="I'm an Influencer"
+				mainHeading="List. Get Orders. Deliver. Get Paid."
+				subHeading="The InfluMojo Advantage"
+				steps={influencerSteps}
+				onPrimaryCta={handleInfluencerSignup}
+				onSecondaryCta={handleInfluencerHowItWorks}
 			/>
 		</div>
 

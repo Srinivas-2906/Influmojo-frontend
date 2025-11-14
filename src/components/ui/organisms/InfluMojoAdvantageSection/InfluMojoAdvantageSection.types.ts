@@ -24,4 +24,7 @@ export interface InfluMojoAdvantageSectionProps {
   secondaryCtaLabel?: string;
   onPrimaryCta?: () => void;
   onSecondaryCta?: () => void;
+  identityLabel?: string; // "I am a Brand" or "I'm an Influencer"
+  mainHeading?: string; // "The InfluMojo Advantage"
+  subHeading?: string; // "Collaborate in Seconds."
 }

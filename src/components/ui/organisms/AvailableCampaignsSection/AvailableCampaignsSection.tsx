@@ -198,8 +198,7 @@ export const AvailableCampaignsSection = ({
             <div className="flex ml-4" style={{ gap: 'clamp(8px, 1.11vw, 12px)' }}>
               <button
                 onClick={() => scroll('left')}
-                disabled={currentPage === 0}
-                className="rounded-full overflow-hidden flex items-center justify-center flex-shrink-0 hover:opacity-90 hover:scale-105 transition-all duration-200 cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:scale-100"
+                className="rounded-full overflow-hidden flex items-center justify-center flex-shrink-0 hover:opacity-90 hover:scale-105 transition-all duration-200 cursor-pointer"
                 style={{
                   width: 'clamp(36px, 4.06vh, 40px)',
                   height: 'clamp(36px, 4.06vh, 40px)',
@@ -227,8 +226,7 @@ export const AvailableCampaignsSection = ({
 
               <button
                 onClick={() => scroll('right')}
-                disabled={currentPage >= totalPages - 1}
-                className="rounded-full overflow-hidden flex items-center justify-center flex-shrink-0 hover:opacity-90 hover:scale-105 transition-all duration-200 cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:scale-100"
+                className="rounded-full overflow-hidden flex items-center justify-center flex-shrink-0 hover:opacity-90 hover:scale-105 transition-all duration-200 cursor-pointer"
                 style={{
                   width: 'clamp(36px, 4.06vh, 40px)',
                   height: 'clamp(36px, 4.06vh, 40px)',

@@ -49,7 +49,7 @@ export const StatsSection = ({ stats, className }: StatsSectionProps) => {
                   className="pointer-events-none absolute inset-x-0 bottom-0 h-auto w-full select-none object-contain"
                   style={{ transform: 'translateY(-40%)', zIndex: 0 }}
                 />
-                <div className="relative z-10 grid h-full w-full grid-rows-[auto_auto] overflow-hidden rounded-[16px] bg-transparent py-3 shadow-[0px_12px_24px_rgba(243,113,53,0.15)]">
+                <div className="relative z-10 grid h-full w-full grid-rows-[auto_auto] overflow-hidden rounded-[16px] bg-transparent py-3">
                   <div
                     className="font-roboto-serif font-semibold text-secondary"
                     style={{
