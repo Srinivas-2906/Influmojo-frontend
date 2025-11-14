@@ -241,12 +241,12 @@ export const TestimonialsSection = ({ onViewAll, className }: TestimonialsSectio
               >
                 {/* Left Side - Video */}
                 <div
-                  className="relative overflow-hidden flex-shrink-0"
+                  className="relative overflow-visible flex-shrink-0"
                   style={{
                     width: '100%',
                     height: 'clamp(340px, 34vh, 480px)',
-                    minWidth: 'clamp(130px, 13.89vw, 200px)',
-                    maxWidth: 'clamp(130px, 13.89vw, 200px)',
+                    minWidth: 'clamp(130px, 16vw, 190px)',
+                    maxWidth: '190px',
                   }}
                 >
                   {/* Glass border effect */}
@@ -305,75 +305,51 @@ export const TestimonialsSection = ({ onViewAll, className }: TestimonialsSectio
                   </div>
 
                   {/* Profile Info */}
-                  <div
-                    className="absolute z-10 flex flex-col"
-                    style={{ 
-                      bottom: 'clamp(16px, 2.8vh, 24px)', 
-                      left: 'clamp(12px, 1.25vw, 16px)',
-                      right: 'clamp(12px, 1.25vw, 16px)',
-                      gap: 'clamp(4px, 0.8vh, 6px)',
-                      width: 'calc(100% - clamp(24px, 2.5vw, 32px))',
-                    }}
-                  >
-                    <div className="flex items-center w-full min-w-0" style={{ gap: 'clamp(6px, 0.8vw, 8px)' }}>
-                      <div
-                        className="rounded-full bg-white overflow-hidden flex-shrink-0"
-                        style={{
-                          width: 'clamp(24px, 4vh, 32px)',
-                          height: 'clamp(24px, 4vh, 32px)',
-                          borderRadius: '999px',
-                          border: '1px solid rgba(255, 255, 255, 0.4)',
-                        }}
-                      >
-                        <img
-                          src="/assets/media/images/pic testimonial.png"
-                          alt={testimonial.name}
-                          className="w-full h-full object-cover"
-                        />
-                      </div>
-                      <span
-                        className="text-white font-poppins font-semibold truncate flex-1 min-w-0"
-                        style={{ 
-                          fontSize: 'clamp(11px, 1.8vh, 13px)', 
-                          lineHeight: '100%',
-                        }}
-                      >
-                        {testimonial.name}
-                      </span>
-                      <div
-                        className="flex items-center justify-center rounded-full flex-shrink-0"
-                        style={{
-                          minHeight: 'clamp(17px, 2.57vh, 19px)',
-                          padding: '2px clamp(4px, 0.5vw, 6px)',
-                          background: 'rgba(255, 255, 255, 0.25)',
-                          border: '0.5px solid rgba(255, 255, 255, 0.5)',
-                          backdropFilter: 'blur(50px)',
-                          WebkitBackdropFilter: 'blur(50px)',
-                          marginLeft: 'clamp(4px, 0.8vw, 8px)',
-                        }}
-                      >
-                        <span
-                          className="font-poppins text-white text-center whitespace-nowrap"
-                          style={{
-                            fontWeight: 500,
-                            fontSize: 'clamp(9px, 1.35vh, 10px)',
-                            lineHeight: '100%',
-                            letterSpacing: '0%',
-                          }}
-                        >
-                          Lifestyle
-                        </span>
-                      </div>
-                    </div>
-                    <span
-                      className="text-white font-poppins font-medium"
+                  <div className="absolute bottom-3 left-3 right-3 z-10 flex items-center justify-between gap-2">
+                    <div
+                      className="rounded-full bg-white overflow-hidden"
                       style={{
-                        fontSize: 'clamp(9px, 1.5vh, 11px)',
-                        lineHeight: '100%',
+                        width: 'clamp(26px, 3.8vh, 34px)',
+                        height: 'clamp(26px, 3.8vh, 34px)',
+                        borderRadius: '999px',
+                        border: '1px solid rgba(255, 255, 255, 0.4)',
                       }}
                     >
-                      by Influmojo
+                      <img
+                        src="/assets/media/images/pic testimonial.png"
+                        alt={testimonial.name}
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                    <span className="text-white font-poppins font-medium whitespace-nowrap" style={{ fontSize: 'clamp(11px, 1.6vh, 13px)' }}>
+                      {testimonial.name}
                     </span>
+
+                    <div
+                      className="flex items-center justify-center rounded-full"
+                      style={{
+                        minHeight: 'clamp(15px, 2.2vh, 17px)',
+                        padding: '2px 5px',
+                        background: 'rgba(255, 255, 255, 0.25)',
+                        border: '0.5px solid rgba(255, 255, 255, 0.5)',
+                        backdropFilter: 'blur(50px)',
+                        WebkitBackdropFilter: 'blur(50px)',
+                        marginLeft: 'auto',
+                        marginRight: 'clamp(-4px, -0.8vh, -2px)',
+                      }}
+                    >
+                      <span
+                        className="font-poppins text-white text-center whitespace-nowrap"
+                        style={{
+                          fontWeight: 500,
+                          fontSize: 'clamp(8px, 1.2vh, 9px)',
+                          lineHeight: '100%',
+                          letterSpacing: '0%',
+                        }}
+                      >
+                        Lifestyle
+                      </span>
+                    </div>
                   </div>
                 </div>
 

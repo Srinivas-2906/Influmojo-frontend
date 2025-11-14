@@ -127,9 +127,8 @@ export const OtpModal = ({ onClose }: OtpModalProps) => {
             height: 'auto',
             borderRadius: "14px",
             border: "2px solid #FFFFFF",
-            background: "rgba(68, 68, 68, 0.5)", // Fallback for Safari
+            background: "#4444444D",
             backdropFilter: "blur(50px)",
-            WebkitBackdropFilter: "blur(50px)",
           }}
         >
           {/* Close button - positioned diagonally higher */}
