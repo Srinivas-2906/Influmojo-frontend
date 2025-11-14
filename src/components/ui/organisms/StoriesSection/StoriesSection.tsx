@@ -14,18 +14,39 @@ export const StoriesSection = ({ onViewAll, className }: StoriesSectionProps) =>
   const handleNext = () => {
     setCurrentIndex((prev) => (prev === stories.length - 1 ? 0 : prev + 1));
   };
+
   const stories = [
     {
       id: 1,
-      brand: 'Alcon',
-      videoSrc: '/assets/gifs/729a27f8e4c5395070431b1552f2d4dbb0a558d0.gif',
-      testimonial: 'Brands were low-key stressed doing slow deals. We cut the chaos and got this campaign live in under 7 days. The content hit different—a 5.5% engagement rate is major. When the platform is platforming, you skip the manual grind and get that guaranteed It\'s a lifestyle.',
+      brand: 'IND',
+      name: 'Aanya Sharma',
+      role: 'Fashion & Lifestyle Influencer',
+      location: 'Hyderabad',
+      videoSrc: '/assets/gifs/success-story-1.gif',
+      headline: 'Finally, a platform that gets influencers.',
+      testimonial:
+        "Before Influmojo, I used to spend weeks chasing brand managers. Now, I just log in, apply, and get collaborations that fit my vibe. It's influencer marketing made simple.",
+      rating: '4.9',
+      views: '4.2M+ Views',
+      reach: '250k+ Reach',
+      overlayName: 'Ananya Sharme',
+      overlayTag: 'Fashion',
     },
     {
       id: 2,
-      brand: 'asics',
-      videoSrc: '/assets/gifs/deacdfd2d77bbfcb77b66c069745243ff7f60317.gif',
-      testimonial: 'Brands were low-key stressed doing slow deals. We cut the chaos and got this campaign live in under 7 days. The content hit different—a 5.5% engagement rate is major. When the platform is platforming, you skip the manual grind and get that guaranteed It\'s a lifestyle.',
+      brand: 'Paytm',
+      name: 'Paytm',
+      role: 'Brand Manager, D2C Beauty Brand',
+      location: undefined,
+      videoSrc: '/assets/gifs/success-story-2.gif',
+      headline: 'We discovered influencers who actually drive sales.',
+      testimonial:
+        'Influmojo helped us identify micro-influencers with real engagement. Within two weeks, our campaign generated a 4.5x ROI — all tracked in one place.',
+      rating: '4.8',
+      views: '3.1M+ Views',
+      reach: '180k+ Reach',
+      overlayName: 'Ananya Sharme',
+      overlayTag: 'Beauty',
     },
   ];
 
@@ -273,63 +294,166 @@ export const StoriesSection = ({ onViewAll, className }: StoriesSectionProps) =>
                   </div>
 
                   {/* Profile Info */}
-                  <div className="absolute bottom-3 left-3 z-10 flex items-center gap-2">
-                    <div
-                      className="rounded-full bg-white"
+                  <div
+                    className="absolute left-3 right-3 z-10 flex flex-col"
+                    style={{ bottom: 'clamp(16px, 2.8vh, 24px)', gap: 'clamp(4px, 0.8vh, 6px)' }}
+                  >
+                    <div className="flex items-center" style={{ gap: 'clamp(8px, 1.4vh, 12px)' }}>
+                      <div
+                        className="rounded-full bg-white overflow-hidden flex-shrink-0"
+                        style={{
+                          width: 'clamp(24px, 4vh, 32px)',
+                          height: 'clamp(24px, 4vh, 32px)',
+                          borderRadius: '999px',
+                          border: '1px solid rgba(255, 255, 255, 0.4)',
+                        }}
+                      >
+                        <img
+                          src="/assets/media/images/pic testimonial.png"
+                          alt={story.overlayName ?? story.name}
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                      <span
+                        className="text-white font-poppins font-semibold whitespace-nowrap"
+                        style={{ fontSize: 'clamp(11px, 1.8vh, 13px)', lineHeight: '100%' }}
+                      >
+                        {story.overlayName ?? story.name}
+                      </span>
+                      <div
+                        className="flex items-center justify-center rounded-full"
+                        style={{
+                          minHeight: 'clamp(17px, 2.57vh, 19px)',
+                          padding: '2px 6px',
+                          background: 'rgba(255, 255, 255, 0.25)',
+                          border: '0.5px solid rgba(255, 255, 255, 0.5)',
+                          backdropFilter: 'blur(50px)',
+                          WebkitBackdropFilter: 'blur(50px)',
+                          marginLeft: 'auto',
+                          marginRight: 'clamp(-4px, -0.8vh, -2px)',
+                        }}
+                      >
+                        <span
+                          className="font-poppins text-white text-center whitespace-nowrap"
+                          style={{
+                            fontWeight: 500,
+                            fontSize: 'clamp(9px, 1.35vh, 10px)',
+                            lineHeight: '100%',
+                            letterSpacing: '0%',
+                          }}
+                        >
+                          {story.overlayTag ?? story.brand ?? 'Lifestyle'}
+                        </span>
+                      </div>
+                    </div>
+                    <span
+                      className="text-white font-poppins font-medium"
                       style={{
-                        width: 'clamp(32px, 5vh, 40px)',
-                        height: 'clamp(32px, 5vh, 40px)',
+                        fontSize: 'clamp(9px, 1.5vh, 11px)',
+                        lineHeight: '100%',
                       }}
-                    />
-                    <span className="text-white font-poppins font-medium" style={{ fontSize: 'clamp(12px, 1.8vh, 14px)' }}>
-                      Aanaya Sharma
+                    >
+                      by Influmojo
                     </span>
                   </div>
                 </div>
 
-                {/* Right Side - Content */}
-                <div className="flex-1 flex flex-col justify-center items-center" style={{ padding: 'clamp(24px, 4vh, 36px) clamp(24px, 3vw, 40px)' }}>
-                  <div className="w-full flex flex-col items-center">
-                    {/* Brand Name */}
-                    <h3 
-                      className="font-poppins font-bold text-[#F37135] mb-4 text-center"
+                {/* Right Side - Content (Replicated from Testimonials) */}
+                <div className="flex-1 p-6 flex flex-col justify-between">
+                  <div>
+                    {/* Name and Rating */}
+                    <div className="flex items-center justify-between mb-3">
+                      <h3
+                        className="font-roboto font-bold text-tertiary"
+                        style={{
+                          fontSize: 'clamp(20px, 3vh, 28px)',
+                          lineHeight: '120%',
+                        }}
+                      >
+                        {story.name}
+                      </h3>
+                      <div className="flex items-center gap-1">
+                        <span
+                          className="font-roboto font-bold text-textGray"
+                          style={{ fontSize: 'clamp(12px, 1.8vh, 14px)' }}
+                        >
+                          IND / {story.rating}
+                        </span>
+                        <span className="text-[#F37135]" style={{ fontSize: 'clamp(14px, 2vh, 18px)' }}>
+                          ★
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Headline */}
+                    <p
+                      className="font-roboto font-semibold text-tertiary mb-3"
                       style={{
-                        fontSize: 'clamp(20px, 3vh, 28px)',
+                        fontSize: 'clamp(16px, 2.5vh, 20px)',
                         lineHeight: '120%',
-                        marginBottom: 'clamp(12px, 2vh, 20px)',
-                        fontWeight: 900,
                       }}
                     >
-                      {story.brand}
-                    </h3>
+                      {story.headline}
+                    </p>
 
                     {/* Testimonial */}
-                    <p 
-                      className="font-poppins text-textGray mb-6 text-left"
+                    <p
+                      className="font-roboto text-textGray mb-4"
                       style={{
-                        fontSize: 'clamp(14px, 2vh, 16px)',
+                        fontSize: 'clamp(12px, 1.8vh, 16px)',
                         lineHeight: '150%',
                         fontWeight: 400,
-                        marginBottom: 'clamp(20px, 3vh, 32px)',
                       }}
                     >
                       {story.testimonial}
                     </p>
 
-                    {/* Read More Button */}
-                    <button
-                      className="font-poppins font-semibold text-white transition-all duration-200 hover:opacity-90"
+                    {/* Attribution */}
+                    <p
+                      className="font-roboto text-textGray"
                       style={{
-                        width: 'auto',
-                        padding: 'clamp(8px, 1.35vh, 10px) clamp(18px, 2vw, 24px)',
-                        background: '#F37135',
-                        borderRadius: '100px',
-                        fontSize: 'clamp(12px, 1.8vh, 14px)',
-                        lineHeight: '120%',
+                        fontSize: 'clamp(11px, 1.6vh, 14px)',
+                        lineHeight: '140%',
                       }}
                     >
-                      Read More
-                    </button>
+                      – {story.name}, {story.role}
+                      {story.location ? ` (${story.location})` : ''}
+                    </p>
+
+                    {/* Border */}
+                    <div
+                      style={{
+                        borderTop: '1px solid #20536D33',
+                        marginTop: 'clamp(12px, 2vh, 16px)',
+                        marginBottom: 'clamp(8px, 1vh, 12px)',
+                      }}
+                    />
+                  </div>
+
+                  {/* Metrics */}
+                  <div className="flex flex-col gap-2">
+                    <div>
+                      <span
+                        className="font-poppins font-bold text-[#F37135]"
+                        style={{
+                          fontSize: 'clamp(40px, 5.5vh, 52px)',
+                          lineHeight: '120%',
+                        }}
+                      >
+                        {story.views}
+                      </span>
+                    </div>
+                    <div>
+                      <span
+                        className="font-poppins font-bold text-[#F37135]"
+                        style={{
+                          fontSize: 'clamp(40px, 5.5vh, 52px)',
+                          lineHeight: '120%',
+                        }}
+                      >
+                        {story.reach}
+                      </span>
+                    </div>
                   </div>
                 </div>
               </div>
