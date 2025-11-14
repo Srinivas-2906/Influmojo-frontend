@@ -53,10 +53,20 @@ export const OtpModal = ({ onClose }: OtpModalProps) => {
       // In development, show the OTP for testing
       if (response.otp) {
         console.log('📱 OTP for testing:', response.otp);
+        alert(`OTP sent! For testing: ${response.otp}`);
+      } else {
+        alert('OTP sent successfully! Please check your phone.');
       }
     } catch (error) {
       console.error('Error sending OTP:', error);
-      alert(error instanceof Error ? error.message : 'Failed to send OTP. Please try again.');
+      const errorMessage = error instanceof Error ? error.message : 'Failed to send OTP. Please try again.';
+      
+      // Check if it's an HTML response error (backend not available)
+      if (errorMessage.includes('Non-JSON response') || errorMessage.includes('<!DOCTYPE')) {
+        alert('Unable to connect to the server. Please ensure the backend API is running or check your network connection.');
+      } else {
+        alert(errorMessage);
+      }
     } finally {
       setIsLoading(false);
     }
@@ -107,12 +117,14 @@ export const OtpModal = ({ onClose }: OtpModalProps) => {
   return (
     <div className="fixed inset-0" style={{ zIndex: 20 }}>
       {/* Centered modal wrapper - responsive positioning */}
-      <div className="relative z-20 flex min-h-full items-center justify-center px-4" style={{ paddingTop: '120px' }}>
-        {/* Modal container - exact Figma specifications */}
+      <div className="relative z-20 flex min-h-full items-center justify-center px-4" style={{ paddingTop: 'clamp(60px, 10vh, 120px)' }}>
+        {/* Modal container - responsive sizing */}
         <div 
-          className="relative text-white w-full max-w-[450px]"
+          className="relative text-white w-full flex flex-col justify-center"
           style={{
-            height: "525px",
+            maxWidth: 'clamp(300px, 85vw, 360px)',
+            minHeight: 'clamp(350px, 70vh, 480px)',
+            height: 'auto',
             borderRadius: "14px",
             border: "2px solid #FFFFFF",
             background: "#4444444D",
@@ -143,38 +155,39 @@ export const OtpModal = ({ onClose }: OtpModalProps) => {
             </span>
           </button>
 
-          {/* Content - pushed up layout */}
-          <div className="px-6 pt-4 pb-4 flex flex-col">
-            {/* Title - exact Figma specs */}
+          {/* Content - responsive padding, centered */}
+          <div className="px-4 sm:px-6 py-4 flex flex-col justify-center flex-1" style={{ paddingBottom: 'clamp(16px, 3vh, 24px)' }}>
+            {/* Title - responsive sizing */}
             <h2 
               className="font-poppins text-white text-center"
               style={{
-                fontSize: "24px",
+                fontSize: "clamp(20px, 4vw, 24px)",
                 fontWeight: "700",
                 lineHeight: "100%",
                 letterSpacing: "0%",
-                marginTop: "16px",
-                marginBottom: "16px",
+                marginTop: "clamp(12px, 2vh, 16px)",
+                marginBottom: "clamp(12px, 2vh, 16px)",
               }}
             >
               Welcome Back
             </h2>
 
-            {/* Subtitle - exact Figma specs */}
+            {/* Subtitle - responsive sizing */}
             <p 
-              className="font-poppins text-white text-center mb-10"
+              className="font-poppins text-white text-center"
               style={{
-                fontSize: "16px",
+                fontSize: "clamp(14px, 2.5vw, 16px)",
                 fontWeight: "500",
                 lineHeight: "100%",
                 letterSpacing: "0%",
+                marginBottom: "clamp(24px, 4vh, 40px)",
               }}
             >
               Log in to your account to continue
             </p>
 
-            {/* Mobile Number Section - exact Figma specs */}
-            <div className="mb-8">
+            {/* Mobile Number Section - responsive spacing */}
+            <div style={{ marginBottom: 'clamp(20px, 4vh, 32px)' }}>
               <label 
                 className="block font-poppins text-white mb-3"
                 style={{
@@ -189,18 +202,13 @@ export const OtpModal = ({ onClose }: OtpModalProps) => {
 
               {/* Input fields container - exact Figma specs */}
               <div className="flex gap-2 mb-3">
-                {/* Country code input - exact Figma specs */}
+                {/* Country code input - responsive sizing */}
                 <div 
                   className="flex items-center justify-center rounded-[10px] border border-white"
                   style={{
-                    width: "64px",
-                    height: "50px",
-                    background: `
-                      linear-gradient(0deg, rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0.25)),
-                      linear-gradient(0deg, rgba(248, 244, 232, 0.09), rgba(248, 244, 232, 0.09)),
-                      linear-gradient(0deg, rgba(68, 68, 68, 0.3), rgba(68, 68, 68, 0.3))
-                    `,
-                    backdropFilter: "blur(50px)",
+                    width: "clamp(56px, 12vw, 64px)",
+                    height: "clamp(44px, 6vh, 50px)",
+                    background: "transparent",
                   }}
                 >
                   <span className="text-white font-medium">+91</span>
@@ -209,7 +217,7 @@ export const OtpModal = ({ onClose }: OtpModalProps) => {
                   </svg>
                 </div>
 
-                {/* Phone number input - exact Figma specs */}
+                {/* Phone number input - responsive sizing */}
                 <input
                   type="tel"
                   placeholder="Enter your no..."
@@ -217,13 +225,9 @@ export const OtpModal = ({ onClose }: OtpModalProps) => {
                   onChange={(e) => setPhoneNumber(e.target.value)}
                   className="flex-1 rounded-[10px] border border-white px-3 text-white placeholder-white/60 outline-none focus:ring-2 focus:ring-secondary"
                   style={{
-                    height: "50px",
-                    background: `
-                      linear-gradient(0deg, rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0.25)),
-                      linear-gradient(0deg, rgba(248, 244, 232, 0.09), rgba(248, 244, 232, 0.09)),
-                      linear-gradient(0deg, rgba(68, 68, 68, 0.3), rgba(68, 68, 68, 0.3))
-                    `,
-                    backdropFilter: "blur(50px)",
+                    height: "clamp(44px, 6vh, 50px)",
+                    fontSize: "clamp(13px, 2vw, 14px)",
+                    background: "transparent",
                   }}
                 />
               </div>
@@ -245,16 +249,17 @@ export const OtpModal = ({ onClose }: OtpModalProps) => {
             {/* Conditional content based on OTP sent state */}
             {!isOtpSent ? (
               <>
-                {/* Send OTP Button - exact Figma specs */}
+                {/* Send OTP Button - responsive sizing */}
                 <button
                   onClick={handleSendOtp}
                   disabled={isLoading}
-                  className="w-full rounded-[14px] text-white font-poppins flex items-center justify-center gap-2 mb-6 disabled:opacity-50"
+                  className="w-full rounded-[14px] text-white font-poppins flex items-center justify-center gap-2 disabled:opacity-50"
                   style={{
-                    height: "50px",
+                    height: "clamp(44px, 6vh, 50px)",
                     background: "#F37135",
-                    fontSize: "14px",
+                    fontSize: "clamp(13px, 2vw, 14px)",
                     fontWeight: "600",
+                    marginBottom: "clamp(20px, 4vh, 24px)",
                   }}
                 >
                   {/* OTP Icon from Vector.png */}
@@ -266,26 +271,27 @@ export const OtpModal = ({ onClose }: OtpModalProps) => {
                   {isLoading ? "Sending..." : "Send OTP"}
                 </button>
 
-                {/* Separator - exact Figma specs */}
-                <div className="flex items-center mb-6">
+                {/* Separator - responsive spacing */}
+                <div className="flex items-center" style={{ marginBottom: "clamp(20px, 4vh, 24px)" }}>
                   <div className="flex-1 h-px bg-white/30"></div>
                   <span className="px-4 text-white text-sm font-poppins" style={{ fontWeight: "500" }}>or login with</span>
                   <div className="flex-1 h-px bg-white/30"></div>
                 </div>
 
-                {/* Gmail Sign In Button - exact Figma specs */}
+                {/* Gmail Sign In Button - responsive sizing */}
                 <button
-                  className="w-full rounded-[14px] bg-white text-[#20536D] font-poppins flex items-center justify-center gap-3 mb-6"
+                  className="w-full rounded-[14px] bg-white text-[#20536D] font-poppins flex items-center justify-center gap-3"
                   style={{
-                    height: "50px",
-                    fontSize: "14px",
+                    height: "clamp(44px, 6vh, 50px)",
+                    fontSize: "clamp(13px, 2vw, 14px)",
                     fontWeight: "600",
+                    marginBottom: "clamp(20px, 4vh, 24px)",
                   }}
                 >
-                  {/* Gmail Icon from gmail.png */}
+                  {/* Google Icon from login-modal */}
                   <img 
-                    src="/gmail.png" 
-                    alt="Gmail" 
+                    src="/assets/icons/login-modal/Frame.png" 
+                    alt="Google" 
                     className="w-5 h-5"
                   />
                   Sign in with Gmail
@@ -300,8 +306,8 @@ export const OtpModal = ({ onClose }: OtpModalProps) => {
               </>
             ) : (
               <>
-                {/* OTP Input Section - matching screenshot */}
-                <div className="mb-6">
+                {/* OTP Input Section - responsive spacing */}
+                <div style={{ marginBottom: "clamp(20px, 4vh, 24px)" }}>
                   <label 
                     className="block font-poppins text-white mb-3"
                     style={{
@@ -315,7 +321,7 @@ export const OtpModal = ({ onClose }: OtpModalProps) => {
                   </label>
                   
                   {/* OTP Input Boxes */}
-                  <div className="flex gap-3 mb-6 justify-between">
+                  <div className="flex gap-2 sm:gap-3 justify-between" style={{ marginBottom: "clamp(16px, 3vh, 24px)" }}>
                     {otp.map((digit, index) => (
                       <input
                         key={index}
@@ -328,14 +334,11 @@ export const OtpModal = ({ onClose }: OtpModalProps) => {
                         onPaste={onPaste}
                         inputMode="numeric"
                         aria-label={`OTP digit ${index + 1}`}
-                        className="flex-1 max-w-[60px] h-14 text-center text-xl rounded-[10px] border border-white bg-white/10 text-white outline-none focus:ring-2 focus:ring-secondary"
+                        className="flex-1 max-w-[60px] text-center rounded-[10px] border border-white text-white outline-none focus:ring-2 focus:ring-secondary"
                         style={{
-                          background: `
-                            linear-gradient(0deg, rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0.25)),
-                            linear-gradient(0deg, rgba(248, 244, 232, 0.09), rgba(248, 244, 232, 0.09)),
-                            linear-gradient(0deg, rgba(68, 68, 68, 0.3), rgba(68, 68, 68, 0.3))
-                          `,
-                          backdropFilter: "blur(50px)",
+                          height: "clamp(48px, 8vh, 56px)",
+                          fontSize: "clamp(18px, 3vw, 20px)",
+                          background: "transparent",
                         }}
                       />
                     ))}
@@ -356,16 +359,17 @@ export const OtpModal = ({ onClose }: OtpModalProps) => {
                   </div>
                 </div>
 
-                {/* Verify OTP Button */}
+                {/* Verify OTP Button - responsive sizing */}
                 <button
                   onClick={handleVerifyOtp}
                   disabled={isLoading || otp.join('').length !== 4}
-                  className="w-full rounded-[14px] text-white font-poppins flex items-center justify-center gap-2 mb-3 disabled:opacity-50"
+                  className="w-full rounded-[14px] text-white font-poppins flex items-center justify-center gap-2 disabled:opacity-50"
                   style={{
-                    height: "50px",
+                    height: "clamp(44px, 6vh, 50px)",
                     background: "#F37135",
-                    fontSize: "14px",
+                    fontSize: "clamp(13px, 2vw, 14px)",
                     fontWeight: "600",
+                    marginBottom: "clamp(12px, 2vh, 16px)",
                   }}
                 >
                   {isLoading ? "Verifying..." : "Verify OTP"}

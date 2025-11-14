@@ -16,7 +16,7 @@ export const SignupNavbar = ({ onClose, onLoginClick, className = "" }: SignupNa
   return (
     <nav className={`fixed top-0 left-0 right-0 w-full ${className}`} style={{ zIndex: 50, paddingTop: 'clamp(12px, 3.13vh, 24px)' }}>
       {/* Outer pill bar (responsive width + cap) */}
-      <div className="max-w-[1440px] mx-auto px-4 md:px-[74px]">
+      <div className="max-w-[1440px] mx-auto px-4 md:px-[60px]">
         <div
           className="
             mx-auto rounded-[100px]

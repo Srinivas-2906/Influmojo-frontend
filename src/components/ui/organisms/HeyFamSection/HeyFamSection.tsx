@@ -241,36 +241,54 @@ export const HeyFamSection = ({ className }: HeyFamSectionProps) => {
           >
             <button
               onClick={() => scroll('left')}
-              disabled={currentPage === 0}
-              className="rounded-[100px] overflow-hidden flex items-center justify-center flex-shrink-0 hover:opacity-90 hover:scale-105 transition-all duration-200 border-0 p-0 cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:scale-100"
+              className="rounded-full overflow-hidden flex items-center justify-center flex-shrink-0 hover:opacity-90 hover:scale-105 transition-all duration-200 border-0 p-0 cursor-pointer"
               style={{
-                width: 'clamp(32px, 5.41vh, 40px)', // Increased size
+                width: 'clamp(32px, 5.41vh, 40px)',
                 height: 'clamp(32px, 5.41vh, 40px)',
-                background: 'transparent',
+                background: '#20536D',
               }}
             >
-              <img
-                src="/assets/icons/arrowprev.png"
-                alt="Previous"
-                className="w-full h-full object-cover pointer-events-none"
-              />
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M15 18L9 12L15 6"
+                  stroke="white"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
             </button>
 
             <button
               onClick={() => scroll('right')}
-              disabled={currentPage >= totalPages - 1}
-              className="rounded-[100px] overflow-hidden flex items-center justify-center flex-shrink-0 hover:opacity-90 hover:scale-105 transition-all duration-200 border-0 p-0 cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed disabled:hover:scale-100"
+              className="rounded-full overflow-hidden flex items-center justify-center flex-shrink-0 hover:opacity-90 hover:scale-105 transition-all duration-200 border-0 p-0 cursor-pointer"
               style={{
-                width: 'clamp(32px, 5.41vh, 40px)', // Increased size
+                width: 'clamp(32px, 5.41vh, 40px)',
                 height: 'clamp(32px, 5.41vh, 40px)',
-                background: 'transparent',
+                background: '#20536D',
               }}
             >
-              <img
-                src="/assets/icons/arrownext.png"
-                alt="Next"
-                className="w-full h-full object-cover pointer-events-none"
-              />
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M9 18L15 12L9 6"
+                  stroke="white"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
             </button>
           </div>
 

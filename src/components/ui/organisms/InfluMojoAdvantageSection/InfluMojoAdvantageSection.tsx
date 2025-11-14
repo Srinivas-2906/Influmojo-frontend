@@ -90,6 +90,9 @@ export const InfluMojoAdvantageSection = ({
   secondaryCtaLabel,
   onPrimaryCta,
   onSecondaryCta,
+  identityLabel = 'I am a Brand',
+  mainHeading = 'The InfluMojo Advantage',
+  subHeading = 'Collaborate in Seconds.',
 }: InfluMojoAdvantageSectionProps) => {
   const steps = useMemo(() => {
     const src = stepsProp && stepsProp.length > 0 ? stepsProp : DEFAULT_STEPS;
@@ -283,7 +286,7 @@ export const InfluMojoAdvantageSection = ({
                 marginBottom: 'clamp(12px, 2.44vh, 18px)',
               }}
             >
-              I am a Brand
+              {identityLabel}
             </button>
 
             {/* Heading */}
@@ -298,7 +301,7 @@ export const InfluMojoAdvantageSection = ({
                 fontWeight: 700,
               }}
             >
-              The InfluMojo Advantage
+              {mainHeading}
             </h2>
 
             {/* Centered subheading */}
@@ -313,7 +316,7 @@ export const InfluMojoAdvantageSection = ({
                   fontWeight: 700,
                 }}
               >
-                Collaborate in Seconds.
+                {subHeading}
               </h3>
             </div>
           </div>
