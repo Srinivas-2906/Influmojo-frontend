@@ -1,5 +1,7 @@
 export interface HeroTextProps {
-  text?: string;
+  heading?: string;
+  highlightText?: string;
+  supportingText?: string;
   className?: string;
 }
 
