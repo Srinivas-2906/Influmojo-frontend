@@ -86,37 +86,44 @@ export const StoriesSection = ({ onViewAll, className }: StoriesSectionProps) =>
             marginBottom: 'clamp(12px, 2.44vh, 18px)',
           }}
         >
-          {/* Left - Heading */}
+          {/* Left - Heading - Two different fonts on a single line */}
           <div
             style={{
               maxWidth: 'clamp(500px, 44.44vw, 640px)',
+              display: 'flex',
+              flexWrap: 'wrap',
+              alignItems: 'baseline',
+              gap: 'clamp(6px, 1vw, 12px)',
             }}
           >
-            <h2 
-              className="font-poppins font-bold"
+            <h2
+              className="font-roboto-serif text-tertiary"
               style={{
-                fontSize: 'clamp(20px, 4.06vh, 30px)',
-                lineHeight: '120%',
-                letterSpacing: '0%',
+                fontSize: 'clamp(24px, 4.4vh, 34px)',
+                lineHeight: '110%',
+                letterSpacing: '-0.5px',
                 color: '#20536D',
-                marginBottom: '4px',
+                marginBottom: 0,
+                fontWeight: 700,
+                whiteSpace: 'nowrap',
               }}
             >
               The Receipts Are Clear: Real Flex, Zero Cap.
             </h2>
-            
-            <h3
-              className="font-alice"
+
+            <p
+              className="font-roboto text-tertiary"
               style={{
-                fontSize: 'clamp(16px, 2.9vh, 22px)', // Reduced
-                fontWeight: 400,
-                lineHeight: '120%',
-                letterSpacing: '0%',
+                fontSize: 'clamp(19px, 2.5vh, 22px)',
+                fontWeight: 500,
+                lineHeight: '150%',
                 color: '#20536D',
+                marginBottom: 0,
+                whiteSpace: 'nowrap',
               }}
             >
               Hear It From The Real Ones.
-            </h3>
+            </p>
           </div>
 
           {/* Right - View All and Navigation */}

@@ -14,7 +14,18 @@ export const SignupNavbar = ({ onClose, onLoginClick, className = "" }: SignupNa
   ];
 
   return (
-    <nav className={`fixed top-0 left-0 right-0 w-full ${className}`} style={{ zIndex: 50, paddingTop: 'clamp(12px, 3.13vh, 24px)' }}>
+    <nav 
+      className={`fixed top-0 left-0 right-0 w-full ${className}`} 
+      style={{ 
+        zIndex: 50, 
+        paddingTop: 'clamp(12px, 3.13vh, 24px)',
+        transform: 'translateZ(0)', // Force hardware acceleration for Safari
+        WebkitTransform: 'translateZ(0)',
+        willChange: 'transform',
+        WebkitBackfaceVisibility: 'hidden',
+        backfaceVisibility: 'hidden',
+      }}
+    >
       {/* Outer pill bar (responsive width + cap) */}
       <div className="max-w-[1440px] mx-auto px-4 md:px-[60px]">
         <div

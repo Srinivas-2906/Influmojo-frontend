@@ -31,8 +31,9 @@ export const StatsSection = ({ stats, className }: StatsSectionProps) => {
             return (
               <div
                 key={index}
-                className="relative h-full w-full max-w-[164px] text-center"
+                className="relative h-full w-full text-center"
                 style={{
+                  width: 'clamp(140px, 11.39vw, 164px)',
                   minHeight: 'clamp(72px, 11vh, 96px)',
                   margin: '0 auto',
                 }}
