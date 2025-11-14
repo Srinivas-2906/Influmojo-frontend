@@ -25,7 +25,7 @@ export const StoriesSection = ({ onViewAll, className }: StoriesSectionProps) =>
       videoSrc: '/assets/gifs/success-story-1.gif',
       headline: 'Finally, a platform that gets influencers.',
       testimonial:
-        "Before Influmojo, I used to spend weeks chasing brand managers. Now, I just log in, apply, and get collaborations that fit my vibe. It's influencer marketing made simple.",
+        "Before Influmojo, I used to spend weeks chasing brand managers. Now, I just log in, apply, and get collaborations that fit my vibe. Marketing made simple.",
       rating: '4.9',
       views: '4.2M+ Views',
       reach: '250k+ Reach',
@@ -235,7 +235,7 @@ export const StoriesSection = ({ onViewAll, className }: StoriesSectionProps) =>
                 </g>
               </svg>
 
-              <div className="flex flex-col lg:flex-row relative z-10" style={{ padding: 'clamp(8px, 1.5vh, 16px)' }}>
+              <div className="flex flex-col lg:flex-row items-center relative z-10" style={{ padding: 'clamp(8px, 1.5vh, 16px)' }}>
                 {/* Left Side - Video */}
                 <div
                   className="relative overflow-hidden flex-shrink-0"
@@ -375,7 +375,7 @@ export const StoriesSection = ({ onViewAll, className }: StoriesSectionProps) =>
                 </div>
 
                 {/* Right Side - Content (Replicated from Testimonials) */}
-                <div className="flex-1 p-6 flex flex-col justify-between">
+                <div className="flex-1 p-6 flex flex-col justify-center">
                   <div>
                     {/* Name and Rating */}
                     <div className="flex items-center justify-between mb-3">
