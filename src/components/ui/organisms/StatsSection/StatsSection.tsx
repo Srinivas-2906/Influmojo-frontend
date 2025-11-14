@@ -16,13 +16,7 @@ export const StatsSection = ({ stats, className }: StatsSectionProps) => {
 
   return (
     <section className={cn('w-full', className)}>
-      <div
-        className="mx-auto w-full max-w-[1440px] px-4 md:px-[60px]"
-        style={{
-          marginTop: 'calc(-1 * min(84px, 9.5vh))',
-          paddingBottom: 'clamp(64px, 12vh, 128px)',
-        }}
-      >
+      <div className="stats-wrapper mx-auto w-full max-w-[1440px] px-4 md:px-[60px]">
         <div className="mx-auto grid max-w-[1128px] grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4 lg:gap-6">
           {displayStats.map((stat: StatItem, index: number) => {
             const valueColor = stat.color ?? '#FFFFFF';
@@ -81,6 +75,24 @@ export const StatsSection = ({ stats, className }: StatsSectionProps) => {
           })}
         </div>
       </div>
+      <style jsx>{`
+        .stats-wrapper {
+          margin-top: calc(-1 * min(87px, 9.7vh));
+          padding-bottom: clamp(64px, 12vh, 128px);
+        }
+
+        @media (min-width: 1440px) {
+          .stats-wrapper {
+            margin-top: calc(-1 * min(71px, 7.5vh));
+          }
+        }
+
+        @media (min-width: 1920px) {
+          .stats-wrapper {
+            margin-top: calc(-1 * min(63px, 6.7vh));
+          }
+        }
+      `}</style>
     </section>
   );
 };
