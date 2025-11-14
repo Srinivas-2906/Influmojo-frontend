@@ -7,7 +7,7 @@ export interface AdvantageStep {
   title: string;
   eyebrow?: string;
   description: string;
-  icon: LucideIcon;
+  icon: LucideIcon | string; // Can be a LucideIcon component or image path
   media?: {
     type: AdvantageMediaType;
     src?: string;

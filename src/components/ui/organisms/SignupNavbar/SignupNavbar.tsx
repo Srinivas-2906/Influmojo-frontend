@@ -25,7 +25,7 @@ export const SignupNavbar = ({ onClose, onLoginClick, className = "" }: SignupNa
           style={{
             width: "100%",
             maxWidth: 'clamp(1100px, 94.58vw, 1292px)', // 1292/1366 = 94.58vw
-            height: 'clamp(52px, 7.81vh, 60px)', // 60/768 = 7.81vh
+            height: 'clamp(60px, 9.38vh, 72px)', // Increased height
             background: `
               linear-gradient(0deg, rgba(248, 244, 232, 0.09), rgba(248, 244, 232, 0.09)),
               linear-gradient(0deg, rgba(68, 68, 68, 0.3), rgba(68, 68, 68, 0.3))
@@ -42,8 +42,8 @@ export const SignupNavbar = ({ onClose, onLoginClick, className = "" }: SignupNa
             className="flex w-full items-center justify-between"
         style={{
               gap: "clamp(8px, 2vw, 24px)",
-              paddingTop: "2px", // Minimal padding
-              paddingBottom: "2px", // Minimal padding
+              paddingTop: "clamp(8px, 1.04vh, 12px)", // Increased vertical padding
+              paddingBottom: "clamp(8px, 1.04vh, 12px)", // Increased vertical padding
               paddingLeft: "4px", // Minimal padding - hugs left
               paddingRight: "4px", // Minimal padding - hugs right
             }}
@@ -57,10 +57,10 @@ export const SignupNavbar = ({ onClose, onLoginClick, className = "" }: SignupNa
                 flex items-center justify-center
               "
               style={{
-                height: 'clamp(40px, 6.25vh, 48px)', // Reduced height
+                height: 'clamp(48px, 7.5vh, 56px)', // Increased height
                 minWidth: 'auto', // Auto width
-                padding: '4px 16px', // Reduced padding - hugs content
-                gap: '8px', // Reduced gap
+                padding: '6px 18px', // Slightly increased padding
+                gap: '10px', // Slightly increased gap
               }}
             >
               <img
@@ -68,7 +68,7 @@ export const SignupNavbar = ({ onClose, onLoginClick, className = "" }: SignupNa
                 alt="Influmojo"
                 className="object-contain"
                 style={{
-                  height: "clamp(28px, 4.69vh, 36px)", // Reduced logo size
+                  height: "clamp(32px, 5vh, 40px)", // Increased logo size
                   width: "auto",
                 }}
               />
@@ -183,10 +183,10 @@ export const SignupNavbar = ({ onClose, onLoginClick, className = "" }: SignupNa
                   flex items-center justify-center
                 "
                 style={{
-                  height: 'clamp(40px, 6.25vh, 48px)', // Reduced height - same as logo
+                  height: 'clamp(48px, 7.5vh, 56px)', // Increased height - same as logo
                   minWidth: 'auto', // Auto width - hugs content
-                  padding: '4px 20px', // Reduced padding - hugs text
-                  fontSize: 'clamp(14px, 2.34vh, 18px)', // Increased font size
+                  padding: '6px 24px', // Increased padding
+                  fontSize: 'clamp(16px, 2.6vh, 20px)', // Increased font size
                 }}
               >
                 Login

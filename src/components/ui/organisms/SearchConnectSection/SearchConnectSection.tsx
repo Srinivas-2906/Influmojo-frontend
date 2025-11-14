@@ -59,7 +59,7 @@ export const SearchConnectSection = ({
 
   return (
     <section
-      className={`relative w-full px-4 md:px-[74px] ${className}`}
+      className={`relative w-full px-4 md:px-[60px] ${className}`}
       style={{
         paddingTop: 'clamp(30px, 4.06vh, 40px)',
         paddingBottom: 'clamp(30px, 4.06vh, 40px)',

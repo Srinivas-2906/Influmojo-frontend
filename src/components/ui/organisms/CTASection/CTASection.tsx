@@ -41,6 +41,15 @@ export const CTASection = ({
         background: '#E23F14',
       }}
     >
+      {/* Radial blurred background */}
+      <div
+        className="pointer-events-none absolute left-1/2 top-1/2 h-[1360px] w-[1360px] -translate-x-1/2 -translate-y-1/2"
+        style={{
+          borderRadius: '1360px',
+          background: '#F37135',
+          filter: 'blur(194.85000610351562px)',
+        }}
+      />
       <div className="pointer-events-none absolute -top-[86px] left-1/2 h-[324px] w-[324px] -translate-x-1/2 opacity-[0.05]">
         <Image
           src="/assets/media/images/landing M.png"
@@ -89,7 +98,7 @@ export const CTASection = ({
           transition={{ duration: 0.8, ease: 'easeOut', delay: 0.25 }}
           viewport={{ once: true, amount: 0.3 }}
         >
-          <div className="pointer-events-none absolute left-1/2 top-1/2 h-[324px] w-[324px] -translate-x-1/2 -translate-y-[75%] opacity-70 mix-blend-screen md:-translate-y-[60%]">
+          <div className="pointer-events-none absolute left-1/2 top-1/2 h-[324px] w-[324px] -translate-x-1/2 -translate-y-[75%] mix-blend-screen md:-translate-y-[60%]">
             <Image
               src="/assets/media/images/landing M.png"
               alt="CTA background emblem"

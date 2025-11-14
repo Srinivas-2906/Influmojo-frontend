@@ -106,7 +106,7 @@ export const FeaturedInfluencersSection = ({
 
   return (
     <section 
-      className={cn('w-full px-4 md:px-[74px]', className)}
+      className={cn('w-full px-4 md:px-[60px]', className)}
       style={{
         paddingTop: 'clamp(20px, 4.06vh, 30px)',
         paddingBottom: 'clamp(40px, 8.66vh, 64px)',

@@ -10,18 +10,18 @@ import React, {
 } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { ScrollToPlugin } from 'gsap/ScrollToPlugin';
 import { Users, ShoppingCart, ShieldCheck, Rocket } from 'lucide-react';
 import Image from 'next/image';
 import { cn } from '@/lib/utils';
-import clsx from 'clsx';
 import {
   AdvantageStep,
   InfluMojoAdvantageSectionProps,
 } from './InfluMojoAdvantageSection.types';
 
-// Register GSAP plugin
+// Register GSAP plugins
 if (typeof window !== 'undefined') {
-  gsap.registerPlugin(ScrollTrigger);
+  gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
 }
 
 const DEFAULT_STEPS: AdvantageStep[] = [
@@ -30,7 +30,7 @@ const DEFAULT_STEPS: AdvantageStep[] = [
     title: 'Instant Collaborations',
     description:
       'Discover → Add to Cart → Pay → Done.\nLaunch verified influencer campaigns in minutes.',
-    icon: Users,
+    icon: '/assets/icons/brand--icons/Instant Collab.png',
     media: {
       type: 'placeholder',
       accentColor: '#B8B8B8',
@@ -39,10 +39,10 @@ const DEFAULT_STEPS: AdvantageStep[] = [
   },
   {
     id: 'verified-creators',
-    title: 'Verified Creator Marketplace',
+    title: '24×7 Brand Support',
     description:
-      'Access a curated catalog of vetted influencers.\nSee transparent pricing and performance insights instantly.',
-    icon: ShieldCheck,
+      'Help whenever you need it.\n\nOur team\'s always available to keep your collaborations running smoothly.',
+    icon: '/assets/icons/brand--icons/7 Brand Support.png',
     media: {
       type: 'image',
       src: '/assets/media/images/Dashboard.png',
@@ -51,10 +51,10 @@ const DEFAULT_STEPS: AdvantageStep[] = [
   },
   {
     id: 'smart-checkout',
-    title: 'Smart Checkout & Contracts',
+    title: 'Track Everything',
     description:
-      'Bundle deliverables into a single cart.\nSecure payments, automated contracts, and GST-compliant invoices.',
-    icon: ShoppingCart,
+      'Monitor live progress, payments, engagement, reach, and clicks -All from one smart, transparent dashboard.',
+    icon: '/assets/icons/brand--icons/Track.png',
     media: {
       type: 'video',
       src: '/assets/media/videos/work-1.mp4',
@@ -64,10 +64,10 @@ const DEFAULT_STEPS: AdvantageStep[] = [
   },
   {
     id: 'campaign-launch',
-    title: 'Campaign Launch in Seconds',
+    title: 'Effortless Campaigns',
     description:
-      'Approve draft content, track milestones, and go live effortlessly.\nMeasure ROI with real-time reporting dashboards.',
-    icon: Rocket,
+      'Post your campaign → Get influencer applications→\n\nCollaborate instantly with verified influencers.',
+    icon: '/assets/icons/brand--icons/Nationwide Campaigns.png',
     media: {
       type: 'placeholder',
       accentColor: '#B8B8B8',
@@ -77,11 +77,11 @@ const DEFAULT_STEPS: AdvantageStep[] = [
 ];
 
 const ICON_SIZE = 50;
-const INTERSECTION_LEFT = 249;
+const INTERSECTION_LEFT = 160;
 const DEFAULT_SLIDE_HEIGHT = 150;
 const ICON_SPACING = 144;
 const INTERSECTION_LEFT_CSS = `clamp(16px, ${(INTERSECTION_LEFT / 1440) * 100}vw, ${INTERSECTION_LEFT}px)`;
-const TEXT_MARGIN_LEFT_CSS = `calc(${INTERSECTION_LEFT_CSS} + 8px)`;
+const TEXT_MARGIN_LEFT_CSS = `calc(${INTERSECTION_LEFT_CSS} + 17px)`;
 
 export const InfluMojoAdvantageSection = ({
   className,
@@ -96,11 +96,11 @@ export const InfluMojoAdvantageSection = ({
     return [
       {
         ...src[0],
-        title: 'Verified Influencers',
+        title: 'Instant Collaborations',
         description:
           'Discover → Add to Cart → Pay → Done.\n\nLaunch verified influencer campaigns in minutes.',
       },
-      ...src.slice(1, 4),
+      ...src.slice(1),
     ];
   }, [stepsProp]);
 
@@ -111,6 +111,7 @@ export const InfluMojoAdvantageSection = ({
   const intersectionRef = useRef<HTMLDivElement | null>(null);
   const iconOffsetsRef = useRef<number[]>([]);
   const slideOffsetsRef = useRef<number[]>([]);
+  const scrollTriggerRef = useRef<{ start: number; end: number } | null>(null);
 
   const [slideHeight, setSlideHeight] = useState(DEFAULT_SLIDE_HEIGHT);
   const iconSpacing = ICON_SPACING;
@@ -183,17 +184,22 @@ export const InfluMojoAdvantageSection = ({
         scrollTrigger: {
           trigger: containerRef.current,
           start: 'top top',
-          end: 'bottom bottom',
-          scrub: 0.6,
+          end: '+=300%', // 300% viewport height scroll (75% per step for 4 steps)
+          scrub: 1.2,
+          pin: true, // Pin section - automatically handles spacing, no blank space!
+          pinSpacing: true, // Prevents overlap with next section
           snap:
             stepCount > 1
               ? {
                   snapTo: (value) =>
                     Math.round(value * (stepCount - 1)) / (stepCount - 1),
-                  duration: 0.4,
-                  ease: 'power3.inOut',
+                  duration: 0.6,
+                  ease: 'power1.inOut',
                 }
               : undefined,
+          onUpdate: (self) => {
+            scrollTriggerRef.current = self;
+          },
         },
       });
 
@@ -224,11 +230,27 @@ export const InfluMojoAdvantageSection = ({
 
   const handleIconClick = useCallback(
     (index: number) => {
-      if (!containerRef.current) return;
-      const rect = containerRef.current.getBoundingClientRect();
-      const stepHeight = rect.height / stepCount;
-      const targetScroll = rect.top + window.scrollY + index * stepHeight;
-      window.scrollTo({ top: targetScroll, behavior: 'smooth' });
+      if (!containerRef.current || !scrollTriggerRef.current || stepCount <= 1) return;
+
+      const st = scrollTriggerRef.current;
+      
+      // Calculate the target progress (0 to 1) for this step
+      const targetProgress = stepCount > 1 ? index / (stepCount - 1) : 0;
+      
+      // Get scroll range from ScrollTrigger
+      const start = st.start;
+      const end = st.end;
+      const scrollRange = end - start;
+      
+      // Calculate target scroll position
+      const targetScroll = start + scrollRange * targetProgress;
+      
+      // Use GSAP to animate scroll smoothly
+      gsap.to(window, {
+        duration: 1.2,
+        scrollTo: { y: targetScroll, autoKill: false },
+        ease: 'power1.inOut',
+      });
     },
     [stepCount]
   );
@@ -242,56 +264,93 @@ export const InfluMojoAdvantageSection = ({
     <section
       ref={containerRef}
       className={cn('relative w-full bg-[#F8F4E8]', className)}
-      style={{
-        height: '500vh', // 500vh = 125vh per step, more scroll room
-      }}
     >
-      <div
-        className="sticky top-0 left-0 right-0 z-10 w-full px-4 md:px-[74px]"
-        style={{ height: '100vh' }}
-      >
-        <div className="relative mx-auto flex h-full w-full max-w-[1320px] flex-col justify-center py-8">
+      <div className="relative w-full px-4 md:px-[60px] py-10" style={{ paddingTop: 'clamp(60px, 8vh, 80px)' }}>
+        <div className="relative mx-auto flex w-full max-w-[1200px] flex-col py-6">
           {/* Header */}
-          <div className="mb-3 flex flex-col gap-2">
+          <div>
             <button
               type="button"
-              className="self-start rounded-full bg-secondary px-4 py-1.5 font-poppins text-xs font-semibold text-white shadow-sm transition hover:opacity-90"
+              className="font-roboto font-semibold text-white transition-all duration-200 hover:opacity-90"
+              style={{
+                width: 'auto',
+                height: 'clamp(34px, 5.28vh, 39px)',
+                background: '#F37135',
+                borderRadius: '100px',
+                padding: 'clamp(8px, 1.35vh, 10px) clamp(12px, 1.3vw, 16px)',
+                fontSize: 'clamp(12px, 2.17vh, 16px)',
+                lineHeight: '120%',
+                marginBottom: 'clamp(12px, 2.44vh, 18px)',
+              }}
             >
               I am a Brand
             </button>
+
+            {/* Heading */}
             <h2
-              className="font-alice text-tertiary"
+              className="font-roboto-serif text-tertiary"
               style={{
-                fontSize: 'clamp(28px, 2.5vw, 36px)',
+                fontSize: 'clamp(24px, 4.4vh, 34px)',
                 lineHeight: '110%',
+                letterSpacing: '-0.5px',
+                color: '#20536D',
+                marginBottom: 'clamp(12px, 2.44vh, 18px)',
+                fontWeight: 700,
               }}
             >
               The InfluMojo Advantage
             </h2>
-          </div>
 
-          {/* Centered subheading */}
-          <div className="mb-6 text-center">
-            <h3
-              className="font-alice text-tertiary"
-              style={{
-                fontSize: 'clamp(20px, 1.8vw, 26px)',
-                lineHeight: '110%',
-              }}
-            >
-              Collaborate in Seconds.
-            </h3>
+            {/* Centered subheading */}
+            <div className="mb-5 text-center">
+              <h3
+                className="font-roboto-serif text-tertiary"
+                style={{
+                  fontSize: 'clamp(24px, 4.4vh, 34px)',
+                  lineHeight: '110%',
+                  letterSpacing: '-0.5px',
+                  color: '#20536D',
+                  fontWeight: 700,
+                }}
+              >
+                Collaborate in Seconds.
+              </h3>
+            </div>
           </div>
 
           {/* Vertical line - Fixed at intersection */}
           <div
             ref={intersectionRef}
             data-intersection
-            className="absolute w-px bg-tertiary/20 z-0"
+            className="absolute z-0"
             style={{
               left: INTERSECTION_LEFT_CSS,
-              top: '150px',
-              bottom: '150px',
+              top: '160px',
+              bottom: '125px',
+              width: '2px',
+              backgroundColor: '#20536D',
+            }}
+          />
+          {/* Top circle on vertical line */}
+          <div
+            className="absolute z-0 rounded-full"
+            style={{
+              left: `calc(${INTERSECTION_LEFT_CSS} - 6px)`,
+              top: '154px',
+              width: '12px',
+              height: '12px',
+              backgroundColor: '#20536D',
+            }}
+          />
+          {/* Bottom circle on vertical line */}
+          <div
+            className="absolute z-0 rounded-full"
+            style={{
+              left: `calc(${INTERSECTION_LEFT_CSS} - 6px)`,
+              bottom: '119px',
+              width: '12px',
+              height: '12px',
+              backgroundColor: '#20536D',
             }}
           />
 
@@ -307,34 +366,27 @@ export const InfluMojoAdvantageSection = ({
                 <div
                   key={step.id}
                   data-slide
-                  className="grid grid-cols-1 lg:grid-cols-[1fr_auto] gap-16 w-full items-center py-6"
-                  style={{ paddingRight: INTERSECTION_LEFT_CSS }}
+                  className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1fr_auto] py-4"
+                  style={{ paddingRight: `calc(${INTERSECTION_LEFT_CSS} - 24px)` }}
                 >
                   {/* Left: Text Content */}
                   <div
-                    className="flex w-full max-w-[480px] flex-col items-start justify-center gap-2 pr-4 text-left"
+                    className="flex w-full max-w-[420px] flex-col items-start justify-center gap-1.5 pr-3 text-left"
                     style={{ marginLeft: TEXT_MARGIN_LEFT_CSS }}
                   >
                     <h4
-                      className={clsx(
-                        'text-secondary',
-                        index === 0 ? 'font-roboto font-medium' : 'font-poppins font-semibold'
-                      )}
+                      className="text-secondary font-roboto font-medium"
                       style={{
-                        fontSize:
-                          index === 0 ? '30px' : 'clamp(18px, 1.6vw, 22px)',
-                        lineHeight: index === 0 ? '150%' : '120%',
+                        fontSize: '30px',
+                        lineHeight: '150%',
                       }}
                     >
                       {step.title}
                     </h4>
                     <div
-                      className={clsx(
-                        index === 0 ? 'font-roboto text-tertiary' : 'font-poppins text-tertiary'
-                      )}
+                      className="font-roboto text-tertiary"
                       style={{
-                        fontSize:
-                          index === 0 ? '20px' : 'clamp(13px, 1vw, 15px)',
+                        fontSize: '20px',
                         lineHeight: '150%',
                       }}
                     >
@@ -349,10 +401,10 @@ export const InfluMojoAdvantageSection = ({
                     <div
                       className="relative overflow-hidden rounded-xl border border-white/70 shadow-md"
                       style={{
-                        width: 'min(320px, 35vw)',
-                        height: 'min(220px, 24vw)',
+                        width: 'min(300px, 32vw)',
+                        height: 'min(200px, 22vw)',
                         backgroundColor: step.media?.accentColor ?? '#B8B8B8',
-                        marginLeft: '40px',
+                        marginLeft: '32px',
                       }}
                     >
                       {step.media?.type === 'image' && step.media.src && (
@@ -380,7 +432,17 @@ export const InfluMojoAdvantageSection = ({
 
                       {(!step.media || step.media.type === 'placeholder') && (
                         <div className="flex h-full flex-col items-center justify-center gap-2 text-tertiary/50">
-                          <step.icon className="h-10 w-10" />
+                          {typeof step.icon === 'string' ? (
+                            <Image
+                              src={step.icon}
+                              alt={step.title}
+                              width={40}
+                              height={40}
+                              className="object-contain"
+                            />
+                          ) : (
+                            <step.icon className="h-10 w-10" />
+                          )}
                           <span className="font-poppins text-xs uppercase tracking-wider">
                             Coming Soon
                           </span>
@@ -394,28 +456,28 @@ export const InfluMojoAdvantageSection = ({
           </div>
 
           {/* Timeline - GSAP controlled with SNAP */}
-          <div className="relative mb-6" style={{ height: '80px', overflow: 'visible' }}>
+          <div className="relative mb-5" style={{ height: '68px', overflow: 'visible' }}>
             {/* Horizontal line - Fixed */}
-            <div className="pointer-events-none absolute left-0 right-0 top-1/2 h-px -translate-y-1/2 bg-tertiary/20" />
+            <div className="pointer-events-none absolute left-0 right-0 top-1/2 -translate-y-1/2" style={{ height: '2px', backgroundColor: '#20536D' }} />
 
             {/* Icons container - GSAP moves this with SNAP */}
             <div
               ref={timelineRef}
-              className="relative flex items-center py-4"
+              className="relative flex items-center py-3"
               style={{
                 gap: `${iconSpacing}px`,
                 paddingLeft: `calc(clamp(16px, ${(INTERSECTION_LEFT / 1440) * 100}vw, ${INTERSECTION_LEFT}px) - ${ICON_SIZE / 2}px)`,
               }}
             >
               {steps.map((step, index) => {
-                const Icon = step.icon ?? Users;
+                const isIconImage = typeof step.icon === 'string';
                 return (
                   <button
                     key={step.id}
                     type="button"
                     onClick={() => handleIconClick(index)}
                     data-icon
-                    className="relative flex shrink-0 items-center justify-center rounded-full"
+                    className="relative flex shrink-0 items-center justify-center rounded-full overflow-hidden"
                     style={{
                       width: `${ICON_SIZE}px`,
                       height: `${ICON_SIZE}px`,
@@ -423,7 +485,17 @@ export const InfluMojoAdvantageSection = ({
                       opacity: 1,
                     }}
                   >
-                    <Icon className="h-6 w-6 text-white" strokeWidth={2.5} />
+                    {isIconImage ? (
+                      <Image
+                        src={step.icon as string}
+                        alt={step.title}
+                        width={24}
+                        height={24}
+                        className="object-contain"
+                      />
+                    ) : (
+                      <step.icon className="h-6 w-6 text-white" strokeWidth={2.5} />
+                    )}
                   </button>
                 );
               })}
@@ -431,18 +503,18 @@ export const InfluMojoAdvantageSection = ({
           </div>
 
           {/* CTA buttons */}
-          <div className="flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
+          <div className="flex flex-col items-center gap-3 pt-2 sm:flex-row sm:justify-center">
             <button
               type="button"
               onClick={onPrimaryCta}
-              className="rounded-full bg-secondary px-8 py-2 font-poppins text-sm font-semibold text-white shadow-sm transition hover:opacity-90"
+              className="rounded-full bg-secondary px-12 py-2 font-poppins text-sm font-semibold text-white shadow-sm transition hover:opacity-90"
             >
               {primaryLabel}
             </button>
             <button
               type="button"
               onClick={onSecondaryCta}
-              className="rounded-full border-2 border-tertiary bg-transparent px-8 py-2 font-poppins text-sm font-semibold text-tertiary transition hover:bg-tertiary/5"
+              className="rounded-full border-2 border-tertiary bg-transparent px-12 py-2 font-poppins text-sm font-semibold text-tertiary transition hover:bg-tertiary/5"
             >
               {secondaryLabel}
             </button>

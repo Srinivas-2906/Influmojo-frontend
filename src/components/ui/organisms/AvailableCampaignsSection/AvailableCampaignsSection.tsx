@@ -104,7 +104,7 @@ export const AvailableCampaignsSection = ({
 
   return (
     <section
-      className={cn('w-full px-4 md:px-[74px] bg-white', className)}
+      className={cn('w-full px-4 md:px-[60px] bg-white', className)}
       style={{
         paddingTop: 'clamp(30px, 4.06vh, 40px)',
         paddingBottom: 'clamp(30px, 4.06vh, 40px)',

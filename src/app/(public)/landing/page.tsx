@@ -14,7 +14,6 @@ import { TestimonialsSection } from "@/components/ui/organisms/TestimonialsSecti
 import { StoriesSection } from "@/components/ui/organisms/StoriesSection";
 import { AppDownloadSection } from "@/components/ui/organisms/AppDownloadSection";
 import { Footer } from "@/components/ui/organisms/Footer";
-import { Navbar } from "@/components/ui/organisms/Navbar";
 import { InfluMojoAdvantageSection } from "@/components/ui/organisms/InfluMojoAdvantageSection";
 
 /**
@@ -102,13 +101,10 @@ export default function LandingPage() {
 
 	return (
 		<div className="relative w-full min-h-screen bg-white overflow-x-hidden">
-			{/* Fixed Navbar */}
-			<Navbar onLoginClick={handleLoginClick} />
-			
 			{/* Hero Section */}
 			<HeroSection
 				backgroundImage="https://storage.googleapis.com/tagjs-prod.appspot.com/v1/P9rchu1gMB/722yx9gv_expires_30_days.png"
-				showNavbar={false}
+				showNavbar={true}
 				showLoginModal={true}
 				showSearchBar={true}
 				showHeroText={true}

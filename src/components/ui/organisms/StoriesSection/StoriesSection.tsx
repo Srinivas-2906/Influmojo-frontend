@@ -32,7 +32,7 @@ export const StoriesSection = ({ onViewAll, className }: StoriesSectionProps) =>
   return (
     <section
       className={cn(
-        'relative w-full px-4 md:px-[74px]',
+        'relative w-full px-4 md:px-[60px]',
         className
       )}
       style={{

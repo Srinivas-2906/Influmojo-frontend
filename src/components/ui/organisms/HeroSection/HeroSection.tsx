@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
-import { Navbar } from '@/components/ui/organisms/Navbar';
+import { SignupNavbar } from '@/components/ui/organisms/SignupNavbar';
 import { OtpModal } from '@/components/features/auth/OtpModal';
 import { SearchBar } from '@/components/ui/molecules/SearchBar';
 import { HeroText } from '@/components/ui/atoms/HeroText';
@@ -51,6 +51,15 @@ export const HeroSection = ({
           backgroundImage: backgroundImage ? `url('${backgroundImage}')` : 'none',
           filter: showLogin ? 'blur(25px)' : 'none',
           transform: showLogin ? 'scale(1.1)' : 'none',
+        }}
+      />
+
+      {/* Linear Gradient Overlay - Bottom Dark Shade */}
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background: 'linear-gradient(to bottom, transparent 0%, transparent 50%, rgba(0, 0, 0, 0.3) 70%, rgba(0, 0, 0, 0.6) 100%)',
+          zIndex: 10,
         }}
       />
 
@@ -125,7 +134,7 @@ export const HeroSection = ({
         {/* Navigation - Always on top */}
         {showNavbar && (
           <div className="pointer-events-auto">
-            <Navbar onLoginClick={handleLoginClick} />
+            <SignupNavbar onLoginClick={handleLoginClick} />
           </div>
         )}
       </div>

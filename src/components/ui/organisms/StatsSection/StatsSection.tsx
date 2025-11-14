@@ -17,7 +17,7 @@ export const StatsSection = ({ stats, className }: StatsSectionProps) => {
   return (
     <section className={cn('w-full', className)}>
       <div
-        className="mx-auto w-full max-w-[1440px] px-2 sm:px-4 lg:px-6"
+        className="mx-auto w-full max-w-[1440px] px-4 md:px-[60px]"
         style={{
           marginTop: 'calc(-1 * min(84px, 9.5vh))',
           paddingBottom: 'clamp(64px, 12vh, 128px)',

@@ -122,7 +122,7 @@ export const HeyFamSection = ({ className }: HeyFamSectionProps) => {
 
   return (
     <section 
-      className={cn('w-full px-4 md:px-[74px]', className)}
+      className={cn('w-full px-4 md:px-[60px]', className)}
       style={{
         paddingTop: 'clamp(30px, 4.06vh, 40px)',      // Reduced top spacing
         paddingBottom: 'clamp(30px, 4.06vh, 40px)',   // Bottom spacing

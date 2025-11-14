@@ -48,6 +48,24 @@ export const SearchBar = ({
           WebkitBackdropFilter: 'blur(50px)',
         }}
       >
+        <style dangerouslySetInnerHTML={{ __html: `
+          #search-input::placeholder {
+            color: rgba(255, 255, 255, 0.8) !important;
+            opacity: 1;
+          }
+          #search-input::-webkit-input-placeholder {
+            color: rgba(255, 255, 255, 0.8) !important;
+            opacity: 1;
+          }
+          #search-input::-moz-placeholder {
+            color: rgba(255, 255, 255, 0.8) !important;
+            opacity: 1;
+          }
+          #search-input:-ms-input-placeholder {
+            color: rgba(255, 255, 255, 0.8) !important;
+            opacity: 1;
+          }
+        ` }} />
         {/* Input Field - Actual functional input */}
         <input
           id="search-input"
@@ -56,12 +74,13 @@ export const SearchBar = ({
           onChange={handleInputChange}
           placeholder={placeholder}
           autoComplete="off"
-          className="w-full h-full bg-transparent outline-none border-none text-white font-poppins"
+          className="w-full h-full bg-transparent outline-none border-none font-poppins"
           style={{
-            fontSize: 'clamp(11px, 1.62vh, 12px)',
+            fontSize: '14px',
             lineHeight: '100%',
-            color: '#FFFFFF',
-            caretColor: '#FFFFFF',
+            fontWeight: 500,
+            color: 'rgba(255, 255, 255, 0.8)',
+            caretColor: 'rgba(255, 255, 255, 0.8)',
             paddingLeft: 'clamp(16px, 2.43vh, 18px)',
             paddingRight: 'clamp(40px, 5.41vh, 50px)',
             WebkitAppearance: 'none',
