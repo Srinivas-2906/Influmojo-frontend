@@ -43,24 +43,11 @@ export const CTASection = ({
     >
       {/* Radial blurred background */}
       <div
-        className="pointer-events-none absolute left-1/2 top-1/2 h-[1360px] w-[1360px]"
+        className="pointer-events-none absolute left-1/2 top-1/2 h-[1360px] w-[1360px] -translate-x-1/2 -translate-y-1/2"
         style={{
           borderRadius: '1360px',
           background: '#F37135',
-          // Safari fixes for filter and transform
           filter: 'blur(194.85000610351562px)',
-          WebkitFilter: 'blur(194.85000610351562px)',
-          transform: 'translate(-50%, -50%)',
-          WebkitTransform: 'translate(-50%, -50%)',
-          // Ensure visibility in Safari
-          visibility: 'visible',
-          opacity: 1,
-          // Force hardware acceleration
-          willChange: 'transform',
-          WebkitBackfaceVisibility: 'hidden',
-          backfaceVisibility: 'hidden',
-          // Ensure proper rendering
-          zIndex: 0,
         }}
       />
       <div className="pointer-events-none absolute -top-[86px] left-1/2 h-[324px] w-[324px] -translate-x-1/2 opacity-[0.05]">

@@ -48,12 +48,12 @@ export const HowItWorksSection = ({ className, isSticky = true }: HowItWorksSect
           />
         </div>
         
-        <div className="relative w-full h-full mx-auto px-4 md:px-[60px] 2xl:px-[80px]" style={{ maxWidth: 'min(1440px, 95vw)' }}>
+        <div className="relative w-full h-full max-w-[1440px] mx-auto px-4 md:px-[40px]">
           <button
             className="absolute font-roboto-serif font-semibold text-white transition-all hover:opacity-90"
             style={{
               top: 'clamp(36px, 5.73vh, 44px)',
-              left: 'clamp(16px, 4vw, 60px)',
+              left: '40px',
               height: 'clamp(34px, 5.08vh, 39px)',
               background: '#F37135',
               borderRadius: '100px',

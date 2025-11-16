@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { authAPI } from "@/services/apiService";
+import { TestOtpPrompt } from "../TestOtpPrompt";
 
 interface OtpModalProps {
   onClose?: () => void;
@@ -12,6 +13,8 @@ export const OtpModal = ({ onClose }: OtpModalProps) => {
   const [otp, setOtp] = useState(["", "", "", ""]);
   const [phoneNumber, setPhoneNumber] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const [testOtp, setTestOtp] = useState<string | undefined>(undefined);
+  const [showTestOtp, setShowTestOtp] = useState(false);
   const inputs = useRef<Array<HTMLInputElement | null>>([]);
 
   const setDigit = (i: number, v: string) => {
@@ -50,13 +53,14 @@ export const OtpModal = ({ onClose }: OtpModalProps) => {
       const response = await authAPI.sendOTP(`+91${phoneNumber}`);
       
       setIsOtpSent(true);
-      // In development, show the OTP for testing
-      if (response.otp) {
-        console.log('📱 OTP for testing:', response.otp);
-        alert(`OTP sent! For testing: ${response.otp}`);
-      } else {
-        alert('OTP sent successfully! Please check your phone.');
+      
+      // Show test OTP prompt when available
+      if (response?.otp) {
+        setTestOtp(response.otp);
+        setShowTestOtp(true);
       }
+      
+      console.log('📱 OTP sent to:', `+91${phoneNumber}`);
     } catch (error) {
       console.error('Error sending OTP:', error);
       const errorMessage = error instanceof Error ? error.message : 'Failed to send OTP. Please try again.';
@@ -101,11 +105,13 @@ export const OtpModal = ({ onClose }: OtpModalProps) => {
       // Use the existing authAPI service
       const response = await authAPI.sendOTP(`+91${phoneNumber}`);
       
-      // In development, show the OTP for testing
-      if (response.otp) {
-        console.log('📱 OTP resent for testing:', response.otp);
+      // Show test OTP prompt when available
+      if (response?.otp) {
+        setTestOtp(response.otp);
+        setShowTestOtp(true);
       }
-      alert('OTP resent successfully');
+      
+      console.log('📱 OTP resent to:', `+91${phoneNumber}`);
     } catch (error) {
       console.error('Error resending OTP:', error);
       alert(error instanceof Error ? error.message : 'Failed to resend OTP. Please try again.');
@@ -116,6 +122,14 @@ export const OtpModal = ({ onClose }: OtpModalProps) => {
 
   return (
     <div className="fixed inset-0" style={{ zIndex: 20 }}>
+      {/* Test OTP system prompt (glass) */}
+      <TestOtpPrompt
+        isOpen={showTestOtp}
+        otp={testOtp}
+        phoneNumber={phoneNumber ? `+91 ${phoneNumber}` : undefined}
+        onClose={() => setShowTestOtp(false)}
+      />
+      
       {/* Centered modal wrapper - responsive positioning */}
       <div className="relative z-20 flex min-h-full items-center justify-center px-4" style={{ paddingTop: 'clamp(60px, 10vh, 120px)' }}>
         {/* Modal container - responsive sizing */}
@@ -127,9 +141,8 @@ export const OtpModal = ({ onClose }: OtpModalProps) => {
             height: 'auto',
             borderRadius: "14px",
             border: "2px solid #FFFFFF",
-            background: "rgba(68, 68, 68, 0.5)", // Fallback for Safari
+            background: "#4444444D",
             backdropFilter: "blur(50px)",
-            WebkitBackdropFilter: "blur(50px)",
           }}
         >
           {/* Close button - positioned diagonally higher */}

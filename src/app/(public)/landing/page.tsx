@@ -149,7 +149,7 @@ export default function LandingPage() {
 	};
 
 	return (
-		<div className="relative w-full min-h-screen bg-white" style={{ overflowX: 'hidden' }}>
+		<div className="relative w-full min-h-screen bg-white overflow-x-hidden">
 			{/* Hero Section */}
 			<HeroSection
 				backgroundImage="https://storage.googleapis.com/tagjs-prod.appspot.com/v1/P9rchu1gMB/722yx9gv_expires_30_days.png"

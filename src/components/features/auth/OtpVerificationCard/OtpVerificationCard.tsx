@@ -83,21 +83,20 @@ export const OtpVerificationCard = ({
     <div
       className={cn('relative w-full text-white', className)}
       style={{
-        width: 'clamp(280px, 85vw, 364px)', // Responsive width from mobile to desktop
-        maxWidth: '364px', // Max width at 1440px baseline
-        minHeight: 'clamp(400px, 58vh, 534px)', // Responsive height
+        width: 'clamp(300px, 26.65vw, 364px)',
+        minHeight: 'clamp(420px, 60vh, 534px)',
         borderRadius: '14px',
         border: '2px solid #FFFFFF',
-        background: 'rgba(68, 68, 68, 0.5)', // Fallback for Safari
+        background: '#4444444D',
         backdropFilter: 'blur(50px)',
         WebkitBackdropFilter: 'blur(50px)',
-        padding: 'clamp(18px, 2.5vh, 28px)', // Responsive padding
+        padding: 'clamp(20px, 3vh, 28px)',
       }}
     >
       <h2
         className="font-roboto text-center"
         style={{
-          fontSize: 'clamp(18px, 2.5vh, 24px)', // Responsive heading
+          fontSize: 'clamp(18px, 2.5vh, 24px)',
           fontWeight: 700,
           lineHeight: '100%',
           marginBottom: 'clamp(18px, 3vh, 24px)',
@@ -123,10 +122,11 @@ export const OtpVerificationCard = ({
         <p
           className="font-roboto truncate text-left"
           style={{
-            fontSize: 'clamp(14px, 2.2vh, 16px)',
+            fontSize: 'clamp(15px, 2.4vh, 18px)',
             fontWeight: 500,
             lineHeight: '120%',
             maxWidth: '80%',
+            textTransform: 'uppercase',
           }}
         >
           {userName ?? 'Not provided'}
@@ -155,7 +155,7 @@ export const OtpVerificationCard = ({
         <p
           className="font-roboto text-left text-white/80"
           style={{
-            fontSize: 'clamp(13px, 2vh, 15px)',
+            fontSize: 'clamp(14px, 2.2vh, 16px)',
             fontWeight: 500,
             lineHeight: '120%',
             marginTop: 'clamp(6px, 1vh, 10px)',
@@ -171,13 +171,12 @@ export const OtpVerificationCard = ({
           fontSize: 'clamp(13px, 2vh, 14px)', // Responsive text
           fontWeight: 500,
           lineHeight: '100%',
-          marginTop: 'clamp(20px, 3vh, 24px)',
         }}
       >
         Enter OTP
       </p>
 
-      <div className="flex justify-between" style={{ marginTop: 'clamp(16px, 2.5vh, 16px)', gap: 'clamp(8px, 1.2vw, 12px)' }}>
+      <div className="mt-4 flex justify-between gap-3">
         {otp.map((digit, index) => (
           <input
             key={index}
@@ -192,12 +191,12 @@ export const OtpVerificationCard = ({
             maxLength={1}
             className="text-center font-roboto font-semibold text-white outline-none focus:ring-2 focus:ring-white/60 transition-all"
             style={{
-              width: 'clamp(56px, 8vw, 64px)', // Responsive OTP box
-              height: 'clamp(56px, 8vw, 64px)',
+              width: '64px',
+              height: '64px',
               borderRadius: '10px',
               border: '1px solid rgba(255, 255, 255, 0.5)',
               background: 'rgba(255, 255, 255, 0.1)',
-              fontSize: 'clamp(20px, 3vw, 22px)', // Responsive font size
+              fontSize: '22px',
             }}
           />
         ))}
@@ -225,9 +224,9 @@ export const OtpVerificationCard = ({
       <div
         className="mt-6 flex items-center rounded-[14px] bg-white"
         style={{
-          minHeight: 'clamp(44px, 6.5vh, 50px)', // Responsive height
-          padding: 'clamp(12px, 2vh, 16px) clamp(12px, 2vw, 16px)',
-          marginTop: 'clamp(20px, 3vh, 24px)',
+          minHeight: '50px',
+          paddingLeft: 'clamp(12px, 2vw, 16px)',
+          paddingRight: 'clamp(12px, 2vw, 16px)',
         }}
       >
         <div className="flex items-center" style={{ gap: 'clamp(8px, 1.2vw, 12px)', flex: 1 }}>
@@ -262,8 +261,8 @@ export const OtpVerificationCard = ({
           alt="Captcha"
           className="flex-shrink-0 ml-auto"
           style={{
-            width: 'clamp(20px, 3vw, 24px)', // Responsive icon
-            height: 'clamp(20px, 3vw, 24px)',
+            width: '24px',
+            height: '24px',
             objectFit: 'contain',
           }}
         />
@@ -278,11 +277,10 @@ export const OtpVerificationCard = ({
           canVerify ? 'hover:opacity-90' : 'opacity-50 cursor-not-allowed'
         )}
         style={{
-          height: 'clamp(44px, 6.5vh, 50px)', // Responsive height
+          height: '50px',
           background: '#F37135',
-          fontSize: 'clamp(13px, 2vh, 14px)', // Responsive text
+          fontSize: '14px',
           fontWeight: 600,
-          marginTop: 'clamp(20px, 3vh, 24px)',
         }}
       >
         {isLoading ? 'Verifying...' : 'Verify OTP'}
@@ -295,7 +293,6 @@ export const OtpVerificationCard = ({
           fontSize: 'clamp(11px, 1.8vh, 12px)',
           fontWeight: 500,
           lineHeight: '100%',
-          marginTop: 'clamp(16px, 2.5vh, 16px)',
         }}
       >
         Didn't receive the code?{' '}

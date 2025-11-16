@@ -2,7 +2,6 @@
 
 import React, { useState } from 'react';
 import { SignupForm, SignupData } from '@/components/features/auth/SignupForm';
-import { OtpModal } from '@/components/features/auth/OtpModal';
 import { OtpVerificationCard } from '@/components/features/auth/OtpVerificationCard';
 import { TestOtpPrompt } from '@/components/features/auth/TestOtpPrompt';
 import { SignupNavbar } from '@/components/ui/organisms/SignupNavbar';
@@ -21,10 +20,8 @@ import { authAPI } from '@/services/apiService';
  */
 export default function SignupInfluencerPage() {
   const [showOtpVerification, setShowOtpVerification] = useState(false);
-  const [showLoginModal, setShowLoginModal] = useState(false);
   const [signupData, setSignupData] = useState<SignupData | null>(null);
   const [isLoading, setIsLoading] = useState(false);
-  const isOverlayActive = showLoginModal;
   const [testOtp, setTestOtp] = useState<string | undefined>(undefined);
   const [showTestOtp, setShowTestOtp] = useState(false);
 
@@ -114,14 +111,10 @@ export default function SignupInfluencerPage() {
     // Implement Google OAuth flow
   };
 
-  // Handle login click - show login modal
+  // Handle login navigation
   const handleLoginClick = () => {
-    setShowLoginModal(true);
-  };
-
-  // Handle close login modal
-  const handleCloseLoginModal = () => {
-    setShowLoginModal(false);
+    console.log('Login clicked');
+    // Navigate to login page or show login modal
   };
 
   // Handle explore campaigns
@@ -131,7 +124,7 @@ export default function SignupInfluencerPage() {
   };
 
   return (
-    <div className="w-full min-h-screen relative bg-white" style={{ overflowX: 'hidden' }}>
+    <div className="w-full min-h-screen relative bg-white" style={{ overflowX: 'clip' }}>
       {/* Fixed SignupNavbar - Above all sections */}
       <div className="relative z-50">
         <SignupNavbar onLoginClick={handleLoginClick} />
@@ -144,15 +137,9 @@ export default function SignupInfluencerPage() {
         phoneNumber={signupData ? `${signupData.countryCode} ${signupData.mobileNumber}` : undefined}
         onClose={() => setShowTestOtp(false)}
       />
-
-      {/* Login Modal - appears when Login button is clicked */}
-      {showLoginModal && <OtpModal onClose={handleCloseLoginModal} />}
-
-      {/* OTP inline card is rendered in the right column below */}
-
       {/* Hero Section - Two Column Layout with Background */}
       <section
-        className="relative w-full px-4 md:px-[60px] 2xl:px-[80px]"
+        className="relative w-full px-4 md:px-[40px]"
         style={{
           minHeight: '100vh', // Full viewport height
           display: 'flex',
@@ -163,13 +150,11 @@ export default function SignupInfluencerPage() {
       >
         {/* Background Image with Overlay - Same as landing page */}
         <div
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat transition-all duration-300"
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
           style={{
             backgroundImage: 'url(https://storage.googleapis.com/tagjs-prod.appspot.com/v1/P9rchu1gMB/722yx9gv_expires_30_days.png)',
             opacity: 1,
             zIndex: 0,
-            filter: isOverlayActive ? 'blur(25px)' : 'none',
-            transform: isOverlayActive ? 'scale(1.1)' : 'none',
           }}
         >
           {/* Dark Overlay - Darker to match design */}
@@ -180,41 +165,24 @@ export default function SignupInfluencerPage() {
             }}
           />
         </div>
-
-        {/* Dark Overlay - only when login modal is shown */}
-        {showLoginModal && (
-          <div
-            className="fixed inset-0 transition-opacity duration-300 pointer-events-none"
-            style={{
-              background: 'rgba(0, 0, 0, 0.25)',
-              zIndex: 19,
-            }}
-          />
-        )}
-          <div 
-            className="relative z-10 w-full mx-auto transition-all duration-300" 
-            style={{ 
-              maxWidth: 'min(1440px, 95vw)',
-              filter: showLoginModal ? 'blur(25px)' : 'none',
-            }}
-          >
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8 lg:gap-12 items-center">
+        <div className="relative z-10 w-full max-w-[1440px] mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
               {/* Left Column - Marketing Content */}
               <div className="flex flex-col justify-end" style={{ 
-                minHeight: 'clamp(400px, 60vh, 80vh)',
-                paddingTop: 'clamp(40px, 6vh, 80px)',
-                paddingBottom: 'clamp(40px, 8vh, 96px)',
-                paddingRight: 'clamp(16px, 2.5vw, 40px)'
+                minHeight: '80vh',
+                paddingTop: 'clamp(40px, 8vh, 80px)',
+                paddingBottom: 'clamp(48px, 12vh, 96px)',
+                paddingRight: 'clamp(20px, 3vw, 40px)'
               }}>
                 {/* Main Heading - Large and Bold */}
                 <h1
                   className="font-roboto-serif text-white"
                   style={{
                     fontWeight: 700,
-                    fontSize: 'clamp(32px, 5.5vh, 72px)', // Responsive heading
+                    fontSize: 'clamp(40px, 7.8vh, 72px)', // Larger heading
                     lineHeight: '110%',
                     letterSpacing: '-1%',
-                    marginBottom: 'clamp(20px, 3vh, 36px)',
+                    marginBottom: 'clamp(24px, 4vh, 36px)',
                   }}
                 >
                   Get Verified Collabs.
@@ -227,10 +195,10 @@ export default function SignupInfluencerPage() {
                   className="font-roboto text-white"
                   style={{
                     fontWeight: 300,
-                    fontSize: 'clamp(14px, 2.2vh, 20px)',
+                    fontSize: 'clamp(16px, 2.6vh, 20px)',
                     lineHeight: '150%',
                     letterSpacing: '0%',
-                    maxWidth: 'clamp(280px, 36vw, 520px)',
+                    maxWidth: '520px',
                     opacity: 0.95
                   }}
                 >
@@ -240,8 +208,8 @@ export default function SignupInfluencerPage() {
                 </p>
               </div>
 
-              {/* Right Column - Form or OTP Card (inline) */}
-              <div className="flex justify-center lg:justify-end items-start" style={{ marginTop: 'clamp(20px, 3vh, 32px)' }}>
+              {/* Right Column - Form/OTP Card */}
+            <div className="flex justify-center lg:justify-end items-start">
                 {showOtpVerification && signupData ? (
                   <OtpVerificationCard
                     userName={signupData.fullName}
@@ -268,26 +236,24 @@ export default function SignupInfluencerPage() {
       <BenefitsSection />
 
       {/* CTA Button between Benefits and How It Works */}
-      <div className="w-full flex justify-center px-4 md:px-[60px] 2xl:px-[80px]" style={{ marginTop: 'clamp(20px, 3vh, 28px)', marginBottom: 'clamp(4px, 0.8vh, 8px)' }}>
-        <div style={{ maxWidth: 'min(1440px, 95vw)' }} className="w-full flex justify-center">
-          <button
-            onClick={handleExploreCampaigns}
-            className="font-roboto text-white transition-all hover:opacity-90 flex items-center justify-center"
-            style={{
-              width: 'clamp(200px, 20vw, 280px)',
-              height: 'clamp(40px, 6vh, 51px)',
-              borderRadius: '999px',
-              background: '#F37135',
-              border: 'none',
-              fontSize: 'clamp(13px, 2vh, 16px)',
-              fontWeight: 600,
-              lineHeight: '100%',
-              boxShadow: '0px 8px 20px rgba(243, 113, 53, 0.35)',
-            }}
-          >
-            Join the Influencer network
-          </button>
-        </div>
+      <div className="w-full flex justify-center px-2" style={{ marginTop: 'clamp(20px, 3vh, 28px)', marginBottom: 'clamp(4px, 0.8vh, 8px)' }}>
+        <button
+          onClick={handleExploreCampaigns}
+          className="font-roboto text-white transition-all hover:opacity-90 flex items-center justify-center"
+          style={{
+            width: 'clamp(220px, 22vw, 280px)',
+            height: 'clamp(44px, 6.6vh, 51px)',
+            borderRadius: '999px',
+            background: '#F37135',
+            border: 'none',
+            fontSize: 'clamp(14px, 2.1vh, 16px)',
+            fontWeight: 600,
+            lineHeight: '100%',
+            boxShadow: '0px 8px 20px rgba(243, 113, 53, 0.35)',
+          }}
+        >
+          Join the Influencer network
+        </button>
       </div>
 
       {/* How It Works Section - All 3 Steps with Sticky Overlay + App Download */}
@@ -311,7 +277,7 @@ export default function SignupInfluencerPage() {
             onApply={(campaignId) => console.log('Apply to campaign:', campaignId)}
             onView={(campaignId) => console.log('View campaign:', campaignId)}
             onToggleLike={(campaignId) => console.log('Toggle like:', campaignId)}
-            className="!px-4 md:!px-[60px] 2xl:!px-[80px]"
+            className="!px-4 md:!px-[40px]"
           />
         </div>
 
@@ -319,13 +285,13 @@ export default function SignupInfluencerPage() {
         <div style={{ paddingTop: 'clamp(50px, 7.81vh, 60px)' }}>
           <FeaturedInfluencersSection
             onViewAll={() => console.log('View All featured influencers')}
-            className="!px-4 md:!px-[60px] 2xl:!px-[80px]"
+            className="!px-4 md:!px-[40px]"
           />
         </div>
 
         {/* Testimonials Section - with top padding for separation */}
         <div style={{ paddingTop: 'clamp(50px, 7.81vh, 60px)' }}>
-          <TestimonialsSection className="!px-4 md:!px-[60px] 2xl:!px-[80px]" />
+          <TestimonialsSection className="!px-4 md:!px-[40px]" />
         </div>
 
         {/* Influencer Movement Section - with top padding for separation */}

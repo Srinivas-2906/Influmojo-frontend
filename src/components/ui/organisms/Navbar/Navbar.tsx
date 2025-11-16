@@ -1,43 +1,22 @@
 ﻿"use client";
 import React, { useState } from "react";
-import Link from "next/link";
 import { NavbarProps } from "./Navbar.types";
 
 export const Navbar = ({ onClose, onLoginClick, className = "" }: NavbarProps) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const navItems = [
-    { label: "Home", href: "/", disabled: true },
-    { label: "Influencer", href: "/signup-influencer", isActive: true, enabled: true },
-    { label: "Brand", href: "/brand", isActive: true, disabled: true },
-    { label: "About Us", href: "/about", disabled: true },
-    { label: "Insights", href: "/insights", hasDropdown: true, disabled: true },
+    { label: "Home", href: "/" },
+    { label: "Influencer", href: "/influencer", isActive: true },
+    { label: "Brand", href: "/brand", isActive: true },
+    { label: "About Us", href: "/about" },
+    { label: "Insights", href: "/insights", hasDropdown: true },
   ];
 
   return (
-    <nav 
-      className={`fixed top-0 left-0 right-0 w-full ${className}`} 
-      style={{ 
-        position: 'fixed', // Explicit for Safari
-        top: 0,
-        left: 0,
-        right: 0,
-        width: '100%',
-        zIndex: 50, 
-        paddingTop: 'clamp(12px, 2vw, 24px)',
-        transform: 'translate3d(0, 0, 0)', // Better Safari support than translateZ(0)
-        WebkitTransform: 'translate3d(0, 0, 0)',
-        willChange: 'transform',
-        WebkitBackfaceVisibility: 'hidden',
-        backfaceVisibility: 'hidden',
-        WebkitFontSmoothing: 'antialiased', // Better text rendering in Safari
-        isolation: 'isolate', // Create new stacking context for Safari
-        visibility: 'visible', // Ensure visibility in Safari
-        opacity: 1, // Ensure opacity in Safari
-      }}
-    >
+    <nav className={`fixed top-0 left-0 right-0 w-full ${className}`} style={{ zIndex: 50, paddingTop: 'clamp(12px, 2vw, 24px)' }}>
       {/* Outer pill bar (responsive width + cap) */}
-      <div className="mx-auto px-4 md:px-[60px] 2xl:px-[80px]" style={{ maxWidth: 'min(1920px, 100vw)' }}>
+      <div className="max-w-[1440px] mx-auto px-4 md:px-[74px]">
         <div
           className="
             mx-auto rounded-[100px]
@@ -45,13 +24,10 @@ export const Navbar = ({ onClose, onLoginClick, className = "" }: NavbarProps) =
           "
           style={{
             width: "100%",
-            maxWidth: 'min(1440px, 95vw)', // Match section content width
             height: "clamp(48px, 6vw, 60px)",
-            background: "linear-gradient(135deg, rgba(68, 68, 68, 0.15) 0%, rgba(100, 100, 100, 0.12) 50%, rgba(68, 68, 68, 0.15) 100%)",
+            background: "linear-gradient(135deg, rgba(68, 68, 68, 0.25) 0%, rgba(100, 100, 100, 0.2) 50%, rgba(68, 68, 68, 0.25) 100%)",
             backdropFilter: "blur(60px) saturate(180%)",
             WebkitBackdropFilter: "blur(60px) saturate(180%)",
-            // Fallback for Safari when backdrop-filter doesn't work
-            backgroundColor: "rgba(68, 68, 68, 0.3)",
             boxShadow: `
               inset 0 1px 1px rgba(255, 255, 255, 0.15),
               inset 0 -1px 1px rgba(0, 0, 0, 0.1)
@@ -135,66 +111,43 @@ export const Navbar = ({ onClose, onLoginClick, className = "" }: NavbarProps) =
                 }}
               >
                 {navItems.map((item) => {
-                  const isEnabled = item.enabled === true;
                   const base =
                     "font-poppins font-semibold transition-colors duration-200 flex items-center";
                   const active =
                     "bg-[linear-gradient(98.76deg,#E23F14_24.73%,#F37135_100%)] rounded-[110px] text-white";
-                  const normal = !isEnabled 
-                    ? "text-white/50 cursor-not-allowed" 
-                    : "text-white/90 hover:text-white cursor-pointer";
-                  
-                  const commonStyle = {
-                    fontSize: "clamp(12px, 1.2vw, 16px)",
-                    padding: "clamp(4px, 0.5vw, 8px) clamp(8px, 1vw, 12px)",
-                    cursor: !isEnabled ? "not-allowed" : "pointer",
-                  };
-                  
-                  const dropdownIcon = item.hasDropdown && (
-                    <svg
-                      className="ml-1"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      aria-hidden="true"
+                  const normal = "text-white/90 hover:text-white";
+                  return (
+                    <a
+                      key={item.label}
+                      href={item.href}
+                      className={`${base} ${item.isActive ? active : normal}`}
                       style={{
-                        width: "clamp(12px, 1vw, 16px)",
-                        height: "clamp(12px, 1vw, 16px)",
+                        fontSize: "clamp(12px, 1.2vw, 16px)",
+                        padding: "clamp(4px, 0.5vw, 8px) clamp(8px, 1vw, 12px)",
                       }}
                     >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M19 9l-7 7-7-7"
-                      />
-                    </svg>
-                  );
-                  
-                  if (isEnabled) {
-                    return (
-                      <Link
-                        key={item.label}
-                        href={item.href}
-                        className={`${base} ${item.isActive ? active : normal}`}
-                        style={commonStyle}
-                      >
-                        {item.label}
-                        {dropdownIcon}
-                      </Link>
-                    );
-                  }
-                  
-                  // Disabled items - use span instead of anchor
-                  return (
-                    <span
-                      key={item.label}
-                      className={`${base} ${normal}`}
-                      style={commonStyle}
-                    >
                       {item.label}
-                      {dropdownIcon}
-                    </span>
+                      {item.hasDropdown && (
+                        <svg
+                          className="ml-1"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          aria-hidden="true"
+                          style={{
+                            width: "clamp(12px, 1vw, 16px)",
+                            height: "clamp(12px, 1vw, 16px)",
+                          }}
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth={2}
+                            d="M19 9l-7 7-7-7"
+                          />
+                        </svg>
+                      )}
+                    </a>
                   );
                 })}
               </nav>
@@ -285,45 +238,22 @@ export const Navbar = ({ onClose, onLoginClick, className = "" }: NavbarProps) =
 
       {/* Mobile dropdown */}
       {isMenuOpen && (
-        <div className="lg:hidden px-4 md:px-[60px] 2xl:px-[80px] mt-2">
+        <div className="lg:hidden px-4 md:px-[74px] mt-2">
           <div className="rounded-2xl border border-white/30 bg-white/10 backdrop-blur-[10px] shadow-[0_8px_32px_rgba(0,0,0,0.1)]">
             <nav className="space-y-2 p-4">
               {navItems.map((item) => {
-                const isEnabled = item.enabled === true;
                 const active =
                   "bg-[linear-gradient(98.76deg,#E23F14_24.73%,#F37135_100%)] rounded-[110px] text-white";
-                const normal = !isEnabled 
-                  ? "text-white/50 cursor-not-allowed" 
-                  : "text-white hover:text-secondary";
-                
-                const commonClassName = `block rounded-lg px-3 py-2 font-poppins font-semibold ${item.isActive && isEnabled ? active : normal}`;
-                const commonStyle = {
-                  cursor: !isEnabled ? "not-allowed" : "pointer",
-                };
-                
-                if (isEnabled) {
-                  return (
-                    <Link
-                      key={item.label}
-                      href={item.href}
-                      onClick={() => setIsMenuOpen(false)}
-                      className={commonClassName}
-                      style={commonStyle}
-                    >
-                      {item.label}
-                    </Link>
-                  );
-                }
-                
-                // Disabled items - use span instead of anchor
+                const normal = "text-white hover:text-secondary";
                 return (
-                  <span
+                  <a
                     key={item.label}
-                    className={commonClassName}
-                    style={commonStyle}
+                    href={item.href}
+                    className={`block rounded-lg px-3 py-2 font-poppins font-semibold ${item.isActive ? active : normal}`}
+                    onClick={() => setIsMenuOpen(false)}
                   >
                     {item.label}
-                  </span>
+                  </a>
                 );
               })}
               <div className="pt-3 space-y-2">
