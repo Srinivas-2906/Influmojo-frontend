@@ -2,8 +2,9 @@
 
 import React, { useState } from 'react';
 import { SignupForm, SignupData } from '@/components/features/auth/SignupForm';
-import { OtpVerificationCard } from '@/components/features/auth/OtpVerificationCard';
 import { OtpModal } from '@/components/features/auth/OtpModal';
+import { OtpVerificationCard } from '@/components/features/auth/OtpVerificationCard';
+import { TestOtpPrompt } from '@/components/features/auth/TestOtpPrompt';
 import { SignupNavbar } from '@/components/ui/organisms/SignupNavbar';
 import { BenefitsSection } from '@/components/ui/organisms/BenefitsSection';
 import { AppDownloadSection } from '@/components/ui/organisms/AppDownloadSection';
@@ -23,6 +24,9 @@ export default function SignupInfluencerPage() {
   const [showLoginModal, setShowLoginModal] = useState(false);
   const [signupData, setSignupData] = useState<SignupData | null>(null);
   const [isLoading, setIsLoading] = useState(false);
+  const isOverlayActive = showLoginModal;
+  const [testOtp, setTestOtp] = useState<string | undefined>(undefined);
+  const [showTestOtp, setShowTestOtp] = useState(false);
 
   // Handle initial signup form submission
   const handleSignupSuccess = async (data: SignupData) => {
@@ -30,11 +34,17 @@ export default function SignupInfluencerPage() {
     try {
       // Send OTP to the user's mobile number
       const phoneNumber = `${data.countryCode}${data.mobileNumber}`;
-      await authAPI.sendOTP(phoneNumber);
+      const response = await authAPI.sendOTP(phoneNumber);
 
       // Store signup data and show OTP verification
       setSignupData(data);
       setShowOtpVerification(true);
+
+      // Show test OTP prompt when available
+      if (response?.otp) {
+        setTestOtp(response.otp);
+        setShowTestOtp(true);
+      }
 
       console.log('📱 OTP sent to:', phoneNumber);
     } catch (error) {
@@ -56,6 +66,8 @@ export default function SignupInfluencerPage() {
 
       console.log('✅ Verification successful:', response);
       alert('Account created successfully!');
+      setShowOtpVerification(false);
+      setSignupData(null);
       
       // Redirect to dashboard or profile setup
       // router.push('/dashboard');
@@ -74,10 +86,15 @@ export default function SignupInfluencerPage() {
     setIsLoading(true);
     try {
       const phoneNumber = `${signupData.countryCode}${signupData.mobileNumber}`;
-      await authAPI.sendOTP(phoneNumber);
+      const response = await authAPI.sendOTP(phoneNumber);
       
       console.log('📱 OTP resent to:', phoneNumber);
       alert('OTP resent successfully!');
+
+      if (response?.otp) {
+        setTestOtp(response.otp);
+        setShowTestOtp(true);
+      }
     } catch (error) {
       console.error('Error resending OTP:', error);
       alert(error instanceof Error ? error.message : 'Failed to resend OTP. Please try again.');
@@ -120,10 +137,18 @@ export default function SignupInfluencerPage() {
         <SignupNavbar onLoginClick={handleLoginClick} />
       </div>
 
+      {/* Test OTP system prompt (glass) */}
+      <TestOtpPrompt
+        isOpen={showTestOtp}
+        otp={testOtp}
+        phoneNumber={signupData ? `${signupData.countryCode} ${signupData.mobileNumber}` : undefined}
+        onClose={() => setShowTestOtp(false)}
+      />
+
       {/* Login Modal - appears when Login button is clicked */}
-      {showLoginModal && (
-        <OtpModal onClose={handleCloseLoginModal} />
-      )}
+      {showLoginModal && <OtpModal onClose={handleCloseLoginModal} />}
+
+      {/* OTP inline card is rendered in the right column below */}
 
       {/* Hero Section - Two Column Layout with Background */}
       <section
@@ -143,8 +168,8 @@ export default function SignupInfluencerPage() {
             backgroundImage: 'url(https://storage.googleapis.com/tagjs-prod.appspot.com/v1/P9rchu1gMB/722yx9gv_expires_30_days.png)',
             opacity: 1,
             zIndex: 0,
-            filter: showLoginModal ? 'blur(25px)' : 'none',
-            transform: showLoginModal ? 'scale(1.1)' : 'none',
+            filter: isOverlayActive ? 'blur(25px)' : 'none',
+            transform: isOverlayActive ? 'scale(1.1)' : 'none',
           }}
         >
           {/* Dark Overlay - Darker to match design */}
@@ -156,7 +181,7 @@ export default function SignupInfluencerPage() {
           />
         </div>
 
-        {/* Dark Overlay - only when modal is shown */}
+        {/* Dark Overlay - only when login modal is shown */}
         {showLoginModal && (
           <div
             className="fixed inset-0 transition-opacity duration-300 pointer-events-none"
@@ -215,7 +240,7 @@ export default function SignupInfluencerPage() {
                 </p>
               </div>
 
-              {/* Right Column - Form/OTP Card */}
+              {/* Right Column - Form or OTP Card (inline) */}
               <div className="flex justify-center lg:justify-end items-start" style={{ marginTop: 'clamp(20px, 3vh, 32px)' }}>
                 {showOtpVerification && signupData ? (
                   <OtpVerificationCard

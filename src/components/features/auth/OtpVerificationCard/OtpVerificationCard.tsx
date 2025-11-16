@@ -95,12 +95,12 @@ export const OtpVerificationCard = ({
       }}
     >
       <h2
-        className="font-roboto text-left"
+        className="font-roboto text-center"
         style={{
           fontSize: 'clamp(18px, 2.5vh, 24px)', // Responsive heading
           fontWeight: 700,
           lineHeight: '100%',
-          marginBottom: 'clamp(12px, 2vh, 16px)',
+          marginBottom: 'clamp(18px, 3vh, 24px)',
           marginTop: 'clamp(12px, 2vh, 16px)',
         }}
       >
@@ -110,29 +110,27 @@ export const OtpVerificationCard = ({
       <p
         className="font-roboto text-left"
         style={{
-          fontSize: 'clamp(13px, 2vh, 15px)', // Responsive text
-          fontWeight: 500,
+          fontSize: 'clamp(13px, 2vh, 15px)',
+          fontWeight: 400,
           lineHeight: '100%',
-          marginBottom: 'clamp(10px, 1.5vh, 12px)',
+          marginBottom: 'clamp(18px, 3vh, 24px)',
         }}
       >
-        We've sent a verification code to:
+        We’ve sent a verification code to:
       </p>
 
-      <div className="flex items-center justify-between" style={{ gap: 'clamp(8px, 1.2vw, 12px)' }}>
-        <div className="min-w-0 flex-1">
-          <p className="font-roboto uppercase text-white/70" style={{ fontSize: 'clamp(10px, 1.5vh, 12px)' }}>Name</p>
-          <p
-            className="font-roboto truncate"
-            style={{
-              fontSize: 'clamp(14px, 2.2vh, 16px)', // Responsive text
-              fontWeight: 600,
-              lineHeight: '120%',
-            }}
-          >
-            {userName ?? 'Not provided'}
-          </p>
-        </div>
+      <div className="flex items-center justify-start" style={{ gap: '12px' }}>
+        <p
+          className="font-roboto truncate text-left"
+          style={{
+            fontSize: 'clamp(14px, 2.2vh, 16px)',
+            fontWeight: 500,
+            lineHeight: '120%',
+            maxWidth: '80%',
+          }}
+        >
+          {userName ?? 'Not provided'}
+        </p>
         {onEditInfo && (
           <button
             type="button"
@@ -140,8 +138,8 @@ export const OtpVerificationCard = ({
             className="transition-opacity hover:opacity-80 flex-shrink-0"
             aria-label="Edit signup info"
             style={{
-              width: 'clamp(24px, 3vw, 28px)', // Responsive icon size
-              height: 'clamp(18px, 2.5vh, 21px)',
+              width: 'clamp(20px, 2.5vw, 24px)',
+              height: 'clamp(16px, 2vh, 20px)',
             }}
           >
             <img
@@ -153,25 +151,25 @@ export const OtpVerificationCard = ({
         )}
       </div>
 
-      <div style={{ marginTop: 'clamp(16px, 2.5vh, 16px)' }}>
-        <p className="font-roboto uppercase text-white/70" style={{ fontSize: 'clamp(10px, 1.5vh, 12px)' }}>Phone Number</p>
+      {phoneNumber && (
         <p
-          className="font-roboto"
+          className="font-roboto text-left text-white/80"
           style={{
-            fontSize: 'clamp(14px, 2.2vh, 16px)', // Responsive text
-            fontWeight: 600,
+            fontSize: 'clamp(13px, 2vh, 15px)',
+            fontWeight: 500,
             lineHeight: '120%',
+            marginTop: 'clamp(6px, 1vh, 10px)',
           }}
         >
           {phoneNumber}
         </p>
-      </div>
+      )}
 
       <p
         className="font-roboto mt-6"
         style={{
           fontSize: 'clamp(13px, 2vh, 14px)', // Responsive text
-          fontWeight: 600,
+          fontWeight: 500,
           lineHeight: '100%',
           marginTop: 'clamp(20px, 3vh, 24px)',
         }}
@@ -205,43 +203,64 @@ export const OtpVerificationCard = ({
         ))}
       </div>
 
+      {/* Send Again link below OTP boxes */}
+      <div className="flex items-center justify-center" style={{ marginTop: 'clamp(10px, 1.8vh, 14px)' }}>
+        <button
+          type="button"
+          onClick={handleResend}
+          disabled={resendTimer > 0}
+          className={cn(
+            'font-roboto underline underline-offset-2',
+            resendTimer > 0 ? 'opacity-60 cursor-not-allowed' : 'hover:opacity-80'
+          )}
+          style={{
+            fontSize: 'clamp(11px, 1.8vh, 12px)',
+            fontWeight: 500,
+          }}
+        >
+          Send Again
+        </button>
+      </div>
+
       <div
-        className="mt-6 flex items-center justify-between rounded-[14px] bg-white"
+        className="mt-6 flex items-center rounded-[14px] bg-white"
         style={{
           minHeight: 'clamp(44px, 6.5vh, 50px)', // Responsive height
           padding: 'clamp(12px, 2vh, 16px) clamp(12px, 2vw, 16px)',
           marginTop: 'clamp(20px, 3vh, 24px)',
         }}
       >
-        <button
-          type="button"
-          onClick={() => setIsHuman((prev) => !prev)}
-          className="flex items-center justify-center rounded-md border border-[#20536D] flex-shrink-0"
-          style={{
-            width: 'clamp(20px, 3vw, 24px)', // Responsive checkbox
-            height: 'clamp(20px, 3vw, 24px)',
-            background: isHuman ? '#20536D' : 'transparent',
-          }}
-        >
-          {isHuman && (
-            <svg width="14" height="10" viewBox="0 0 14 10" fill="none" style={{ width: 'clamp(12px, 2vw, 14px)', height: 'auto' }}>
-              <path d="M1 5L5 9L13 1" stroke="white" strokeWidth="2" />
-            </svg>
-          )}
-        </button>
-        <span
-          className="font-roboto text-[#20536D]"
-          style={{
-            fontSize: 'clamp(12px, 1.9vh, 14px)', // Responsive text
-            fontWeight: 600,
-          }}
-        >
-          I'm not a robot
-        </span>
+        <div className="flex items-center" style={{ gap: 'clamp(8px, 1.2vw, 12px)', flex: 1 }}>
+          <button
+            type="button"
+            onClick={() => setIsHuman((prev) => !prev)}
+            className="flex items-center justify-center rounded-md border border-[#20536D] flex-shrink-0"
+            style={{
+              width: 'clamp(20px, 3vw, 24px)', // Responsive checkbox
+              height: 'clamp(20px, 3vw, 24px)',
+              background: isHuman ? '#20536D' : 'transparent',
+            }}
+          >
+            {isHuman && (
+              <svg width="14" height="10" viewBox="0 0 14 10" fill="none" style={{ width: 'clamp(12px, 2vw, 14px)', height: 'auto' }}>
+                <path d="M1 5L5 9L13 1" stroke="white" strokeWidth="2" />
+              </svg>
+            )}
+          </button>
+          <span
+            className="font-roboto text-[#20536D]"
+            style={{
+              fontSize: 'clamp(12px, 1.9vh, 14px)', // Responsive text
+              fontWeight: 500,
+            }}
+          >
+            I'm not a robot
+          </span>
+        </div>
         <img
           src="/assets/media/images/captcha.png"
           alt="Captcha"
-          className="flex-shrink-0"
+          className="flex-shrink-0 ml-auto"
           style={{
             width: 'clamp(20px, 3vw, 24px)', // Responsive icon
             height: 'clamp(20px, 3vw, 24px)',
@@ -269,29 +288,22 @@ export const OtpVerificationCard = ({
         {isLoading ? 'Verifying...' : 'Verify OTP'}
       </button>
 
+      {/* Bottom resend timer info */}
       <p
         className="font-roboto text-center mt-4"
         style={{
-          fontSize: 'clamp(11px, 1.8vh, 12px)', // Responsive text
+          fontSize: 'clamp(11px, 1.8vh, 12px)',
           fontWeight: 500,
           lineHeight: '100%',
           marginTop: 'clamp(16px, 2.5vh, 16px)',
         }}
       >
         Didn't receive the code?{' '}
-        <button
-          type="button"
-          onClick={handleResend}
-          disabled={resendTimer > 0}
-          className={cn(
-            'font-semibold underline-offset-2',
-            resendTimer > 0 ? 'opacity-60 cursor-not-allowed' : 'underline'
-          )}
-          style={{ fontSize: 'clamp(11px, 1.8vh, 12px)' }}
-        >
-          {resendTimer > 0 ? `Resend in ${resendTimer}s` : 'Resend now'}
-        </button>
+        <span className="font-semibold">
+          Resend in {resendTimer}s
+        </span>
       </p>
+
     </div>
   );
 };

@@ -319,8 +319,9 @@ export const TestimonialsSection = ({ onViewAll, className }: TestimonialsSectio
                       <div
                         className="rounded-full bg-white overflow-hidden flex-shrink-0"
                         style={{
-                          width: 'clamp(24px, 4vh, 32px)',
-                          height: 'clamp(24px, 4vh, 32px)',
+                          width: 'clamp(24px, 2.5vw, 32px)',
+                          height: 'clamp(24px, 2.5vw, 32px)',
+                          aspectRatio: '1 / 1',
                           borderRadius: '999px',
                           border: '1px solid rgba(255, 255, 255, 0.4)',
                         }}

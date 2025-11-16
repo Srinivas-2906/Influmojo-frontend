@@ -110,8 +110,8 @@ export const SignupForm = ({
               backdropFilter: 'blur(50px)',
               WebkitBackdropFilter: 'blur(50px)',
               padding: '0 clamp(10px, 0.88vw, 12px)', // 12px horizontal padding
-              fontSize: 'clamp(10px, 1.56vh, 12px)', // 12px placeholder from Figma
-              fontWeight: 500,
+              fontSize: 'clamp(12px, 2vh, 14px)', // Increased input text size
+
             }}
           />
         </div>
@@ -173,8 +173,8 @@ export const SignupForm = ({
                 backdropFilter: 'blur(50px)',
                 WebkitBackdropFilter: 'blur(50px)',
                 padding: '0 clamp(10px, 0.88vw, 12px)', // 12px horizontal padding
-                fontSize: 'clamp(10px, 1.56vh, 12px)', // 12px placeholder from Figma
-                fontWeight: 500,
+                fontSize: 'clamp(12px, 12vh, 14px)', // 12px placeholder from Figma
+                fontWeight: 400,
               }}
             />
           </div>
